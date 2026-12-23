@@ -35,7 +35,7 @@
     "eslint-config-next": "16.5.3",
     "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
+    "typescript": "^7",
     "vitest": "^5.1.2"
   },
   "description": "Two free tools for safer holidays: a family code word card and a shop link check.",
