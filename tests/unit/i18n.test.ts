@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { dictionaries } from "@/content";
+import { fridge } from "@/content/tools/fridge";
 import { help } from "@/content/tools/help";
 import { locales, negotiateLocale } from "@/lib/i18n";
 
 /** All texts of a language: the shared ones and those of each tool. */
-const all = Object.fromEntries(locales.map((lang) => [lang, { ...dictionaries[lang], help: help[lang] }])) as Record<
+const all = Object.fromEntries(locales.map((lang) => [lang, { ...dictionaries[lang], help: help[lang], fridge: fridge[lang] }])) as Record<
   (typeof locales)[number],
   object
 >;

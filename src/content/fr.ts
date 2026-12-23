@@ -14,6 +14,7 @@ export const fr: Dictionary = {
       card: "Mot secret",
       shop: "Vérifier une boutique",
       help: "J’ai cliqué ou payé",
+      fridge: "Feuille du frigo",
     },
     cta: "Créer notre carte",
     home: "Holiday Safety Kit, accueil",
@@ -36,6 +37,7 @@ export const fr: Dictionary = {
       card: { title: "Créer notre mot secret", text: "Choisissez un mot en famille, puis imprimez la carte. Si un appel vous semble étrange, demandez le mot." },
       shop: { title: "Vérifier une boutique avant de payer", text: "Collez un lien et voyez ce qui paraît normal, et ce qui mérite un second regard." },
       help: { title: "À l’aide, j’ai cliqué ou payé", text: "Les premiers gestes dans l’ordre, et les contacts officiels de huit pays." },
+      fridge: { title: "Imprimer la feuille du frigo", text: "Quatre règles simples en gros caractères, pour les grands-parents et les enfants." },
     },
   },
   card: {
@@ -324,6 +326,10 @@ export const fr: Dictionary = {
           "La boutique voit une visite de notre serveur, pas la vôtre. Si votre lien contient un code personnel, la boutique reçoit ce code. Quand c’est possible, collez seulement le nom du site.",
           "Votre lien n’est ni enregistré ni noté dans un journal. La réponse s’affiche sur votre écran et n’est pas conservée.",
         ],
+      },
+      {
+        title: "La feuille du frigo",
+        text: ["Les numéros ajoutés restent sur cette page, comme ceux de la carte. Nous ne les recevons jamais. La feuille ne contient jamais votre mot secret, mais toute personne dans votre cuisine peut lire les numéros."],
       },
       {
         title: "La page d’aide",

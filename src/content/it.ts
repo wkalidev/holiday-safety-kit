@@ -14,6 +14,7 @@ export const it: Dictionary = {
       card: "Parola segreta",
       shop: "Controlla un negozio",
       help: "Ho cliccato o pagato",
+      fridge: "Foglio per il frigo",
     },
     cta: "Crea il nostro biglietto",
     home: "Holiday Safety Kit, pagina iniziale",
@@ -36,6 +37,7 @@ export const it: Dictionary = {
       card: { title: "Crea la nostra parola segreta", text: "Scegliete una parola insieme, poi stampa il biglietto. Se una chiamata ti sembra strana, chiedi la parola." },
       shop: { title: "Controlla un negozio prima di pagare", text: "Incolla un link e guarda che cosa sembra normale e che cosa merita un secondo sguardo." },
       help: { title: "Aiuto, ho cliccato o pagato", text: "I primi passi in ordine e i contatti ufficiali di otto paesi." },
+      fridge: { title: "Stampa il foglio per il frigo", text: "Quattro regole semplici a caratteri grandi, per nonni e bambini." },
     },
   },
   card: {
@@ -324,6 +326,10 @@ export const it: Dictionary = {
           "Il negozio vede una visita del nostro server, non la tua. Se il link contiene un codice personale, il negozio riceve quel codice. Quando puoi, incolla solo il nome del sito.",
           "Non salviamo il tuo link e non lo scriviamo in nessun registro. La risposta appare sul tuo schermo e non viene conservata.",
         ],
+      },
+      {
+        title: "Il foglio per il frigo",
+        text: ["I numeri che aggiungi restano in questa pagina, come quelli del biglietto. Non li riceviamo mai. Il foglio non contiene mai la parola segreta, ma chi entra in cucina può leggere i numeri."],
       },
       {
         title: "La pagina di aiuto",

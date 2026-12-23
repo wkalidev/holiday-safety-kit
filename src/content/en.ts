@@ -12,6 +12,7 @@ export const en = {
       card: "Family code word",
       shop: "Shop check",
       help: "I clicked or paid",
+      fridge: "Fridge sheet",
     },
     cta: "Make our card",
     home: "Holiday Safety Kit, home",
@@ -34,6 +35,7 @@ export const en = {
       card: { title: "Make our family code word", text: "Choose a secret word together, then print the card. If a call feels wrong, ask for the word." },
       shop: { title: "Check a shop before paying", text: "Paste a link and see what looks normal and what deserves a second look." },
       help: { title: "Help, I clicked or paid", text: "The first steps in order, and official contacts in eight countries." },
+      fridge: { title: "Print the fridge sheet", text: "Four simple rules in large print, for grandparents and children." },
     },
   },
   card: {
@@ -322,6 +324,10 @@ export const en = {
           "The shop sees a visit from our server, not from you. If your link contains a personal code, the shop receives that code, so paste only the shop’s name when you can.",
           "We don’t save your link or write it to a log. The answer is shown on your screen and isn’t kept.",
         ],
+      },
+      {
+        title: "The fridge sheet",
+        text: ["The numbers you add stay in this page, like those on the card. We never receive them. The sheet never contains your code word, but anyone in your kitchen can read the numbers."],
       },
       {
         title: "The help page",
