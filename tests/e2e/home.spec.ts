@@ -117,10 +117,10 @@ test("the headline keeps clear of the globe in every language", async ({ page },
 test("gold buttons open the card tool, and the sitemap lists every page", async ({ page, request }) => {
   await page.goto("/it");
   const gold = page.locator("main a.btn-gold");
-  await expect(gold).toHaveCount(2);
-  for (const link of await gold.all()) await expect(link).toHaveAttribute("href", "/it/card");
+  await expect(gold).toHaveCount(3);
+  expect(await gold.evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(["/it/card", "/it/shop", "/it/card"]);
   await gold.first().click();
   await expect(page).toHaveURL(/\/it\/card$/);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/en", "/fr", "/it", "/en/card", "/fr/card", "/it/card"]) expect(sitemap).toContain(`${path}</loc>`);
+  for (const path of ["/en", "/fr", "/it", "/en/card", "/fr/card", "/it/card", "/en/shop", "/fr/shop", "/it/shop"]) expect(sitemap).toContain(`${path}</loc>`);
 });

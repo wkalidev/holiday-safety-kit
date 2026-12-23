@@ -3,7 +3,7 @@ import { dictionaries } from "../../src/content";
 
 test("every page sends strict security headers with a new code each time", async ({ request }) => {
   const nonces = new Set<string>();
-  for (const path of ["/", "/en", "/fr/card", "/it/card", "/nowhere"]) {
+  for (const path of ["/", "/en", "/fr/card", "/it/card", "/en/shop", "/nowhere"]) {
     const response = await request.get(path, { maxRedirects: 0 });
     const headers = response.headers();
     const csp = headers["content-security-policy"]!;
@@ -23,7 +23,7 @@ test("every page sends strict security headers with a new code each time", async
       for (const tag of scripts) expect(tag).toContain(`nonce="${nonce}"`);
     }
   }
-  expect(nonces.size).toBe(5);
+  expect(nonces.size).toBe(6);
 });
 
 test("nothing the site does is blocked, and the console stays clean", async ({ page }) => {
