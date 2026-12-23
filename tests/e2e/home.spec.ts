@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { locales } from "../../src/lib/i18n";
+import { pages } from "../../src/lib/metadata";
 
 test("redirects / by browser language, English by default", async ({ request }) => {
   for (const [header, target] of [["fr-FR,fr;q=0.9", "/fr"], ["it-IT,it;q=0.9", "/it"], ["de", "/en"], ["en-US", "/en"]] as const) {
@@ -136,5 +138,5 @@ test("gold buttons open the card tool, and the sitemap lists every page", async 
   await gold.first().click();
   await expect(page).toHaveURL(/\/it\/card$/);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/en", "/fr", "/it", "/en/card", "/fr/card", "/it/card", "/en/shop", "/fr/shop", "/it/shop", "/en/privacy", "/fr/privacy", "/it/privacy"]) expect(sitemap).toContain(`${path}</loc>`);
+  for (const lang of locales) for (const path of pages) expect(sitemap).toContain(`/${lang}${path}</loc>`);
 });

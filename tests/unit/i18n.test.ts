@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { dictionaries } from "@/content";
+import { help } from "@/content/tools/help";
 import { locales, negotiateLocale } from "@/lib/i18n";
+
+/** All texts of a language: the shared ones and those of each tool. */
+const all = Object.fromEntries(locales.map((lang) => [lang, { ...dictionaries[lang], help: help[lang] }])) as Record<
+  (typeof locales)[number],
+  object
+>;
 
 describe("negotiateLocale", () => {
   it.each([
@@ -28,25 +35,24 @@ describe("dictionaries", () => {
       : value && typeof value === "object"
         ? Object.fromEntries(Object.entries(value).map(([k, v]) => [
               k,
-              // Each language lists the reporting services of its own countries.
-              k === "services" ? shape((v as unknown[])[0]) : shape(v),
+              shape(v),
             ]))
         : typeof value;
 
   it.each(locales)("%s has exactly the same keys as English", (lang) => {
-    expect(shape(dictionaries[lang])).toEqual(shape(dictionaries.en));
+    expect(shape(all[lang])).toEqual(shape(all.en));
   });
 
   it("fr and it leave no English sentence behind", () => {
     const texts = (value: unknown): string[] =>
       typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(texts) : [];
-    const english = new Set(texts(dictionaries.en).filter((text) => text.split(" ").length > 2));
+    const english = new Set(texts(all.en).filter((text) => text.split(" ").length > 2));
     for (const lang of ["fr", "it"] as const)
-      expect(texts(dictionaries[lang]).filter((text) => english.has(text))).toEqual([]);
+      expect(texts(all[lang]).filter((text) => english.has(text))).toEqual([]);
   });
 
   it("have no empty text", () => {
-    expect(JSON.stringify(dictionaries)).not.toMatch(/:\s*""/);
+    expect(JSON.stringify(all)).not.toMatch(/:\s*""/);
   });
 
   it("never give a verdict on a shop", () => {

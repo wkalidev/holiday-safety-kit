@@ -2,16 +2,18 @@ export const en = {
   meta: {
     title: "Holiday Safety Kit: a family code word and a shop check",
     description:
-      "Two free tools for the holidays. Agree on a family code word so a cloned voice can’t fool you, and see the warning signs before you pay an unknown shop.",
+      "Free tools for the whole family. Agree on a family code word so a cloned voice can’t fool you, and see the warning signs before you pay an unknown shop.",
     ogAlt: "A glass snow globe with a small house inside, its windows glowing gold.",
   },
   skip: "Skip to content",
   nav: {
-    label: "Main",
-    card: "Family code word",
-    shop: "Shop check",
+    label: "Tools",
+    tools: {
+      card: "Family code word",
+      shop: "Shop check",
+      help: "I clicked or paid",
+    },
     cta: "Make our card",
-    ctaShort: "Our card",
     home: "Holiday Safety Kit, home",
     language: "Language",
   },
@@ -21,7 +23,7 @@ export const en = {
       "new-year": "New year,\nscams stay\noutside.",
       winter: "In this house,\nscams stay\noutside.",
     },
-    text: "Two free tools for your family. A secret word that proves who is really calling, and a quick look at a shop before you pay.",
+    text: "Free tools for your family. A secret word that proves who is really calling, a quick look at a shop before you pay, and calm help if something went wrong.",
     cta: "Make our family card",
     globeAlt:
       "A glass snow globe on a dark wooden base. Inside, a small snowy house with golden lit windows.",
@@ -31,6 +33,7 @@ export const en = {
     tools: {
       card: { title: "Make our family code word", text: "Choose a secret word together, then print the card. If a call feels wrong, ask for the word." },
       shop: { title: "Check a shop before paying", text: "Paste a link and see what looks normal and what deserves a second look." },
+      help: { title: "Help, I clicked or paid", text: "The first steps in order, and official contacts in eight countries." },
     },
   },
   card: {
@@ -276,6 +279,7 @@ export const en = {
         text: "Money sent this way is very hard to get back.",
       },
     ],
+    helpLink: "See every step",
     paidTitle: "Paid already?",
     paid: [
       {
@@ -289,24 +293,6 @@ export const en = {
       {
         title: "Report it",
         text: "Tell your country’s official service. It also helps protect other people.",
-      },
-    ],
-    services: [
-      {
-        name: "United States: ReportFraud.ftc.gov",
-        url: "https://reportfraud.ftc.gov",
-      },
-      {
-        name: "United Kingdom: Report Fraud",
-        url: "https://www.reportfraud.police.uk",
-      },
-      {
-        name: "Canada: Canadian Anti-Fraud Centre",
-        url: "https://antifraudcentre-centreantifraude.ca",
-      },
-      {
-        name: "Shop in another country: econsumer.gov",
-        url: "https://econsumer.gov",
       },
     ],
     servicesNote: "Somewhere else? Your bank or local police can tell you where to report.",
@@ -338,6 +324,12 @@ export const en = {
         ],
       },
       {
+        title: "The help page",
+        text: [
+          "What you pick, the steps you tick and your country stay in this page. We never receive them. If you call a number or open an official site from there, that service’s own rules apply.",
+        ],
+      },
+      {
         title: "The company that hosts this site",
         text: [
           "The site runs on Vercel. Like most hosts, it may keep standard technical logs for a time, such as your IP address, the page you opened, and the sites our server contacted. We don’t use them to follow you.",
@@ -360,7 +352,7 @@ export const en = {
   error: { title: "Something got stuck.", text: "Nothing was sent. Try again.", cta: "Try again" },
 };
 
-type Widen<T> = T extends string
+export type Widen<T> = T extends string
   ? string
   : T extends readonly (infer U)[]
     ? Widen<U>[]

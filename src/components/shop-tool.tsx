@@ -1,9 +1,12 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import * as m from "framer-motion/m";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
+import type { HelpText } from "@/content/tools/help";
+import { contactsForShop, inLanguage } from "@/lib/help/contacts";
 import type { Locale } from "@/lib/i18n";
 import type { CheckResult, ShopReport } from "@/lib/shop/check";
 import { ToolHero } from "./tool-hero";
@@ -42,7 +45,7 @@ function signals(report: ShopReport, t: Text, lang: Locale): { status: Status; t
   ];
 }
 
-export function ShopTool({ lang, t, labels, title }: { lang: Locale; t: Text; labels: Record<Status, string>; title: string }) {
+export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Locale; t: Text; labels: Record<Status, string>; title: string; countryNames: HelpText["countries"] }) {
   const id = useId();
   const [link, setLink] = useState("");
   const [state, setState] = useState<State>({ step: "idle" });
@@ -196,15 +199,19 @@ export function ShopTool({ lang, t, labels, title }: { lang: Locale; t: Text; la
               ))}
             </ol>
             <ul className="mt-4 pl-8">
-              {t.services.map((service) => (
-                <li key={service.url}>
-                  <a href={service.url} rel="noreferrer" className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-text">
-                    {service.name}
+              {contactsForShop(lang).map((contact) => (
+                <li key={contact.id}>
+                  <a href={contact.url && inLanguage(contact.url, lang)} rel="noreferrer" className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-text">
+                    {contact.country === "other" ? "" : `${countryNames[contact.country]}: `}
+                    {inLanguage(contact.name, lang)}
                   </a>
                 </li>
               ))}
             </ul>
             <p className="mt-2 pl-8 text-[0.9688rem] text-muted">{t.servicesNote}</p>
+            <Link href={`/${lang}/help`} className="btn btn-quiet mt-6 max-sm:w-full">
+              {t.helpLink}
+            </Link>
           </section>
         </div>
       </div>

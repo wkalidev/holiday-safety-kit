@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { dictionaries } from "../../src/content";
+import { pages } from "../../src/lib/metadata";
 
 test("every page sends strict security headers with a new code each time", async ({ request }) => {
   const nonces = new Set<string>();
-  for (const path of ["/", "/en", "/fr/card", "/it/card", "/en/shop", "/en/privacy", "/nowhere"]) {
+  const paths = ["/", "/nowhere", "/fr/card", ...pages.map((path) => `/en${path}`)];
+  for (const path of paths) {
     const response = await request.get(path, { maxRedirects: 0 });
     const headers = response.headers();
     const csp = headers["content-security-policy"]!;
@@ -23,7 +25,7 @@ test("every page sends strict security headers with a new code each time", async
       for (const tag of scripts) expect(tag).toContain(`nonce="${nonce}"`);
     }
   }
-  expect(nonces.size).toBe(7);
+  expect(nonces.size).toBe(paths.length);
 });
 
 test("nothing the site does is blocked, and the console stays clean", async ({ page }) => {

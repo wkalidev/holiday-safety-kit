@@ -1,7 +1,7 @@
 import { bowPath, markPath } from "./logo-paths";
 
 /** One small illustration per tool, drawn with the same shapes and light. */
-export type ArtName = "card" | "shop";
+export type ArtName = "card" | "shop" | "help";
 
 export function Art({ name, className }: { name: ArtName; className?: string }) {
   return (
@@ -61,6 +61,25 @@ const drawings: Record<ArtName, React.ReactNode> = {
       <path d="M160 117c3-8 9-12 16-13" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
       {sparkle(222, 60, 9, "#8ccbff")}
       {sparkle(10, 118, 7, "#ffb547")}
+    </>
+  ),
+  help: (
+    <>
+      <ellipse cx="120" cy="174" rx="88" ry="9" fill="#000" opacity=".35" />
+      <path d="M96 22a24 24 0 0 1 48 0" fill="none" stroke="#8a5a1c" strokeWidth="8" strokeLinecap="round" />
+      <path d="M78 40h84l-10-20H88Z" fill="#d9334f" />
+      <rect x="70" y="38" width="100" height="14" rx="5" fill="#a11f3a" />
+      <path d="M82 52h76l10 94H72Z" fill="#ffce85" />
+      <path d="M82 52h76l10 94H72Z" fill="#ffb547" opacity=".35" />
+      <path d="M120 66c22 26 26 40 26 52a26 26 0 0 1-52 0c0-12 4-26 26-52Z" fill="#ff8a5c" />
+      <path d="M120 92c11 14 14 22 14 29a14 14 0 0 1-28 0c0-7 3-15 14-29Z" fill="#fff3dc" />
+      <path d="m82 52-10 94M158 52l10 94M120 52v12" stroke="#d9334f" strokeWidth="7" strokeLinecap="round" />
+      <path d="M62 146h116l8 22H54Z" fill="#d9334f" />
+      <path d="M62 146h116l3 8H59Z" fill="#ff6b81" />
+      <circle cx="182" cy="128" r="25" fill="#16212d" stroke="#ffb547" strokeWidth="5" />
+      <path d="m171 128 8 8 14-16" fill="none" stroke="#5fe0b0" strokeWidth="6.500" strokeLinecap="round" strokeLinejoin="round" />
+      {sparkle(34, 62, 10, "#ffb547")}
+      {sparkle(206, 60, 7, "#fff3dc")}
     </>
   ),
 };

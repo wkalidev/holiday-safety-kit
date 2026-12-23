@@ -4,16 +4,18 @@ export const fr: Dictionary = {
   meta: {
     title: "Holiday Safety Kit : le mot secret de la famille et la vérification des boutiques",
     description:
-      "Deux outils gratuits pour les fêtes. Un mot secret en famille pour ne pas se faire avoir par une voix clonée, et les signes à regarder avant de payer sur une boutique inconnue.",
+      "Des outils gratuits pour toute la famille. Un mot secret en famille pour ne pas se faire avoir par une voix clonée, et les signes à regarder avant de payer sur une boutique inconnue.",
     ogAlt: "Une boule à neige en verre avec une petite maison aux fenêtres dorées.",
   },
   skip: "Aller au contenu",
   nav: {
-    label: "Menu principal",
-    card: "Mot secret",
-    shop: "Vérifier une boutique",
+    label: "Outils",
+    tools: {
+      card: "Mot secret",
+      shop: "Vérifier une boutique",
+      help: "J’ai cliqué ou payé",
+    },
     cta: "Créer notre carte",
-    ctaShort: "Notre carte",
     home: "Holiday Safety Kit, accueil",
     language: "Langue",
   },
@@ -23,7 +25,7 @@ export const fr: Dictionary = {
       "new-year": "Nouvelle année,\nles arnaques\nrestent dehors.",
       winter: "Chez nous,\nles arnaques\nrestent dehors.",
     },
-    text: "Deux outils gratuits pour toute la famille. Un mot secret pour savoir qui appelle vraiment, et un coup d’œil sur une boutique avant de payer.",
+    text: "Des outils gratuits pour toute la famille. Un mot secret pour savoir qui appelle vraiment, un coup d’œil sur une boutique avant de payer, et une aide calme si quelque chose a mal tourné.",
     cta: "Créer notre carte",
     globeAlt:
       "Une boule à neige en verre sur un socle en bois sombre. À l’intérieur, une petite maison enneigée aux fenêtres dorées.",
@@ -33,6 +35,7 @@ export const fr: Dictionary = {
     tools: {
       card: { title: "Créer notre mot secret", text: "Choisissez un mot en famille, puis imprimez la carte. Si un appel vous semble étrange, demandez le mot." },
       shop: { title: "Vérifier une boutique avant de payer", text: "Collez un lien et voyez ce qui paraît normal, et ce qui mérite un second regard." },
+      help: { title: "À l’aide, j’ai cliqué ou payé", text: "Les premiers gestes dans l’ordre, et les contacts officiels de huit pays." },
     },
   },
   card: {
@@ -278,6 +281,7 @@ export const fr: Dictionary = {
         text: "L’argent envoyé ainsi est très difficile à récupérer.",
       },
     ],
+    helpLink: "Voir toutes les étapes",
     paidTitle: "Vous avez déjà payé ?",
     paid: [
       {
@@ -291,24 +295,6 @@ export const fr: Dictionary = {
       {
         title: "Signalez-le",
         text: "Prévenez le service officiel de votre pays. Cela protège aussi les autres.",
-      },
-    ],
-    services: [
-      {
-        name: "France : 17Cyber, aide en ligne",
-        url: "https://17cyber.gouv.fr",
-      },
-      {
-        name: "France : SignalConso",
-        url: "https://signal.conso.gouv.fr",
-      },
-      {
-        name: "Canada : Centre antifraude du Canada",
-        url: "https://antifraudcentre-centreantifraude.ca",
-      },
-      {
-        name: "Boutique à l’étranger : econsumer.gov",
-        url: "https://econsumer.gov",
       },
     ],
     servicesNote: "Vous êtes ailleurs ? Votre banque ou la police peut vous dire où faire le signalement.",
@@ -337,6 +323,12 @@ export const fr: Dictionary = {
           "Le lien que vous collez est envoyé à notre serveur. Celui-ci cherche l’adresse du site, visite sa page d’accueil et demande au registre public quand le nom a été créé.",
           "La boutique voit une visite de notre serveur, pas la vôtre. Si votre lien contient un code personnel, la boutique reçoit ce code. Quand c’est possible, collez seulement le nom du site.",
           "Votre lien n’est ni enregistré ni noté dans un journal. La réponse s’affiche sur votre écran et n’est pas conservée.",
+        ],
+      },
+      {
+        title: "La page d’aide",
+        text: [
+          "Vos choix, les étapes cochées et votre pays restent sur cette page. Nous ne les recevons jamais. Si vous appelez un numéro ou ouvrez un site officiel depuis cette page, les règles de ce service s’appliquent.",
         ],
       },
       {

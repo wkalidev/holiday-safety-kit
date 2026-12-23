@@ -4,16 +4,18 @@ export const it: Dictionary = {
   meta: {
     title: "Holiday Safety Kit: la parola segreta di famiglia e il controllo dei negozi",
     description:
-      "Due strumenti gratuiti per le feste. Una parola segreta in famiglia, così una voce clonata non ti inganna, e i segnali da guardare prima di pagare in un negozio che non conosci.",
+      "Strumenti gratuiti per tutta la famiglia. Una parola segreta in famiglia, così una voce clonata non ti inganna, e i segnali da guardare prima di pagare in un negozio che non conosci.",
     ogAlt: "Una palla di neve di vetro con una casetta dalle finestre dorate.",
   },
   skip: "Vai al contenuto",
   nav: {
-    label: "Menu principale",
-    card: "Parola segreta",
-    shop: "Controlla un negozio",
+    label: "Strumenti",
+    tools: {
+      card: "Parola segreta",
+      shop: "Controlla un negozio",
+      help: "Ho cliccato o pagato",
+    },
     cta: "Crea il nostro biglietto",
-    ctaShort: "Biglietto",
     home: "Holiday Safety Kit, pagina iniziale",
     language: "Lingua",
   },
@@ -23,7 +25,7 @@ export const it: Dictionary = {
       "new-year": "Anno nuovo,\nle truffe\nrestano fuori.",
       winter: "A casa nostra,\nle truffe\nrestano fuori.",
     },
-    text: "Due strumenti gratuiti per la tua famiglia. Una parola segreta per sapere chi chiama davvero, e uno sguardo al negozio prima di pagare.",
+    text: "Strumenti gratuiti per la tua famiglia. Una parola segreta per sapere chi chiama davvero, uno sguardo al negozio prima di pagare e un aiuto calmo se qualcosa è andato storto.",
     cta: "Crea il nostro biglietto",
     globeAlt:
       "Una palla di neve di vetro su una base di legno scuro. Dentro, una casetta innevata con le finestre illuminate d’oro.",
@@ -33,6 +35,7 @@ export const it: Dictionary = {
     tools: {
       card: { title: "Crea la nostra parola segreta", text: "Scegliete una parola insieme, poi stampa il biglietto. Se una chiamata ti sembra strana, chiedi la parola." },
       shop: { title: "Controlla un negozio prima di pagare", text: "Incolla un link e guarda che cosa sembra normale e che cosa merita un secondo sguardo." },
+      help: { title: "Aiuto, ho cliccato o pagato", text: "I primi passi in ordine e i contatti ufficiali di otto paesi." },
     },
   },
   card: {
@@ -278,6 +281,7 @@ export const it: Dictionary = {
         text: "I soldi mandati così sono molto difficili da recuperare.",
       },
     ],
+    helpLink: "Vedi tutti i passi",
     paidTitle: "Hai già pagato?",
     paid: [
       {
@@ -291,16 +295,6 @@ export const it: Dictionary = {
       {
         title: "Segnala l’accaduto",
         text: "Avvisa il servizio ufficiale del tuo paese. Aiuti a proteggere anche gli altri.",
-      },
-    ],
-    services: [
-      {
-        name: "Italia: Polizia Postale",
-        url: "https://www.commissariatodips.it",
-      },
-      {
-        name: "Negozio in un altro paese: econsumer.gov",
-        url: "https://econsumer.gov",
       },
     ],
     servicesNote: "Sei altrove? La tua banca o la polizia può dirti dove fare la segnalazione.",
@@ -329,6 +323,12 @@ export const it: Dictionary = {
           "Il link che incolli arriva al nostro server. Il server cerca l’indirizzo del sito, visita la pagina iniziale e chiede al registro pubblico quando è stato registrato il nome.",
           "Il negozio vede una visita del nostro server, non la tua. Se il link contiene un codice personale, il negozio riceve quel codice. Quando puoi, incolla solo il nome del sito.",
           "Non salviamo il tuo link e non lo scriviamo in nessun registro. La risposta appare sul tuo schermo e non viene conservata.",
+        ],
+      },
+      {
+        title: "La pagina di aiuto",
+        text: [
+          "Quello che scegli, i passi che spunti e il tuo paese restano in questa pagina. Non li riceviamo mai. Se da lì chiami un numero o apri un sito ufficiale, valgono le regole di quel servizio.",
         ],
       },
       {

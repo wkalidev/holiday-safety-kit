@@ -7,6 +7,7 @@ import type { Dictionary } from "@/content";
 import { locales, type Locale } from "@/lib/i18n";
 import { Garland } from "./garland";
 import { LogoMark, Wordmark } from "./logo";
+import { ToolMenu } from "./tool-menu";
 
 const languageNames: Record<Locale, string> = {
   en: "English",
@@ -38,6 +39,7 @@ export function LanguageSwitch({ lang, label }: { lang: Locale; label: string })
 }
 
 export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
+  const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -47,8 +49,6 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
-  const link =
-    "flex min-h-11 items-center px-1 text-[0.9688rem] font-medium text-text/85 decoration-gold decoration-2 underline-offset-8 hover:text-text hover:underline";
   return (
     <header
       data-scrolled={scrolled}
@@ -59,21 +59,14 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
           <LogoMark className="size-9 text-gold sm:size-10" />
           <Wordmark className="hidden h-6 w-auto sm:block" />
         </Link>
-        <nav aria-label={t.label} className="hidden gap-7 lg:flex">
-          <Link href={`/${lang}/card`} className={link}>
-            {t.card}
-          </Link>
-          <Link href={`/${lang}/shop`} className={link}>
-            {t.shop}
-          </Link>
-        </nav>
         <LanguageSwitch lang={lang} label={t.language} />
-        <Link href={`/${lang}/card`} aria-label={t.cta} className="btn btn-quiet whitespace-nowrap max-sm:px-3.5">
-          <span className="sm:hidden">{t.ctaShort}</span>
-          <span className="max-sm:hidden">{t.cta}</span>
+        <Link href={`/${lang}/card`} className="btn btn-quiet whitespace-nowrap max-lg:hidden">
+          {t.cta}
         </Link>
+        <ToolMenu lang={lang} label={t.label} names={t.tools} />
       </div>
-      <Garland />
+      {/* The help page stays calm: no lights there. */}
+      {!path.endsWith("/help") && <Garland />}
     </header>
   );
 }
