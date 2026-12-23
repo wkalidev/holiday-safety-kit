@@ -3,10 +3,11 @@ import { dictionaries } from "@/content";
 import { fridge } from "@/content/tools/fridge";
 import { help } from "@/content/tools/help";
 import { message } from "@/content/tools/message";
+import { quiz } from "@/content/tools/quiz";
 import { locales, negotiateLocale } from "@/lib/i18n";
 
 /** All texts of a language: the shared ones and those of each tool. */
-const all = Object.fromEntries(locales.map((lang) => [lang, { ...dictionaries[lang], help: help[lang], fridge: fridge[lang], message: message[lang] }])) as Record<
+const all = Object.fromEntries(locales.map((lang) => [lang, { ...dictionaries[lang], help: help[lang], fridge: fridge[lang], message: message[lang], quiz: quiz[lang] }])) as Record<
   (typeof locales)[number],
   object
 >;

@@ -14,6 +14,7 @@ export const en = {
       message: "Strange message or call",
       help: "I clicked or paid",
       fridge: "Fridge sheet",
+      quiz: "Family quiz",
     },
     cta: "Make our card",
     home: "Holiday Safety Kit, home",
@@ -38,6 +39,7 @@ export const en = {
       message: { title: "A strange message or call?", text: "Tap a few answers and see the clues, and how to check with the real person." },
       help: { title: "Help, I clicked or paid", text: "The first steps in order, and official contacts in eight countries." },
       fridge: { title: "Print the fridge sheet", text: "Four simple rules in large print, for grandparents and children." },
+      quiz: { title: "Play “Real or trap?”", text: "Eight invented situations to discuss around the table." },
     },
   },
   card: {
@@ -340,6 +342,10 @@ export const en = {
         text: [
           "What you pick, the steps you tick and your country stay in this page. We never receive them. If you call a number or open an official site from there, that service’s own rules apply.",
         ],
+      },
+      {
+        title: "The family quiz",
+        text: ["The game runs in your browser and isn’t saved. The share button sends only your score and the link to the game, and only when you press it."],
       },
       {
         title: "The company that hosts this site",

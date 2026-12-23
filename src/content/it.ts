@@ -16,6 +16,7 @@ export const it: Dictionary = {
       message: "Messaggio o chiamata strana",
       help: "Ho cliccato o pagato",
       fridge: "Foglio per il frigo",
+      quiz: "Quiz di famiglia",
     },
     cta: "Crea il nostro biglietto",
     home: "Holiday Safety Kit, pagina iniziale",
@@ -40,6 +41,7 @@ export const it: Dictionary = {
       message: { title: "Un messaggio o una chiamata strana?", text: "Tocca qualche risposta e vedi gli indizi, e come verificare con la vera persona." },
       help: { title: "Aiuto, ho cliccato o pagato", text: "I primi passi in ordine e i contatti ufficiali di otto paesi." },
       fridge: { title: "Stampa il foglio per il frigo", text: "Quattro regole semplici a caratteri grandi, per nonni e bambini." },
+      quiz: { title: "Gioca a “Vero o trappola?”", text: "Otto situazioni inventate da commentare a tavola." },
     },
   },
   card: {
@@ -342,6 +344,10 @@ export const it: Dictionary = {
         text: [
           "Quello che scegli, i passi che spunti e il tuo paese restano in questa pagina. Non li riceviamo mai. Se da lì chiami un numero o apri un sito ufficiale, valgono le regole di quel servizio.",
         ],
+      },
+      {
+        title: "Il quiz di famiglia",
+        text: ["Il gioco avviene nel tuo browser e non viene salvato. Il pulsante di condivisione invia solo il punteggio e il link del gioco, e solo se lo premi."],
       },
       {
         title: "Chi ospita il sito",

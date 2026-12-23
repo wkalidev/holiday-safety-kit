@@ -16,6 +16,7 @@ export const fr: Dictionary = {
       message: "Message ou appel étrange",
       help: "J’ai cliqué ou payé",
       fridge: "Feuille du frigo",
+      quiz: "Quiz de la famille",
     },
     cta: "Créer notre carte",
     home: "Holiday Safety Kit, accueil",
@@ -40,6 +41,7 @@ export const fr: Dictionary = {
       message: { title: "Un message ou un appel étrange ?", text: "Touchez quelques réponses, voyez les indices et comment vérifier auprès de la vraie personne." },
       help: { title: "À l’aide, j’ai cliqué ou payé", text: "Les premiers gestes dans l’ordre, et les contacts officiels de huit pays." },
       fridge: { title: "Imprimer la feuille du frigo", text: "Quatre règles simples en gros caractères, pour les grands-parents et les enfants." },
+      quiz: { title: "Jouer à « Vrai ou piège ? »", text: "Huit situations inventées, à commenter autour de la table." },
     },
   },
   card: {
@@ -342,6 +344,10 @@ export const fr: Dictionary = {
         text: [
           "Vos choix, les étapes cochées et votre pays restent sur cette page. Nous ne les recevons jamais. Si vous appelez un numéro ou ouvrez un site officiel depuis cette page, les règles de ce service s’appliquent.",
         ],
+      },
+      {
+        title: "Le quiz de la famille",
+        text: ["Le jeu se passe dans votre navigateur et n’est pas enregistré. Le bouton de partage n’envoie que votre score et le lien du jeu, et seulement si vous appuyez dessus."],
       },
       {
         title: "L’hébergeur du site",
