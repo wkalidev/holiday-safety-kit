@@ -54,6 +54,10 @@ describe("dictionaries", () => {
       expect(texts(all[lang]).filter((text) => english.has(text))).toEqual([]);
   });
 
+  it("call the family card one name in Italian", () => {
+    expect(JSON.stringify(all.it)).not.toMatch(/bigliett|vera persona/i);
+  });
+
   it("have no empty text", () => {
     expect(JSON.stringify(all)).not.toMatch(/:\s*""/);
   });

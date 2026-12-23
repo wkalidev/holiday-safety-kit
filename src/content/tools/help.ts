@@ -406,7 +406,7 @@ const it: HelpText = {
   contacts: {
     frCard: "Blocca una carta bancaria francese, giorno e notte. La chiamata è a pagamento.",
     fr17Cyber: "Aiuto online della polizia francese e del servizio nazionale di cibersicurezza.",
-    frPerceval: "Per segnalare pagamenti che non hai fatto, dopo aver bloccato la carta e se la hai ancora.",
+    frPerceval: "Per segnalare pagamenti che non hai fatto, dopo aver bloccato la carta e se ce l’hai ancora.",
     frSignalConso: "Per segnalare un problema con un’azienda.",
     fr33700: "Per segnalare un SMS o una chiamata indesiderata.",
     beSuspicious: "Inoltra qui le e-mail sospette, o lo screenshot di un SMS sospetto. Non sostituisce la denuncia alla polizia.",

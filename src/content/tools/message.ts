@@ -236,9 +236,9 @@ const fr: MessageText = {
 
 const it: MessageText = {
   metaTitle: "Un messaggio o una chiamata strana? Controlla in sei tocchi | Holiday Safety Kit",
-  metaDescription: "Rispondi a poche domande con pulsanti grandi. Vedi gli indizi, il trucco a cui somigliano e come verificare con la vera persona o azienda.",
+  metaDescription: "Rispondi a poche domande con pulsanti grandi. Vedi gli indizi, il trucco a cui la situazione somiglia e come verificare con la persona o l’azienda vera.",
   title: "Un messaggio o una chiamata strana?",
-  text: "Rispondi a poche domande veloci. Vedrai gli indizi e come verificare con la vera persona o azienda.",
+  text: "Rispondi a poche domande veloci. Vedrai gli indizi e come verificare con la persona o l’azienda vera.",
   privacy: "Non devi scrivere niente. Le risposte restano su questa pagina.",
   start: "Come ti è arrivato?",
   channels: { call: "Una telefonata", text: "Un SMS o un messaggio in chat", email: "Un’e-mail", qr: "Un codice QR", market: "Un sito di annunci" },
@@ -345,7 +345,7 @@ const it: MessageText = {
     qr: "Il telefono mostra l’indirizzo prima di aprirlo. Leggilo.",
     market: "I messaggi e i pagamenti fuori dal sito non sono coperti dalla sua protezione.",
   },
-  limits: "Sono indizi, non un verdetto. Nel dubbio, verifica con la vera persona o azienda.",
+  limits: "Sono indizi, non un verdetto. Nel dubbio, verifica con la persona o l’azienda vera.",
   linksTitle: "Può aiutarti",
   links: { card: "Scegli una parola di famiglia", shop: "Controlla un negozio prima di pagare", help: "Ho già cliccato o pagato" },
 };

@@ -47,8 +47,8 @@ const it: FridgeText = {
   metaDescription: "Una pagina a caratteri grandi per nonni e bambini: riattacca, richiama, chiedi la parola segreta, non mandare mai soldi o codici di fretta.",
   title: "Quattro regole per il frigo",
   text: "Una pagina a caratteri grandi, per i nonni, i bambini e tutti gli altri. Stampala e mettila bene in vista.",
-  noWord: "La tua parola segreta non è mai su questo foglio. Chi viene a trovarti vede il frigo: tieni la parola sul biglietto, nel portafoglio.",
-  contactsHint: "Fino a tre numeri che conosci già, gli stessi del tuo biglietto. Restano su questa pagina e non vengono mai inviati. Potrà leggerli anche chi viene a trovarti.",
+  noWord: "La tua parola segreta non è mai su questo foglio. Chi viene a trovarti vede il frigo: tieni la parola sulla tessera, nel portafoglio.",
+  contactsHint: "Fino a tre numeri che conosci già, gli stessi della tua tessera. Restano su questa pagina e non vengono mai inviati. Potrà leggerli anche chi viene a trovarti.",
   preview: "Anteprima del foglio",
   print: "Stampa il foglio",
   printHint: "Nero su bianco, una sola pagina. Serve pochissimo inchiostro.",
@@ -59,7 +59,7 @@ const it: FridgeText = {
     { title: "Chiedi la nostra parola segreta.", text: "Niente parola? Riattacca di nuovo." },
     { title: "Mai soldi o codici di fretta.", text: "Una persona onesta può aspettare." },
   ],
-  sheetNote: "La nostra parola non è scritta qui apposta.",
+  sheetNote: "La nostra parola non è scritta qui: è voluto.",
 };
 
 export const fridge: Record<Locale, FridgeText> = { en, fr, it };
