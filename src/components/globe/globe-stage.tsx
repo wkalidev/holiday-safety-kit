@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Component, useEffect, useRef, useState } from "react";
+import { Snow } from "../snow";
 import poster from "../../../public/globe/globe.webp";
 
 const GlobeCanvas = dynamic(() => import("./globe-canvas"), { ssr: false });
@@ -21,6 +22,8 @@ class KeepPoster extends Component<{ children: React.ReactNode; onFail: () => vo
 
 function canRender3D() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  // On phones the 3D code costs seconds of work and battery. The still globe with light snow is enough there.
+  if (window.matchMedia("(max-width: 1023px)").matches) return false;
   const connection = (navigator as { connection?: { saveData?: boolean } }).connection;
   if (connection?.saveData) return false;
   try {
@@ -80,6 +83,11 @@ export function GlobeStage({ alt }: { alt: string }) {
         quality={80}
         className={`size-full transition-opacity duration-700 ${live ? "opacity-0" : ""}`}
       />
+      {!live && (
+        <div aria-hidden className="absolute top-[17%] left-[24%] size-[52%] overflow-hidden rounded-full lg:hidden">
+          <Snow />
+        </div>
+      )}
       {load && (
         <KeepPoster
           onFail={() => {

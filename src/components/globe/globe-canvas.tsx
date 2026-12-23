@@ -320,7 +320,7 @@ function Governor({ onTooSlow }: { onTooSlow: () => void }) {
 export default function GlobeCanvas({ active, onReady, onTooSlow }: Props) {
   const lite = useMemo(() => {
     const memory = (navigator as { deviceMemory?: number }).deviceMemory ?? 8;
-    return window.innerWidth < 1024 || memory <= 4 || navigator.hardwareConcurrency <= 4;
+    return memory <= 4 || navigator.hardwareConcurrency <= 4;
   }, []);
   return (
     <Canvas

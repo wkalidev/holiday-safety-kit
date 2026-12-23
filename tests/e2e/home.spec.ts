@@ -63,12 +63,25 @@ test("tap targets are at least 44px high", async ({ page }) => {
   expect(small).toEqual([]);
 });
 
+test("phones get the still globe and never download the 3D code", async ({ page }, info) => {
+  test.skip(info.project.name === "desktop", "Large screens get the 3D globe");
+  let bytes = 0;
+  page.on("response", async (r) => {
+    if (r.url().endsWith(".js")) bytes = Math.max(bytes, (await r.body().catch(() => Buffer.alloc(0))).length);
+  });
+  await page.goto("/en");
+  await page.waitForTimeout(3500);
+  await expect(page.locator("[data-globe]")).toHaveAttribute("data-globe", "still");
+  await expect(page.locator("canvas[data-engine]")).toHaveCount(0);
+  expect(bytes).toBeLessThan(400_000);
+});
+
 test("reduced motion keeps the still globe and never loads WebGL", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
   await page.waitForTimeout(2800);
   await expect(page.locator("[data-globe]")).toHaveAttribute("data-globe", "still");
-  await expect(page.locator("[data-globe] canvas")).toHaveCount(0);
+  await expect(page.locator("canvas[data-engine]")).toHaveCount(0);
   await expect(page.getByRole("img", { name: /snow globe/ })).toBeVisible();
 });
 
@@ -122,5 +135,5 @@ test("gold buttons open the card tool, and the sitemap lists every page", async 
   await gold.first().click();
   await expect(page).toHaveURL(/\/it\/card$/);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/en", "/fr", "/it", "/en/card", "/fr/card", "/it/card", "/en/shop", "/fr/shop", "/it/shop"]) expect(sitemap).toContain(`${path}</loc>`);
+  for (const path of ["/en", "/fr", "/it", "/en/card", "/fr/card", "/it/card", "/en/shop", "/fr/shop", "/it/shop", "/en/privacy", "/fr/privacy", "/it/privacy"]) expect(sitemap).toContain(`${path}</loc>`);
 });
