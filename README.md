@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  Two free tools for safer holidays, in English, French and Italian.<br>
+  Six free tools that help families spot scams, in English, French and Italian.<br>
   <a href="https://holiday.wkalidev.com">holiday.wkalidev.com</a>
 </p>
 
@@ -15,6 +15,10 @@
 </p>
 
 ![The home page: a snow globe with a small lit house, next to the words "This Christmas, scams stay outside."](docs/hero.png)
+
+The site follows the visitor's own date: Christmas in December, New Year from December 27 to January 6, and a calm winter look for the rest of the year. Add `?season=christmas`, `?season=new-year` or `?season=winter` to an address to preview one.
+
+![The six tools on the home page, under the question "What do you need right now?"](docs/tools.png)
 
 ## Family code word card
 
@@ -39,16 +43,47 @@ It also lists what to check yourself, and what to do if you already paid.
 
 ![The result of a real check of lego.com.](docs/shop.png)
 
+## A strange message or call?
+
+Pick how it reached you, then answer five quick questions with big buttons. You see the clues, the trick they look like, what to do and what not to do.
+
+- There is no typing and no AI. A [short list of rules](src/lib/message/check.ts) runs in the browser, and a test goes through every possible set of answers.
+- Any request for a code, a password, an app or gift cards always leads to "Stop here and check first".
+- With few clues, it still explains how to check with the real person or company.
+
+![The result for a caller who says they are from the bank and asks for a code.](docs/message.png)
+
+## I clicked or paid
+
+A calm page with the first steps in order, to tick off one by one. Choose a country to see official contacts for France, Belgium, Italy, Switzerland, Luxembourg, Canada, the United Kingdom and the United States.
+
+Each contact is stored with its [official source and the date it was checked](src/lib/help/contacts.ts). Numbers change, so corrections are welcome.
+
+![The help page, with "I paid" picked and the first step below it.](docs/help.png)
+
+## Fridge sheet
+
+Four rules in large print on one page, A4 or US Letter, for grandparents and children. You can add up to three trusted numbers. The sheet never shows the secret word, because visitors can see a fridge, and a [test](tests/e2e/fridge.spec.ts) checks that.
+
+![The fridge sheet next to its options.](docs/fridge.png)
+
+## Real or trap?
+
+A quiz to play around the table: eight situations drawn from twelve, some of them traps and some perfectly normal. Everything in it is invented. Sharing sends only the score and the link.
+
+![A quiz question about a call from a bank, with its explanation.](docs/quiz.png)
+
 ## How privacy works
 
 - The code word, family name and phone numbers stay in the page's memory. They are never sent, saved or put in a link. Refresh the page and they are gone.
 - The printed card and the image are made in your browser. Both contain your word, so keep them private.
-- The share button sends a fixed invitation and a link to the tool, nothing from your card.
+- What you tick, pick or answer in the other tools stays in the page too.
+- The share buttons send a fixed text and a link to the tool. The quiz adds the score. Nothing from your card is ever shared.
 - The shop check sends the link you paste to this site's server, which visits the shop's home page and asks the public domain registry. The link is not saved or logged.
 - No accounts, cookies, analytics or database. The site loads nothing from other companies.
 - The hosting provider may keep standard technical logs, such as the address of the page you visited.
 
-A [browser test](tests/e2e/card.spec.ts) fills in a card, prints, downloads and shares it in all three languages, then checks that none of those details appear in a request, address, log or shared text.
+[Browser tests](tests/e2e) use every tool in all three languages, then check that nothing private appears in a request, an address, a log or a shared text.
 
 Each language has a [privacy page](https://holiday.wkalidev.com/en/privacy) that says the same in plain words.
 
@@ -65,6 +100,8 @@ Each language has a [privacy page](https://holiday.wkalidev.com/en/privacy) that
 - It can't tell you whether a shop is honest. New shops can be fine and old addresses can be sold.
 - It reads only the home page, and some sites refuse automatic visits.
 - It knows a limited number of shops, so a copy of a smaller brand can go unnoticed.
+- The message check looks only at your answers. Few clues doesn't mean the message is genuine.
+- The help page can't get money back. It helps you act quickly and reach the right people.
 - A code word helps only if everyone keeps it private and asks for it.
 
 ## Run it on your computer
