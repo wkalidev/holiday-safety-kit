@@ -59,10 +59,10 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
           <Wordmark className="hidden h-6 w-auto sm:block" />
         </Link>
         <nav aria-label={t.label} className="hidden gap-7 lg:flex">
-          <Link href={`/${lang}#code-word`} className={link}>
+          <Link href={`/${lang}/card`} className={link}>
             {t.card}
           </Link>
-          <Link href={`/${lang}#shop-check`} className={link}>
+          <Link href={`/${lang}/shop`} className={link}>
             {t.shop}
           </Link>
         </nav>

@@ -26,7 +26,11 @@ describe("dictionaries", () => {
     Array.isArray(value)
       ? value.map(shape)
       : value && typeof value === "object"
-        ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
+        ? Object.fromEntries(Object.entries(value).map(([k, v]) => [
+              k,
+              // Each language lists the reporting services of its own countries.
+              k === "services" ? shape((v as unknown[])[0]) : shape(v),
+            ]))
         : typeof value;
 
   it.each(locales)("%s has exactly the same keys as English", (lang) => {
@@ -46,8 +50,8 @@ describe("dictionaries", () => {
   });
 
   it("never give a verdict on a shop", () => {
-    for (const { shop } of Object.values(dictionaries)) {
-      expect(JSON.stringify(shop)).not.toMatch(/\b(safe|scam|fake|arnaque|fiable|truffa|sicuro|affidabile)\b/i);
+    for (const { shop, check } of Object.values(dictionaries)) {
+      expect(JSON.stringify([shop, check])).not.toMatch(/\b(safe|scam|fake|arnaque|fiable|truffa|sicuro|affidabile)\b/i);
     }
   });
 });

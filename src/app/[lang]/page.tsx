@@ -24,7 +24,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Hero t={t.hero} cardHref={`/${lang}/card`} />
       <CardSection t={t.card} />
       <Steps t={t.steps} />
-      <ShopSection t={t.shop} />
+      <ShopSection t={t.shop} shopHref={`/${lang}/shop`} />
       <Closing t={t.closing} cardHref={`/${lang}/card`} />
     </>
   );

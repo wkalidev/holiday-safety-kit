@@ -2,23 +2,12 @@
 
 import { useInView, useReducedMotion } from "framer-motion";
 import * as m from "framer-motion/m";
+import Link from "next/link";
 import { useRef } from "react";
 import type { Dictionary } from "@/content";
+import { Signal, signalRow, type Status } from "./status";
 
-type Status = "good" | "check" | "unknown";
-
-const tone: Record<Status, string> = {
-  good: "text-pine-text",
-  check: "text-gold",
-  unknown: "text-muted",
-};
-const halo: Record<Status, string> = {
-  good: "bg-pine/25 ring-pine/60",
-  check: "bg-gold/15 ring-gold/55",
-  unknown: "bg-muted/10 ring-muted/35",
-};
-
-export function ShopSection({ t }: { t: Dictionary["shop"] }) {
+export function ShopSection({ t, shopHref }: { t: Dictionary["shop"]; shopHref: string }) {
   const list = useRef<HTMLUListElement>(null);
   const seen = useInView(list, { once: true, amount: 0.3 });
   const reduced = useReducedMotion();
@@ -31,14 +20,14 @@ export function ShopSection({ t }: { t: Dictionary["shop"] }) {
       <div className="shell relative">
         <div className="grid gap-x-8 gap-y-7 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="mb-6 inline-flex min-h-9 items-center rounded-full border border-gold/60 bg-gold/10 px-4 text-[0.9375rem] font-semibold text-gold">
-              {t.soon}
-            </p>
             <h2 className="max-w-[11ch] text-title">{t.title}</h2>
           </div>
           <div className="text-lg text-text/85 lg:col-span-5">
             <p>{t.text}</p>
             <p className="mt-4">{t.text2}</p>
+            <Link href={shopHref} className="btn btn-gold mt-7 max-sm:w-full">
+              {t.cta}
+            </Link>
           </div>
         </div>
 
@@ -71,16 +60,9 @@ export function ShopSection({ t }: { t: Dictionary["shop"] }) {
                       initial={false}
                       animate={seen || reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
                       transition={seen ? { delay: 0.35 + i * 0.55, type: "spring", stiffness: 120, damping: 18 } : { duration: 0 }}
-                      className="grid grid-cols-[2.75rem_1fr] gap-x-4 rounded-2xl bg-raised/70 p-4 shadow-[inset_0_1px_0_#8ccbff1f]"
+                      className={signalRow}
                     >
-                      <span className={`grid size-11 place-items-center rounded-full ring-1 ${halo[status]} ${tone[status]}`}>
-                        <StatusIcon status={status} />
-                      </span>
-                      <div>
-                        <p className={`text-[0.9375rem] font-semibold ${tone[status]}`}>{t.status[status]}</p>
-                        <p className="font-semibold">{signal.title}</p>
-                        <p className="mt-1 text-[0.9688rem] text-muted">{signal.text}</p>
-                      </div>
+                      <Signal status={status} label={t.status[status]} title={signal.title} text={signal.text} />
                     </m.li>
                   );
                 })}
@@ -90,24 +72,6 @@ export function ShopSection({ t }: { t: Dictionary["shop"] }) {
         </figure>
       </div>
     </section>
-  );
-}
-
-function StatusIcon({ status }: { status: Status }) {
-  const paths: Record<Status, React.ReactNode> = {
-    good: <path d="m5 12.500 4.500 4.500L19 7.500" />,
-    check: (
-      <>
-        <circle cx="10.500" cy="10.500" r="6" />
-        <path d="m15 15 5 5" />
-      </>
-    ),
-    unknown: <path d="M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18.500v.01" />,
-  };
-  return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      {paths[status]}
-    </svg>
   );
 }
 

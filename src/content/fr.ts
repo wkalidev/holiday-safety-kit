@@ -64,7 +64,7 @@ export const fr: Dictionary = {
   },
   shop: {
     title: "Cette boutique existe vraiment ?",
-    soon: "Bientôt disponible",
+    cta: "Regarder une boutique",
     text: "Le cadeau parfait, sur un site dont vous n’avez jamais entendu parler ? Collez le lien. Vous verrez ce qui semble normal et ce qui mérite un second regard, avec des mots simples.",
     text2: "L’outil montre des indices, pas un verdict. C’est vous qui décidez.",
     example: "Exemple, boutique inventée",
@@ -147,6 +147,160 @@ export const fr: Dictionary = {
     printTitle: "Votre carte de famille",
     printSteps: "Découpez le long des pointillés, pliez en deux et glissez la carte dans votre portefeuille.",
     file: "carte-privee",
+  },
+  check: {
+    metaTitle: "Cette boutique est-elle vraie ? Vérifiez avant de payer | Holiday Safety Kit",
+    metaDescription: "Collez le lien d’une boutique inconnue. Voyez l’âge du site, si son nom imite une enseigne connue, et ce que vous pouvez vérifier vous-même avant de payer.",
+    text: "Collez le lien d’une boutique que vous ne connaissez pas. On vous montre ce qu’on voit de l’extérieur, avec des mots simples. C’est vous qui décidez.",
+    label: "Lien ou nom du site",
+    placeholder: "nom-boutique.fr",
+    button: "Regarder la boutique",
+    loading: "On regarde…",
+    loadingLong: "On regarde la boutique. Cela peut prendre quelques secondes.",
+    privacy: "Notre serveur visite la page d’accueil de la boutique et interroge le registre public des noms de domaine. Votre lien n’est ni enregistré ni noté dans un journal, et la boutique ne vous voit pas.",
+    errors: {
+      invalid: "On ne peut pas regarder cette adresse. Vérifiez le lien et réessayez, par exemple nom-boutique.fr.",
+      "not-found": "On n’a trouvé aucun site à cette adresse. Vérifiez l’orthographe.",
+      failed: "Quelque chose s’est coincé de notre côté. Réessayez dans un instant.",
+      busy: "Cela fait beaucoup de vérifications en peu de temps. Attendez une minute, puis réessayez.",
+    },
+    resultTitle: "Ce qu’on a remarqué",
+    leadsTo: "Ce lien mène à un autre site. Les indices ci-dessous concernent :",
+    limits: "Ce sont des indices, pas un verdict. Un résultat sans alerte ne garantit pas que la boutique est honnête.",
+    age: {
+      recent: {
+        title: "Le nom de domaine a été créé il y a {age}",
+        text: "Une boutique récente peut être honnête. Regardez de plus près avant de payer.",
+      },
+      old: {
+        title: "Le nom de domaine a été créé il y a {age}",
+        text: "Il existe depuis un moment. Une vieille adresse peut être revendue, alors regardez aussi le reste.",
+      },
+      unknown: {
+        title: "On n’a pas trouvé l’âge du nom de domaine",
+        text: "Certaines extensions, comme .it ou .de, ne le donnent pas. Ce n’est ni bon ni mauvais signe.",
+      },
+    },
+    name: {
+      known: {
+        title: "C’est une adresse connue de {shop}",
+        text: "Vérifiez que l’adresse dans votre navigateur s’écrit exactement comme celle-ci.",
+      },
+      "other-ending": {
+        title: "Même nom que {shop}, à une adresse qu’on ne connaît pas",
+        text: "C’est peut-être un de leurs sites. Comparez avec l’adresse que vous utilisez d’habitude.",
+      },
+      swapped: {
+        title: "Le nom ressemble à {shop}, avec d’autres lettres",
+        text: "Comparez chaque lettre avec l’adresse que vous utilisez d’habitude.",
+      },
+      close: {
+        title: "Le nom est très proche de {shop}",
+        text: "C’est peut-être un hasard. Vérifiez que c’est bien la boutique que vous cherchez.",
+      },
+      "extra-words": {
+        title: "Le nom contient {shop}, avec des mots en plus",
+        text: "N’importe qui peut réserver un nom pareil. Passez plutôt par l’adresse habituelle de l’enseigne.",
+      },
+      borrowed: {
+        title: "{shop} est écrit au début, mais le site est à quelqu’un d’autre",
+        text: "Ce qui compte, c’est la fin du nom, juste avant la première barre oblique.",
+      },
+      "mixed-letters": {
+        title: "Le nom mélange plusieurs alphabets",
+        text: "Certaines lettres se ressemblent sans être les mêmes. Tapez vous-même l’adresse de la boutique.",
+      },
+      clear: {
+        title: "Le nom ne ressemble pas à une copie",
+        text: "On l’a comparé à une liste d’enseignes connues. Notre liste n’est pas complète.",
+      },
+    },
+    https: {
+      on: {
+        title: "La connexion est chiffrée",
+        text: "C’est normal aujourd’hui. Le cadenas seul ne prouve rien.",
+      },
+      off: {
+        title: "La connexion n’est pas chiffrée",
+        text: "Ce que vous écrivez peut être lu en chemin. N’entrez pas votre carte ici.",
+      },
+      untrusted: {
+        title: "Le certificat de sécurité du site a un problème",
+        text: "C’est peut-être un simple oubli. N’entrez pas votre carte tant que ce n’est pas réglé.",
+      },
+      unknown: {
+        title: "On n’a pas pu vérifier la connexion",
+        text: "Le site ne nous a pas répondu à temps. Il marche peut-être chez vous.",
+      },
+    },
+    page: {
+      contact: {
+        found: "On a trouvé un moyen de les contacter",
+        missing: "On n’a pas trouvé de contact",
+        text: "Essayez-le avant d’acheter. Une simple question en dit long.",
+      },
+      returns: {
+        found: "On a trouvé une page sur les retours",
+        missing: "On n’a pas trouvé de page sur les retours",
+        text: "Lisez-la. Regardez qui paie le retour et où il part.",
+      },
+      legal: {
+        found: "On a trouvé des mentions légales ou des conditions",
+        missing: "On n’a pas trouvé de mentions légales",
+        text: "Vérifiez qu’un nom d’entreprise et une adresse y figurent.",
+      },
+      missingText: "On lit seulement la page d’accueil. C’est peut-être ailleurs sur le site.",
+      unread: "On n’a pas pu lire la page d’accueil. Certains sites refusent les visites automatiques.",
+    },
+    manualTitle: "À vérifier vous-même",
+    manual: [
+      {
+        title: "Cherchez le nom de la boutique et « avis »",
+        text: "Lisez ce qu’on en dit ailleurs, pas seulement sur le site de la boutique.",
+      },
+      {
+        title: "Payez par carte ou avec un service qui protège l’acheteur",
+        text: "Vous aurez plus de chances de récupérer votre argent en cas de problème.",
+      },
+      {
+        title: "Méfiez-vous du virement, des cryptos et des cartes cadeaux",
+        text: "L’argent envoyé ainsi est très difficile à récupérer.",
+      },
+    ],
+    paidTitle: "Vous avez déjà payé ?",
+    paid: [
+      {
+        title: "Appelez votre banque tout de suite",
+        text: "Utilisez le numéro au dos de votre carte. Demandez à la bloquer et à contester le paiement.",
+      },
+      {
+        title: "Gardez tout",
+        text: "Conservez la commande, les e-mails, l’adresse du site et des captures d’écran.",
+      },
+      {
+        title: "Signalez-le",
+        text: "Prévenez le service officiel de votre pays. Cela protège aussi les autres.",
+      },
+    ],
+    services: [
+      {
+        name: "France : 17Cyber, aide en ligne",
+        url: "https://17cyber.gouv.fr",
+      },
+      {
+        name: "France : SignalConso",
+        url: "https://signal.conso.gouv.fr",
+      },
+      {
+        name: "Canada : Centre antifraude du Canada",
+        url: "https://antifraudcentre-centreantifraude.ca",
+      },
+      {
+        name: "Boutique à l’étranger : econsumer.gov",
+        url: "https://econsumer.gov",
+      },
+    ],
+    servicesNote: "Vous êtes ailleurs ? Votre banque ou la police peut vous dire où faire le signalement.",
   },
   closing: {
     title: "Ce soir, choisissez un mot ensemble.",

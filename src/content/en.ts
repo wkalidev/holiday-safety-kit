@@ -62,7 +62,7 @@ export const en = {
   },
   shop: {
     title: "Is this shop real?",
-    soon: "Coming soon",
+    cta: "Look at a shop",
     text: "Found the perfect gift on a site you’ve never heard of? Paste the link. You’ll see what looks normal and what deserves a second look, in plain words.",
     text2: "It shows signs, not a verdict. You stay the judge.",
     example: "Example, not a real shop",
@@ -145,6 +145,160 @@ export const en = {
     printTitle: "Your family card",
     printSteps: "Cut along the dashed line, fold it in half and keep it in your wallet.",
     file: "family-card-private",
+  },
+  check: {
+    metaTitle: "Is this shop real? Look before you pay | Holiday Safety Kit",
+    metaDescription: "Paste the link of a shop you don’t know. See how old the site is, whether its name copies a known shop, and what to check yourself before you pay.",
+    text: "Paste the link of a shop you don’t know. We’ll show what we can see from the outside, in plain words. You stay the judge.",
+    label: "Link or name of the site",
+    placeholder: "shop-name.com",
+    button: "Look at this shop",
+    loading: "Looking…",
+    loadingLong: "Looking at the shop. This can take a few seconds.",
+    privacy: "Our server visits the shop’s home page and asks the public domain registry about it. We don’t save or log your link, and the shop doesn’t see you.",
+    errors: {
+      invalid: "We can’t look at this address. Check the link and try again, for example shop-name.com.",
+      "not-found": "We couldn’t find a site at this address. Check the spelling.",
+      failed: "Something got stuck on our side. Try again in a moment.",
+      busy: "That’s a lot of checks in a short time. Wait a minute, then try again.",
+    },
+    resultTitle: "What we noticed",
+    leadsTo: "This link takes you to another site. The signs below are about:",
+    limits: "These are clues, not a verdict. A clean result doesn’t guarantee an honest shop.",
+    age: {
+      recent: {
+        title: "The domain was registered {age} ago",
+        text: "New shops can be honest. Take a closer look before you pay.",
+      },
+      old: {
+        title: "The domain was registered {age} ago",
+        text: "It has been around for a while. Old addresses can be sold, so keep looking.",
+      },
+      unknown: {
+        title: "We couldn’t find the domain’s age",
+        text: "Some country endings, such as .it or .de, don’t share it. This is neither good nor bad.",
+      },
+    },
+    name: {
+      known: {
+        title: "This is an address we know for {shop}",
+        text: "Check that the address in your browser is spelled exactly like this one.",
+      },
+      "other-ending": {
+        title: "Same name as {shop}, at an address we don’t know",
+        text: "It may be one of their own sites. Compare it with the address you usually use.",
+      },
+      swapped: {
+        title: "The name looks like {shop}, with different letters",
+        text: "Compare each letter with the address you usually use.",
+      },
+      close: {
+        title: "The name is very close to {shop}",
+        text: "It may be a coincidence. Check that this is the shop you meant.",
+      },
+      "extra-words": {
+        title: "The name contains {shop}, with extra words",
+        text: "Anyone can register a name like this. Go to the shop through its usual address.",
+      },
+      borrowed: {
+        title: "{shop} appears in front, but the site belongs to someone else",
+        text: "What counts is the end of the name, just before the first slash.",
+      },
+      "mixed-letters": {
+        title: "The name mixes different alphabets",
+        text: "Some letters look the same but aren’t. Type the shop’s address yourself.",
+      },
+      clear: {
+        title: "The name doesn’t look like a copy",
+        text: "We compared it with a list of popular shops. Our list isn’t complete.",
+      },
+    },
+    https: {
+      on: {
+        title: "The connection is encrypted",
+        text: "That’s normal today. The padlock alone proves nothing.",
+      },
+      off: {
+        title: "The connection isn’t encrypted",
+        text: "What you type could be read on the way. Don’t enter card details here.",
+      },
+      untrusted: {
+        title: "The site’s security certificate has a problem",
+        text: "It may be a simple mistake. Don’t enter card details until it’s fixed.",
+      },
+      unknown: {
+        title: "We couldn’t check the connection",
+        text: "The site didn’t answer us in time. It may still work for you.",
+      },
+    },
+    page: {
+      contact: {
+        found: "We found a way to contact them",
+        missing: "We couldn’t find contact details",
+        text: "Try it before you buy. A quick question tells you a lot.",
+      },
+      returns: {
+        found: "We found a returns section",
+        missing: "We couldn’t find a returns section",
+        text: "Read it. Look at who pays for returns and where they go.",
+      },
+      legal: {
+        found: "We found terms or company details",
+        missing: "We couldn’t find terms or company details",
+        text: "Check that a company name and an address are written there.",
+      },
+      missingText: "We only read the home page. It may be somewhere else on the site.",
+      unread: "We couldn’t read the home page. Some sites turn away automatic visits.",
+    },
+    manualTitle: "Check these yourself",
+    manual: [
+      {
+        title: "Search the shop’s name and “reviews”",
+        text: "Read what people say on other sites, not only on the shop’s own pages.",
+      },
+      {
+        title: "Pay by card, or a service with buyer protection",
+        text: "You have a better chance of getting your money back if something goes wrong.",
+      },
+      {
+        title: "Be wary of bank transfer, crypto or gift cards",
+        text: "Money sent this way is very hard to get back.",
+      },
+    ],
+    paidTitle: "Paid already?",
+    paid: [
+      {
+        title: "Call your bank right away",
+        text: "Use the number on the back of your card. Ask to block the card and dispute the payment.",
+      },
+      {
+        title: "Keep everything",
+        text: "Save the order, the emails, the site’s address and screenshots.",
+      },
+      {
+        title: "Report it",
+        text: "Tell your country’s official service. It also helps protect other people.",
+      },
+    ],
+    services: [
+      {
+        name: "United States: ReportFraud.ftc.gov",
+        url: "https://reportfraud.ftc.gov",
+      },
+      {
+        name: "United Kingdom: Report Fraud",
+        url: "https://www.reportfraud.police.uk",
+      },
+      {
+        name: "Canada: Canadian Anti-Fraud Centre",
+        url: "https://antifraudcentre-centreantifraude.ca",
+      },
+      {
+        name: "Shop in another country: econsumer.gov",
+        url: "https://econsumer.gov",
+      },
+    ],
+    servicesNote: "Somewhere else? Your bank or local police can tell you where to report.",
   },
   closing: {
     title: "Tonight, pick a word together.",

@@ -64,7 +64,7 @@ export const it: Dictionary = {
   },
   shop: {
     title: "Questo negozio esiste davvero?",
-    soon: "In arrivo",
+    cta: "Guarda un negozio",
     text: "Hai trovato il regalo perfetto su un sito mai sentito? Incolla il link. Vedrai che cosa sembra normale e che cosa merita un secondo sguardo, con parole semplici.",
     text2: "Mostra degli indizi, non un verdetto. A decidere sei tu.",
     example: "Esempio, negozio inventato",
@@ -147,6 +147,152 @@ export const it: Dictionary = {
     printTitle: "Il vostro biglietto di famiglia",
     printSteps: "Ritaglia lungo la linea tratteggiata, piega a metà e metti il biglietto nel portafoglio.",
     file: "biglietto-privato",
+  },
+  check: {
+    metaTitle: "Questo negozio esiste davvero? Controlla prima di pagare | Holiday Safety Kit",
+    metaDescription: "Incolla il link di un negozio che non conosci. Scopri da quanto esiste il sito, se il nome imita un marchio noto e che cosa controllare prima di pagare.",
+    text: "Incolla il link di un negozio che non conosci. Ti mostriamo quello che si vede da fuori, con parole semplici. A decidere sei tu.",
+    label: "Link o nome del sito",
+    placeholder: "nome-negozio.it",
+    button: "Guarda il negozio",
+    loading: "Un attimo…",
+    loadingLong: "Stiamo guardando il negozio. Può servire qualche secondo.",
+    privacy: "Il nostro server visita la pagina iniziale del negozio e chiede informazioni al registro pubblico dei domini. Non salviamo né registriamo il tuo link, e il negozio non vede te.",
+    errors: {
+      invalid: "Non possiamo guardare questo indirizzo. Controlla il link e riprova, per esempio nome-negozio.it.",
+      "not-found": "Non abbiamo trovato nessun sito a questo indirizzo. Controlla come è scritto.",
+      failed: "Qualcosa si è inceppato da noi. Riprova tra un attimo.",
+      busy: "Sono tanti controlli in poco tempo. Aspetta un minuto e riprova.",
+    },
+    resultTitle: "Che cosa abbiamo notato",
+    leadsTo: "Questo link porta a un altro sito. Gli indizi qui sotto riguardano:",
+    limits: "Sono indizi, non un verdetto. Un risultato senza avvisi non garantisce che il negozio sia onesto.",
+    age: {
+      recent: {
+        title: "Il dominio è stato registrato {age} fa",
+        text: "Un negozio nuovo può essere onesto. Guarda meglio prima di pagare.",
+      },
+      old: {
+        title: "Il dominio è stato registrato {age} fa",
+        text: "Esiste da un po’. Un vecchio indirizzo si può rivendere, quindi guarda anche il resto.",
+      },
+      unknown: {
+        title: "Non abbiamo trovato l’età del dominio",
+        text: "Alcune estensioni, come .it o .de, non la comunicano. Non è un segno buono né cattivo.",
+      },
+    },
+    name: {
+      known: {
+        title: "È un indirizzo che conosciamo di {shop}",
+        text: "Controlla che l’indirizzo nel tuo browser sia scritto esattamente così.",
+      },
+      "other-ending": {
+        title: "Stesso nome di {shop}, a un indirizzo che non conosciamo",
+        text: "Forse è uno dei loro siti. Confrontalo con l’indirizzo che usi di solito.",
+      },
+      swapped: {
+        title: "Il nome somiglia a {shop}, con lettere diverse",
+        text: "Confronta ogni lettera con l’indirizzo che usi di solito.",
+      },
+      close: {
+        title: "Il nome è molto vicino a {shop}",
+        text: "Può essere un caso. Controlla che sia proprio il negozio che cercavi.",
+      },
+      "extra-words": {
+        title: "Il nome contiene {shop}, con parole in più",
+        text: "Chiunque può registrare un nome così. Meglio passare dall’indirizzo che usi di solito.",
+      },
+      borrowed: {
+        title: "All’inizio c’è {shop}, ma il sito è di qualcun altro",
+        text: "Conta la fine del nome, subito prima della prima barra.",
+      },
+      "mixed-letters": {
+        title: "Il nome mescola alfabeti diversi",
+        text: "Alcune lettere sembrano uguali ma non lo sono. Scrivi tu l’indirizzo del negozio.",
+      },
+      clear: {
+        title: "Il nome non sembra una copia",
+        text: "Lo abbiamo confrontato con un elenco di negozi noti. Il nostro elenco non è completo.",
+      },
+    },
+    https: {
+      on: {
+        title: "La connessione è cifrata",
+        text: "Oggi è normale. Il lucchetto da solo non dimostra nulla.",
+      },
+      off: {
+        title: "La connessione non è cifrata",
+        text: "Quello che scrivi può essere letto lungo il percorso. Non inserire i dati della carta.",
+      },
+      untrusted: {
+        title: "Il certificato di sicurezza del sito ha un problema",
+        text: "Può essere una semplice svista. Non inserire i dati della carta finché non è risolto.",
+      },
+      unknown: {
+        title: "Non siamo riusciti a controllare la connessione",
+        text: "Il sito non ci ha risposto in tempo. Forse da te funziona.",
+      },
+    },
+    page: {
+      contact: {
+        found: "Abbiamo trovato un modo per contattarli",
+        missing: "Non abbiamo trovato i contatti",
+        text: "Provalo prima di comprare. Una semplice domanda dice molto.",
+      },
+      returns: {
+        found: "Abbiamo trovato una pagina sui resi",
+        missing: "Non abbiamo trovato una pagina sui resi",
+        text: "Leggila. Guarda chi paga il reso e dove va spedito.",
+      },
+      legal: {
+        found: "Abbiamo trovato condizioni o dati dell’azienda",
+        missing: "Non abbiamo trovato condizioni o dati dell’azienda",
+        text: "Controlla che ci siano il nome dell’azienda, un indirizzo e la partita IVA.",
+      },
+      missingText: "Leggiamo solo la pagina iniziale. Forse si trova altrove nel sito.",
+      unread: "Non siamo riusciti a leggere la pagina iniziale. Alcuni siti rifiutano le visite automatiche.",
+    },
+    manualTitle: "Controlla anche tu",
+    manual: [
+      {
+        title: "Cerca il nome del negozio e “recensioni”",
+        text: "Leggi che cosa se ne dice altrove, non solo sul sito del negozio.",
+      },
+      {
+        title: "Paga con carta o con un servizio che protegge chi compra",
+        text: "Se qualcosa va storto, hai più possibilità di riavere i soldi.",
+      },
+      {
+        title: "Attenzione a bonifici, criptovalute e carte regalo",
+        text: "I soldi mandati così sono molto difficili da recuperare.",
+      },
+    ],
+    paidTitle: "Hai già pagato?",
+    paid: [
+      {
+        title: "Chiama subito la tua banca",
+        text: "Usa il numero sul retro della carta. Chiedi di bloccarla e di contestare il pagamento.",
+      },
+      {
+        title: "Conserva tutto",
+        text: "Salva l’ordine, le e-mail, l’indirizzo del sito e gli screenshot.",
+      },
+      {
+        title: "Segnala l’accaduto",
+        text: "Avvisa il servizio ufficiale del tuo paese. Aiuti a proteggere anche gli altri.",
+      },
+    ],
+    services: [
+      {
+        name: "Italia: Polizia Postale",
+        url: "https://www.commissariatodips.it",
+      },
+      {
+        name: "Negozio in un altro paese: econsumer.gov",
+        url: "https://econsumer.gov",
+      },
+    ],
+    servicesNote: "Sei altrove? La tua banca o la polizia può dirti dove fare la segnalazione.",
   },
   closing: {
     title: "Stasera, scegli una parola in famiglia.",

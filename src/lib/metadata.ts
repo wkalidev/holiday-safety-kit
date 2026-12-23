@@ -5,7 +5,7 @@ import { locales, type Locale } from "./i18n";
 const ogLocale: Record<Locale, string> = { en: "en_US", fr: "fr_FR", it: "it_IT" };
 
 /** Pages that exist in every language, as paths after the language code. */
-export const pages = ["", "/card"] as const;
+export const pages = ["", "/card", "/shop"] as const;
 export type Page = (typeof pages)[number];
 
 export const languageLinks = (page: Page) =>
