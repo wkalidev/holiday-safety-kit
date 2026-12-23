@@ -13,6 +13,7 @@ export const it: Dictionary = {
     tools: {
       card: "Parola segreta",
       shop: "Controlla un negozio",
+      message: "Messaggio o chiamata strana",
       help: "Ho cliccato o pagato",
       fridge: "Foglio per il frigo",
     },
@@ -36,6 +37,7 @@ export const it: Dictionary = {
     tools: {
       card: { title: "Crea la nostra parola segreta", text: "Scegliete una parola insieme, poi stampa il biglietto. Se una chiamata ti sembra strana, chiedi la parola." },
       shop: { title: "Controlla un negozio prima di pagare", text: "Incolla un link e guarda che cosa sembra normale e che cosa merita un secondo sguardo." },
+      message: { title: "Un messaggio o una chiamata strana?", text: "Tocca qualche risposta e vedi gli indizi, e come verificare con la vera persona." },
       help: { title: "Aiuto, ho cliccato o pagato", text: "I primi passi in ordine e i contatti ufficiali di otto paesi." },
       fridge: { title: "Stampa il foglio per il frigo", text: "Quattro regole semplici a caratteri grandi, per nonni e bambini." },
     },
@@ -330,6 +332,10 @@ export const it: Dictionary = {
       {
         title: "Il foglio per il frigo",
         text: ["I numeri che aggiungi restano in questa pagina, come quelli del biglietto. Non li riceviamo mai. Il foglio non contiene mai la parola segreta, ma chi entra in cucina può leggere i numeri."],
+      },
+      {
+        title: "Il controllo di un messaggio",
+        text: ["Tutto avviene nel tuo browser, con una lista fissa di domande e risposte. Non chiediamo nessun testo, nessuna IA legge niente e le tue risposte non ci arrivano mai."],
       },
       {
         title: "La pagina di aiuto",

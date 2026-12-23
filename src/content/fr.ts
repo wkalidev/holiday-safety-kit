@@ -13,6 +13,7 @@ export const fr: Dictionary = {
     tools: {
       card: "Mot secret",
       shop: "Vérifier une boutique",
+      message: "Message ou appel étrange",
       help: "J’ai cliqué ou payé",
       fridge: "Feuille du frigo",
     },
@@ -36,6 +37,7 @@ export const fr: Dictionary = {
     tools: {
       card: { title: "Créer notre mot secret", text: "Choisissez un mot en famille, puis imprimez la carte. Si un appel vous semble étrange, demandez le mot." },
       shop: { title: "Vérifier une boutique avant de payer", text: "Collez un lien et voyez ce qui paraît normal, et ce qui mérite un second regard." },
+      message: { title: "Un message ou un appel étrange ?", text: "Touchez quelques réponses, voyez les indices et comment vérifier auprès de la vraie personne." },
       help: { title: "À l’aide, j’ai cliqué ou payé", text: "Les premiers gestes dans l’ordre, et les contacts officiels de huit pays." },
       fridge: { title: "Imprimer la feuille du frigo", text: "Quatre règles simples en gros caractères, pour les grands-parents et les enfants." },
     },
@@ -330,6 +332,10 @@ export const fr: Dictionary = {
       {
         title: "La feuille du frigo",
         text: ["Les numéros ajoutés restent sur cette page, comme ceux de la carte. Nous ne les recevons jamais. La feuille ne contient jamais votre mot secret, mais toute personne dans votre cuisine peut lire les numéros."],
+      },
+      {
+        title: "La vérification d’un message",
+        text: ["Tout se passe dans votre navigateur, avec une liste fixe de questions et de réponses. Aucun texte n’est demandé, aucune IA ne lit quoi que ce soit, et vos réponses ne nous parviennent jamais."],
       },
       {
         title: "La page d’aide",

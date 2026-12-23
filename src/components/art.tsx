@@ -1,7 +1,7 @@
 import { bowPath, markPath } from "./logo-paths";
 
 /** One small illustration per tool, drawn with the same shapes and light. */
-export type ArtName = "card" | "shop" | "help" | "fridge";
+export type ArtName = "card" | "shop" | "help" | "fridge" | "message";
 
 export function Art({ name, className }: { name: ArtName; className?: string }) {
   return (
@@ -103,6 +103,26 @@ const drawings: Record<ArtName, React.ReactNode> = {
       <path d="M74 172v6M166 172v6" stroke="#1d6b51" strokeWidth="9" strokeLinecap="round" />
       {sparkle(32, 48, 10, "#ffb547")}
       {sparkle(210, 104, 8, "#5fe0b0")}
+    </>
+  ),
+  message: (
+    <>
+      <ellipse cx="112" cy="176" rx="80" ry="8" fill="#000" opacity=".35" />
+      <g transform="rotate(-6 96 96)">
+        <rect x="52" y="14" width="88" height="156" rx="17" fill="#2b3d52" />
+        <rect x="60" y="24" width="72" height="136" rx="9" fill="#16212d" />
+        <rect x="84" y="28" width="24" height="5" rx="2.500" fill="#2b3d52" />
+        <rect x="67" y="46" width="44" height="17" rx="8" fill="#c4a0ff" />
+        <rect x="81" y="70" width="44" height="17" rx="8" fill="#f4efe6" />
+        <rect x="67" y="94" width="34" height="17" rx="8" fill="#c4a0ff" />
+        <circle cx="96" cy="142" r="8" fill="#ff6b81" />
+      </g>
+      <path d="M132 40h70a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-40l-22 20 4-20h-12a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16Z" fill="#c4a0ff" />
+      <path d="M132 40h70a16 16 0 0 1 16 16v6c-40-10-78-6-102 14V56a16 16 0 0 1 16-16Z" fill="#fff" opacity=".25" />
+      <path d="M155 68c1-15 26-15 26 1 0 11-13 11-13 21" fill="none" stroke="#1a1005" strokeWidth="8" strokeLinecap="round" />
+      <circle cx="168" cy="103" r="5" fill="#1a1005" />
+      {sparkle(28, 58, 10, "#ffb547")}
+      {sparkle(216, 148, 8, "#ff9ad5")}
     </>
   ),
 };

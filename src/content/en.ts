@@ -11,6 +11,7 @@ export const en = {
     tools: {
       card: "Family code word",
       shop: "Shop check",
+      message: "Strange message or call",
       help: "I clicked or paid",
       fridge: "Fridge sheet",
     },
@@ -34,6 +35,7 @@ export const en = {
     tools: {
       card: { title: "Make our family code word", text: "Choose a secret word together, then print the card. If a call feels wrong, ask for the word." },
       shop: { title: "Check a shop before paying", text: "Paste a link and see what looks normal and what deserves a second look." },
+      message: { title: "A strange message or call?", text: "Tap a few answers and see the clues, and how to check with the real person." },
       help: { title: "Help, I clicked or paid", text: "The first steps in order, and official contacts in eight countries." },
       fridge: { title: "Print the fridge sheet", text: "Four simple rules in large print, for grandparents and children." },
     },
@@ -328,6 +330,10 @@ export const en = {
       {
         title: "The fridge sheet",
         text: ["The numbers you add stay in this page, like those on the card. We never receive them. The sheet never contains your code word, but anyone in your kitchen can read the numbers."],
+      },
+      {
+        title: "The message check",
+        text: ["Everything happens in your browser, with a fixed list of questions and answers. No text is asked for, no AI reads anything, and your answers never reach us."],
       },
       {
         title: "The help page",
