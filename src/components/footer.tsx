@@ -17,6 +17,9 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         <Link href={`/${lang}/shop`} className={link}>
           {t.nav.shop}
         </Link>
+        <Link href={`/${lang}/privacy`} className={link}>
+          {t.privacy.link}
+        </Link>
         <a
           href="https://unsplash.com/photos/a-candle-is-lit-in-front-of-a-window-lrj7xeJlcb4"
           rel="noreferrer"

@@ -306,6 +306,42 @@ export const fr: Dictionary = {
     title: "Ce soir, choisissez un mot ensemble.",
     cta: "Créer notre carte",
   },
+  privacy: {
+    metaTitle: "Confidentialité | Holiday Safety Kit",
+    metaDescription: "Ce que devient ce que vous écrivez ici : la carte reste dans votre navigateur, et la boutique est visitée depuis notre serveur.",
+    link: "Confidentialité",
+    title: "Ce que devient ce que vous écrivez",
+    text: "Pas de compte, pas de cookies, pas de mesure d’audience, pas de base de données. Voici ce que fait chaque outil.",
+    sections: [
+      {
+        title: "La carte de famille",
+        text: [
+          "Votre mot secret, votre nom de famille et vos numéros restent dans cette page, dans votre navigateur. On ne les reçoit jamais. Actualisez ou fermez la page, et ils disparaissent.",
+          "La carte imprimée et l’image sont créées sur votre appareil. Les deux contiennent votre mot, alors choisissez bien à qui vous les donnez. Le bouton de partage envoie seulement un lien vers l’outil.",
+        ],
+      },
+      {
+        title: "La vérification d’une boutique",
+        text: [
+          "Le lien que vous collez est envoyé à notre serveur. Celui-ci cherche l’adresse du site, visite sa page d’accueil et demande au registre public quand le nom a été créé.",
+          "La boutique voit une visite de notre serveur, pas la vôtre. Si votre lien contient un code personnel, la boutique reçoit ce code. Quand c’est possible, collez seulement le nom du site.",
+          "Votre lien n’est ni enregistré ni noté dans un journal. La réponse s’affiche sur votre écran et n’est pas conservée.",
+        ],
+      },
+      {
+        title: "L’hébergeur du site",
+        text: [
+          "Le site est hébergé par Vercel. Comme la plupart des hébergeurs, il peut garder un certain temps des journaux techniques, par exemple votre adresse IP, la page ouverte et les sites contactés par notre serveur. On ne s’en sert pas pour vous suivre.",
+        ],
+      },
+      {
+        title: "Les autres entreprises",
+        text: [
+          "Les pages ne chargent rien depuis d’autres entreprises. Les polices et les images viennent de ce site. Si vous suivez un lien vers un autre site, ce sont ses propres règles qui s’appliquent.",
+        ],
+      },
+    ],
+  },
   footer: {
     promise: "Gratuit. Sans compte, sans cookies, sans pistage.",
     photo: "Photo d’Anne Nygård sur Unsplash",

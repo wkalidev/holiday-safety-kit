@@ -304,6 +304,42 @@ export const en = {
     title: "Tonight, pick a word together.",
     cta: "Make our family card",
   },
+  privacy: {
+    metaTitle: "Privacy | Holiday Safety Kit",
+    metaDescription: "What happens to what you type here: the card stays in your browser, and the shop check visits the shop from our server.",
+    link: "Privacy",
+    title: "What happens to what you type",
+    text: "No account, no cookies, no analytics, no database. Here is what each tool does.",
+    sections: [
+      {
+        title: "The family card",
+        text: [
+          "Your code word, family name and phone numbers stay in this page, in your browser. We never receive them. Refresh or close the page and they’re gone.",
+          "The printed card and the image are made on your device. Both contain your word, so choose carefully who gets them. The share button only sends a link to the tool.",
+        ],
+      },
+      {
+        title: "The shop check",
+        text: [
+          "The link you paste goes to our server. The server looks up the site’s address, visits its home page and asks the public domain registry when the name was registered.",
+          "The shop sees a visit from our server, not from you. If your link contains a personal code, the shop receives that code, so paste only the shop’s name when you can.",
+          "We don’t save your link or write it to a log. The answer is shown on your screen and isn’t kept.",
+        ],
+      },
+      {
+        title: "The company that hosts this site",
+        text: [
+          "The site runs on Vercel. Like most hosts, it may keep standard technical logs for a time, such as your IP address, the page you opened, and the sites our server contacted. We don’t use them to follow you.",
+        ],
+      },
+      {
+        title: "Other companies",
+        text: [
+          "The pages load nothing from other companies. Fonts and images come from this site. When you follow a link to another site, that site’s own rules apply.",
+        ],
+      },
+    ],
+  },
   footer: {
     promise: "Free. No account, no cookies, no tracking.",
     photo: "Photo by Anne Nygård on Unsplash",

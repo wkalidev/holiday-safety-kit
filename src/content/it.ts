@@ -298,6 +298,42 @@ export const it: Dictionary = {
     title: "Stasera, scegli una parola in famiglia.",
     cta: "Crea il nostro biglietto",
   },
+  privacy: {
+    metaTitle: "Privacy e dati | Holiday Safety Kit",
+    metaDescription: "Che fine fa quello che scrivi qui: il biglietto resta nel tuo browser, mentre il negozio viene visitato dal nostro server.",
+    link: "La tua privacy",
+    title: "Che fine fa quello che scrivi",
+    text: "Niente account, niente cookie, niente statistiche, nessun database. Ecco che cosa fa ogni strumento.",
+    sections: [
+      {
+        title: "Il biglietto di famiglia",
+        text: [
+          "La parola segreta, il cognome e i numeri di telefono restano in questa pagina, nel tuo browser. Non li riceviamo mai. Se aggiorni o chiudi la pagina, spariscono.",
+          "Il biglietto stampato e l’immagine vengono creati sul tuo dispositivo. Entrambi contengono la tua parola, quindi scegli bene a chi darli. Il pulsante di condivisione manda solo un link allo strumento.",
+        ],
+      },
+      {
+        title: "Il controllo di un negozio",
+        text: [
+          "Il link che incolli arriva al nostro server. Il server cerca l’indirizzo del sito, visita la pagina iniziale e chiede al registro pubblico quando è stato registrato il nome.",
+          "Il negozio vede una visita del nostro server, non la tua. Se il link contiene un codice personale, il negozio riceve quel codice. Quando puoi, incolla solo il nome del sito.",
+          "Non salviamo il tuo link e non lo scriviamo in nessun registro. La risposta appare sul tuo schermo e non viene conservata.",
+        ],
+      },
+      {
+        title: "Chi ospita il sito",
+        text: [
+          "Il sito è ospitato da Vercel. Come quasi tutti i servizi di hosting, può conservare per un po’ dei registri tecnici, per esempio il tuo indirizzo IP, la pagina aperta e i siti contattati dal nostro server. Non li usiamo per seguirti.",
+        ],
+      },
+      {
+        title: "Altre aziende",
+        text: [
+          "Le pagine non caricano nulla da altre aziende. Caratteri e immagini arrivano da questo sito. Se segui un link verso un altro sito, valgono le sue regole.",
+        ],
+      },
+    ],
+  },
   footer: {
     promise: "Gratis. Senza account, senza cookie, senza tracciamento.",
     photo: "Foto di Anne Nygård su Unsplash",
