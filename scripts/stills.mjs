@@ -7,7 +7,7 @@ import sharp from "sharp";
 const base = process.argv[2] ?? "http://localhost:3000";
 const only = process.argv[3];
 const css = `.og{position:fixed;inset:0;overflow:hidden;background:radial-gradient(38% 62% at 76% 50%,#ff983852,transparent 78%),radial-gradient(46% 20% at 76% 92%,#ff8f2e40,transparent 75%),#0A1017}
-.og h1{position:absolute;left:64px;top:176px;width:640px;font-size:88px;line-height:1;text-wrap:wrap}
+.og h1{position:absolute;left:64px;top:176px;width:640px;font-size:88px;line-height:1;white-space:pre-line}
 .og-logo{position:absolute;left:64px;top:52px;display:flex;gap:14px;align-items:center}
 .og-logo svg:first-child{width:52px;height:52px}
 .og-logo svg:last-child{display:block;height:28px;width:auto}
@@ -33,7 +33,7 @@ if (only !== "og") {
 
 const globe = `data:image/webp;base64,${(await readFile("public/globe/globe.webp")).toString("base64")}`;
 await Promise.all(
-  ["en", "fr"].map(async (lang) => {
+  ["en", "fr", "it"].map(async (lang) => {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
     page.setDefaultTimeout(20_000);
     await page.goto(`${base}/${lang}`);
