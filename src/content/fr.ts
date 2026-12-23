@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    title: "Holiday Safety Kit : le mot secret de la famille et la vérification des boutiques",
+    title: "Holiday Safety Kit : des outils gratuits contre les arnaques, pour toute la famille",
     description:
-      "Des outils gratuits pour toute la famille. Un mot secret en famille pour ne pas se faire avoir par une voix clonée, et les signes à regarder avant de payer sur une boutique inconnue.",
+      "Choisissez un mot secret en famille, vérifiez une boutique ou un message étrange, trouvez de l’aide si vous avez cliqué ou payé, et jouez au quiz. Gratuit, privé, sans compte.",
     ogAlt: "Une boule à neige en verre avec une petite maison aux fenêtres dorées.",
   },
   skip: "Aller au contenu",

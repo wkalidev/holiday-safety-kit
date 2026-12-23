@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: "Holiday Safety Kit: a family code word and a shop check",
+    title: "Holiday Safety Kit: free tools against scams, for every family",
     description:
-      "Free tools for the whole family. Agree on a family code word so a cloned voice can’t fool you, and see the warning signs before you pay an unknown shop.",
+      "Choose a family code word, check a shop or a strange message, get calm help if you clicked or paid, and play a quiz together. Free, private, no account.",
     ogAlt: "A glass snow globe with a small house inside, its windows glowing gold.",
   },
   skip: "Skip to content",

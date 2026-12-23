@@ -284,6 +284,9 @@ html[data-season="winter"] .hero-light {
     width: 11rem;
   }
 }
+.tool-art {
+  overflow: visible;
+}
 .tool-card:hover .tool-art {
   transform: translateY(-5px) rotate(-1.5deg) scale(1.04);
 }
