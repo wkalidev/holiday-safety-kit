@@ -26,7 +26,7 @@ for (const lang of ["en", "fr", "it"] as const) {
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       for (const code of ["en", "fr", "it", "x-default"])
         await expect(page.locator(`link[rel=alternate][hreflang="${code}"]`)).toHaveCount(1);
-      await expect(page.locator("meta[property='og:image']")).toHaveAttribute("content", new RegExp(`og-${lang}\\.jpg`));
+      await expect(page.locator("meta[property='og:image']")).toHaveAttribute("content", new RegExp(`/og/${lang}-home\\.jpg`));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       const other = { en: "fr", fr: "it", it: "en" }[lang];
       await page.locator(`header a[hreflang=${other}]`).click();
@@ -138,5 +138,10 @@ test("gold buttons open the card tool, and the sitemap lists every page", async 
   await gold.first().click();
   await expect(page).toHaveURL(/\/it\/card$/);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const lang of locales) for (const path of pages) expect(sitemap).toContain(`/${lang}${path}</loc>`);
+  for (const lang of locales)
+    for (const path of pages) {
+      expect(sitemap).toContain(`/${lang}${path}</loc>`);
+      // Each page has its own share image.
+      expect((await request.get(`/og/${lang}-${path.slice(1) || "home"}.jpg`)).headers()["content-type"]).toBe("image/jpeg");
+    }
 });

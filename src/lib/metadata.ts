@@ -13,7 +13,12 @@ export const languageLinks = (page: Page) =>
 
 export function pageMetadata(lang: Locale, page: Page, title: string, description: string): Metadata {
   const url = `/${lang}${page}`;
-  const image = { url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: dictionaries[lang].meta.ogAlt };
+  const image = {
+    url: `/og/${lang}-${page.slice(1) || "home"}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: page ? title : dictionaries[lang].meta.ogAlt,
+  };
   return {
     title,
     description,
