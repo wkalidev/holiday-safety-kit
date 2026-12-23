@@ -7,7 +7,7 @@
 
 <p align="center">
   Two free tools for safer holidays, in English, French and Italian.<br>
-  <a href="https://holiday-safety-kit.vercel.app">holiday-safety-kit.vercel.app</a>
+  <a href="https://holiday.wkalidev.com">holiday.wkalidev.com</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ It also lists what to check yourself, and what to do if you already paid.
 
 A [browser test](tests/e2e/card.spec.ts) fills in a card, prints, downloads and shares it in all three languages, then checks that none of those details appear in a request, address, log or shared text.
 
-Each language has a [privacy page](https://holiday-safety-kit.vercel.app/en/privacy) that says the same in plain words.
+Each language has a [privacy page](https://holiday.wkalidev.com/en/privacy) that says the same in plain words.
 
 ## How it works
 

@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const base = process.env.SITE_URL ?? "https://holiday-safety-kit.vercel.app";
+const base = process.env.SITE_URL ?? "https://holiday.wkalidev.com";
 const page = process.argv[2] ?? "/en";
 const runs = [];
 // Chrome sometimes crashes on shared machines. Those tries are printed and repeated, five at most.
