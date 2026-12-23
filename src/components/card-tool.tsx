@@ -189,6 +189,7 @@ export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
                       >
                         <input
                           type="radio"
+                          name={`${id}-count`}
                           className="sr-only"
                           checked={card.count === count}
                           onChange={() => (word && !card.own ? generate(count) : updateCard({ count }))}
