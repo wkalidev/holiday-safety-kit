@@ -10,7 +10,8 @@ export default defineConfig({
   // One worker keeps memory use low.
   workers: 1,
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 1 : 0,
+  // A dropped download on the way to a live site is not a bug in it.
+  retries: live ? 2 : process.env.CI ? 1 : 0,
   reporter: "list",
   use: { baseURL: live ?? `http://localhost:${port}`, trace: "retain-on-failure" },
   projects: live
