@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   // The first address moves to the current one. Checks from pages still open there keep working.
   redirects: async () => [
     {
+      source: "/",
+      has: [{ type: "host", value: "holiday-safety-kit.vercel.app" }],
+      destination: "https://holiday.wkalidev.com/",
+      permanent: true,
+    },
+    {
       source: "/:path((?!api/|_next/).*)",
       has: [{ type: "host", value: "holiday-safety-kit.vercel.app" }],
       destination: "https://holiday.wkalidev.com/:path",
