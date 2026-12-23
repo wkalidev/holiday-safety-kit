@@ -1,10 +1,14 @@
 import { randomInt } from "./random";
 
-const COLORS = ["#ffb547", "#ffe3b4", "#d98f22", "#f4efe6"];
+const GOLD = ["#ffb547", "#ffe3b4", "#d98f22", "#f4efe6"];
+const FESTIVE = ["#ffb547", "#ff6b81", "#ff9ad5", "#c4a0ff", "#8ccbff", "#5fe0b0", "#f4efe6"];
 const unit = () => randomInt(10_000) / 10_000;
 
-/** One short gold burst from the middle of an element. Does nothing with reduced motion. */
-export function goldBurst(origin: HTMLElement) {
+export const goldBurst = (origin: HTMLElement) => burst(origin, GOLD, 46);
+export const colorBurst = (origin: HTMLElement) => burst(origin, FESTIVE, 110);
+
+/** One short burst from the middle of an element. Does nothing with reduced motion. */
+function burst(origin: HTMLElement, colors: string[], count: number) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -16,7 +20,7 @@ export function goldBurst(origin: HTMLElement) {
   canvas.style.cssText = "position:fixed;inset:0;z-index:55;pointer-events:none";
   document.body.append(canvas);
 
-  const pieces = Array.from({ length: 46 }, () => {
+  const pieces = Array.from({ length: count }, () => {
     const angle = -Math.PI / 2 + (unit() - 0.5) * 2.4;
     const speed = 260 + unit() * 420;
     return {
@@ -26,7 +30,7 @@ export function goldBurst(origin: HTMLElement) {
       vy: Math.sin(angle) * speed,
       size: 4 + unit() * 6,
       spin: unit() * 6,
-      color: COLORS[randomInt(COLORS.length)]!,
+      color: colors[randomInt(colors.length)]!,
     };
   });
   const start = performance.now();
