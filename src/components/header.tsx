@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/content";
 import { locales, type Locale } from "@/lib/i18n";
+import { Garland } from "./garland";
 import { LogoMark, Wordmark } from "./logo";
 
 const languageNames: Record<Locale, string> = {
@@ -51,7 +52,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
   return (
     <header
       data-scrolled={scrolled}
-      className="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-gold/15 data-[scrolled=true]:bg-bg/75 data-[scrolled=true]:backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-bg/75 data-[scrolled=true]:backdrop-blur-xl"
     >
       <div className="shell flex h-18 items-center gap-2 sm:gap-3 lg:gap-6 xl:gap-8">
         <Link href={`/${lang}`} aria-label={t.home} className="mr-auto flex min-h-11 items-center gap-3">
@@ -72,6 +73,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
           <span className="max-sm:hidden">{t.cta}</span>
         </Link>
       </div>
+      <Garland />
     </header>
   );
 }
