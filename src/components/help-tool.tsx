@@ -107,7 +107,7 @@ export function HelpTool({ lang, t }: { lang: Locale; t: HelpText }) {
           )}
         </div>
 
-        <section aria-labelledby={`${id}-contacts`} className="rounded-3xl border border-gold/25 bg-surface p-5 sm:p-8 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
+        <section aria-labelledby={`${id}-contacts`} className="rounded-3xl border border-gold/25 bg-surface p-5 sm:p-8 lg:self-start">
           <h2 id={`${id}-contacts`} className="text-[1.9rem]">
             {t.countryTitle}
           </h2>

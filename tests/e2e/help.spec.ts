@@ -31,6 +31,12 @@ for (const lang of locales) {
     await country.selectOption("BE");
     await expect(page.getByRole("link", { name: t.call.replace("{phone}", "078 170 170") })).toHaveAttribute("href", "tel:078170170");
     await expect(page.getByTestId("contacts")).toContainText("2026");
+    // The whole list shows: no box with its own scrollbar.
+    expect(await page.getByTestId("contacts").evaluate((list) => {
+      for (let box: Element | null = list; box && box !== document.body; box = box.parentElement)
+        if (/auto|scroll/.test(getComputedStyle(box).overflowY)) return false;
+      return true;
+    })).toBe(true);
     await expectComfortable(page);
     await seen.expectPrivate("disconnect", "country=", "remote", "078");
 
