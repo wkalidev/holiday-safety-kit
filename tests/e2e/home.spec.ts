@@ -108,7 +108,8 @@ test("the headline keeps clear of the globe in every language", async ({ page },
       const { gap, lines, header } = await page.evaluate(async () => {
         await document.fonts.ready;
         const range = document.createRange();
-        range.selectNodeContents(document.querySelector("h1")!);
+        const shown = [...document.querySelectorAll("h1 > span")].find((span) => span.getClientRects().length)!;
+        range.selectNodeContents(shown);
         const rects = [...range.getClientRects()].filter((r) => r.width > 0);
         const globe = document.querySelector("[data-globe]")!.getBoundingClientRect();
         // The glass starts 23% into its square image.
