@@ -2,34 +2,20 @@
 
 import { useId, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
-import { filledContacts, updateCard, useCard, type Contact } from "@/lib/card-store";
+import { filledContacts, updateCard, useCard } from "@/lib/card-store";
 import { generatePhrase, MAX_WORD, phraseLines, phraseSize, wordWarning } from "@/lib/code-word";
 import { goldBurst } from "@/lib/confetti";
 import type { Locale } from "@/lib/i18n";
+import type { Paper } from "@/lib/paper";
 import { shareInvitation } from "@/lib/share";
 import { CardRules, FlipCard } from "./flip-card";
 import { LogoMark } from "./logo";
-import { PrintSheet, type Paper } from "./print-sheet";
+import { PrintSheet } from "./print-sheet";
+import { ContactFields, field, PaperSelect, privateField } from "./private-fields";
 import { ToolHero } from "./tool-hero";
 import { WordReel } from "./word-reel";
 
 const MASK = ["•••••", "•••••"];
-const field =
-  "block min-h-12 w-full rounded-xl border border-muted/45 bg-bg px-4 text-text placeholder:text-muted/80 hover:border-gold/60 focus-visible:outline-offset-2";
-
-/**
- * Fields have no name and are in no <form>, so they can't end up in an address.
- * Spell checkers, autofill and translators are told to stay away: some of them send text to a server.
- */
-const privateField = {
-  autoComplete: "off",
-  autoCorrect: "off",
-  spellCheck: false,
-  translate: "no",
-  "data-1p-ignore": true,
-  "data-lpignore": "true",
-  "data-gramm": "false",
-} as const;
 
 export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
   const tool = t.tool;
@@ -59,8 +45,6 @@ export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
     setFlipped(false);
     spin(!shown);
   };
-  const setContact = (index: number, change: Partial<Contact>) =>
-    updateCard({ contacts: card.contacts.map((c, i) => (i === index ? { ...c, ...change } : c)) });
 
   const download = async () => {
     try {
@@ -259,45 +243,9 @@ export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
                   onChange={(e) => updateCard({ family: e.target.value })}
                   className={`${field} mt-2`}
                 />
-                <fieldset className="mt-8">
-                  <legend className="font-semibold">{tool.contacts}</legend>
-                  <p className="mt-1 text-[0.9688rem] text-muted">{tool.contactsHint}</p>
-                  <div className="mt-3 grid gap-3">
-                    {card.contacts.map((contact, i) => (
-                      <div key={i} className="grid grid-cols-[1fr_1.25fr] gap-2">
-                        <input
-                          {...privateField}
-                          type="text"
-                          maxLength={18}
-                          aria-label={`${tool.contactN} ${i + 1}, ${tool.contactName}`}
-                          placeholder={tool.contactName}
-                          value={contact.name}
-                          onChange={(e) => setContact(i, { name: e.target.value })}
-                          className={field}
-                        />
-                        <input
-                          {...privateField}
-                          type="tel"
-                          maxLength={20}
-                          aria-label={`${tool.contactN} ${i + 1}, ${tool.contactPhone}`}
-                          placeholder={tool.contactPhone}
-                          value={contact.phone}
-                          onChange={(e) => setContact(i, { phone: e.target.value })}
-                          className={field}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  {card.contacts.length < 3 && (
-                    <button
-                      type="button"
-                      onClick={() => updateCard({ contacts: [...card.contacts, { name: "", phone: "" }] })}
-                      className="btn btn-quiet mt-3"
-                    >
-                      {tool.addContact}
-                    </button>
-                  )}
-                </fieldset>
+                <div className="mt-8">
+                  <ContactFields t={tool} />
+                </div>
               </section>
 
               <section aria-labelledby={`${id}-keep`} className="rounded-3xl border border-gold/25 bg-surface p-6 sm:p-8">
@@ -305,18 +253,9 @@ export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
                   {tool.keepTitle}
                 </h2>
                 <p className="mt-3 text-muted">{tool.keepText}</p>
-                <label htmlFor={`${id}-paper`} className="mt-6 block font-semibold">
-                  {tool.paper}
-                </label>
-                <select
-                  id={`${id}-paper`}
-                  value={paper}
-                  onChange={(e) => setPaper(e.target.value as Paper)}
-                  className={`${field} mt-2`}
-                >
-                  <option value="a4">{tool.papers.a4}</option>
-                  <option value="letter">{tool.papers.letter}</option>
-                </select>
+                <div className="mt-6">
+                  <PaperSelect id={`${id}-paper`} t={tool} paper={paper} onChange={setPaper} />
+                </div>
                 <div className="mt-5 grid gap-3">
                   <button
                     type="button"
