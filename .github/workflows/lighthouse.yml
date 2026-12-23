@@ -1,0 +1,23 @@
+name: Lighthouse
+
+# Run by hand to measure the live site on a phone profile, three times per page.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [/en, /fr, /it, /en/card, /en/shop, /en/privacy]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/lighthouse.mjs "${{ matrix.page }}"
