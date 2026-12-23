@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="public/brand/logo.svg" alt="Holiday Safety Kit" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo.svg">
+    <img src="public/brand/logo-mono.svg" alt="Holiday Safety Kit" width="360">
+  </picture>
 </p>
 
 <p align="center">Two free tools for safer holidays, in English, French and Italian.</p>
