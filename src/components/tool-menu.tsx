@@ -41,7 +41,7 @@ export function ToolMenu({ lang, label, names }: { lang: Locale; label: string; 
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="btn btn-quiet gap-2 whitespace-nowrap max-sm:px-3.5"
+        className="btn btn-quiet gap-2 whitespace-nowrap max-sm:min-h-[44px]! max-sm:px-3.5 max-sm:py-1!"
       >
         {label}
         <svg viewBox="0 0 16 16" className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

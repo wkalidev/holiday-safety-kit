@@ -38,7 +38,7 @@ export function ShopSection({ t, shopHref }: { t: Dictionary["shop"]; shopHref: 
               <i className="size-3 rounded-full bg-ice/25" />
               <i className="size-3 rounded-full bg-ice/25" />
             </span>
-            <span className="min-w-0 flex-1 truncate rounded-full bg-bg px-4 py-2 font-mono text-[0.875rem] text-ice sm:text-base">
+            <span className="min-w-0 flex-1 truncate rounded-full bg-bg px-4 py-2 font-mono text-[min(0.875rem,4.6vw)] text-ice sm:text-base">
               northpole-toys.example
             </span>
           </div>
@@ -82,7 +82,7 @@ function FakeShop({ label, sale }: { label: string; sale: string }) {
   return (
     <div role="img" aria-label={label} className="grid grid-rows-[auto_1fr] gap-4 p-5 max-lg:border-b max-lg:border-ice/12 sm:p-8 lg:p-10">
       <div className="flex min-h-24 items-center justify-between gap-4 overflow-hidden rounded-2xl bg-ice/90 px-5 text-bg sm:min-h-32 sm:px-7">
-        <span className="font-display text-[clamp(1.6rem,3.200vw,2.75rem)] leading-none">{sale}</span>
+        <span className="font-display text-[clamp(min(1.6rem,8.500vw),3.200vw,2.75rem)] leading-none">{sale}</span>
         <svg viewBox="0 0 60 60" className="size-14 shrink-0 sm:size-20" fill="currentColor">
           <path d="M8 24h44v8H8zM11 35h18v19H11zM32 35h17v19H32zM28 22c-3-9-15-14-17-7-1 5 7 8 17 7Zm4 0c3-9 15-14 17-7 1 5-7 8-17 7Z" />
         </svg>

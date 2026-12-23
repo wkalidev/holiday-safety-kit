@@ -201,7 +201,7 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
             <ul className="mt-4 pl-8">
               {contactsForShop(lang).map((contact) => (
                 <li key={contact.id}>
-                  <a href={contact.url && inLanguage(contact.url, lang)} rel="noreferrer" className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-text">
+                  <a href={contact.url && inLanguage(contact.url, lang)} rel="noreferrer" className="inline-flex min-h-11 items-center wrap-anywhere text-gold underline underline-offset-4 hover:text-text">
                     {contact.country === "other" ? "" : `${countryNames[contact.country]}: `}
                     {inLanguage(contact.name, lang)}
                   </a>

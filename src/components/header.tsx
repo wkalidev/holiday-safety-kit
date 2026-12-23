@@ -29,7 +29,7 @@ export function LanguageSwitch({ lang, label }: { lang: Locale; label: string })
           lang={locale}
           aria-label={`${locale.toUpperCase()}, ${languageNames[locale]}`}
           aria-current={locale === lang ? "true" : undefined}
-          className="grid size-11 place-items-center text-[0.9375rem] font-semibold text-muted underline-offset-8 hover:text-text aria-[current]:text-text aria-[current]:underline aria-[current]:decoration-gold aria-[current]:decoration-2"
+          className="grid min-h-[44px] min-w-[44px] place-items-center text-[0.9375rem] font-semibold text-muted underline-offset-8 hover:text-text aria-[current]:text-text aria-[current]:underline aria-[current]:decoration-gold aria-[current]:decoration-2"
         >
           {locale.toUpperCase()}
         </Link>
@@ -54,9 +54,9 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
       data-scrolled={scrolled}
       className="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-bg/75 data-[scrolled=true]:backdrop-blur-xl"
     >
-      <div className="shell flex h-18 items-center gap-2 sm:gap-3 lg:gap-6 xl:gap-8">
+      <div className="shell flex min-h-18 flex-wrap items-center justify-end gap-x-2 max-lg:py-[11px] sm:gap-3 lg:gap-6 xl:gap-8">
         <Link href={`/${lang}`} aria-label={t.home} className="mr-auto flex min-h-11 items-center gap-3">
-          <LogoMark className="size-9 text-gold sm:size-10" />
+          <LogoMark className="size-[36px] text-gold sm:size-[40px]" />
           <Wordmark className="hidden h-6 w-auto sm:block" />
         </Link>
         <LanguageSwitch lang={lang} label={t.language} />
