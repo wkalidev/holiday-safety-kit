@@ -1,0 +1,56 @@
+<p align="center">
+  <img src="public/brand/logo.svg" alt="Holiday Safety Kit" width="360">
+</p>
+
+<p align="center">Two free tools for safer holidays, in English, French and Italian.</p>
+
+![The home page: a snow globe with a small lit house, next to the words "This Christmas, scams stay outside."](docs/hero.png)
+
+## Family code word card
+
+A voice can be copied and a phone number can be faked. A secret word your family agreed on is much harder to guess.
+
+- Get a phrase of two or three simple words, or type your own. You get a gentle hint if it looks easy to guess.
+- The card shows the word on the front, hidden until you reveal it. The back says what to do when a call feels wrong, with room for up to three numbers you trust.
+- Print it at wallet size on A4 or US Letter, or save it as an image.
+
+## Is this shop real?
+
+Coming soon. Paste a link and see what looks normal and what deserves a second look. It will show clues, not a verdict.
+
+## How privacy works
+
+- The code word, family name and phone numbers stay in the page's memory. They are never sent, saved or put in a link. Refresh the page and they are gone.
+- The printed card and the image are made in your browser. Both contain your word, so keep them private.
+- The share button sends a fixed invitation and a link to the tool, nothing from your card.
+- No accounts, cookies, analytics or database. The site loads nothing from other companies.
+- The hosting provider may keep standard technical logs, such as the address of the page you visited.
+
+A [browser test](tests/e2e/card.spec.ts) fills in a card, prints, downloads and shares it in all three languages, then checks that none of those details appear in a request, address, log or shared text.
+
+## Run it on your computer
+
+You need Node.js 22 or newer. The first build needs internet access, because it downloads the fonts so the site can serve them itself.
+
+```bash
+git clone https://github.com/wkalidev/holiday-safety-kit.git
+cd holiday-safety-kit
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+| --- | --- |
+| `npm run lint` | Checks the code style |
+| `npm run typecheck` | Checks the types |
+| `npm test` | Runs the unit tests |
+| `npm run build` | Makes the production build |
+| `npm run test:e2e` | Runs the browser tests on that build. Run `npx playwright install chromium` once first |
+
+Built with Next.js, TypeScript, Tailwind CSS, Framer Motion and Three.js.
+
+## License
+
+[MIT](LICENSE). Photo credit in [CREDITS.md](CREDITS.md).
