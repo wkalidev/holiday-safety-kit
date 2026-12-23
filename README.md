@@ -5,7 +5,10 @@
   </picture>
 </p>
 
-<p align="center">Two free tools for safer holidays, in English, French and Italian.</p>
+<p align="center">
+  Two free tools for safer holidays, in English, French and Italian.<br>
+  <a href="https://holiday-safety-kit.vercel.app">holiday-safety-kit.vercel.app</a>
+</p>
 
 ![The home page: a snow globe with a small lit house, next to the words "This Christmas, scams stay outside."](docs/hero.png)
 
