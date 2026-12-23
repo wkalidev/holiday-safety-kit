@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-bg: #0a1017;
+  --color-surface: #121a24;
+  --color-raised: #1b2532;
+  --color-text: #f4efe6;
+  --color-muted: #a3aebb;
+  --color-gold: #ffb547;
+  --color-on-gold: #1a1005;
+  --color-cranberry: #d9334f;
+  --color-cranberry-text: #ff6b81;
+  --color-ice: #8ccbff;
+  --color-pine: #2f8f6b;
+  --color-pine-text: #6cc9a4;
+  --color-lime: #d6f048;
+
+  --font-display: var(--font-caprasimo), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-hero: clamp(2.6rem, 6.45vw, 6.5rem);
+  --text-title: clamp(2.3rem, 5.2vw, 4.75rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.028em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    box-shadow 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+@utility btn-gold {
+  color: var(--color-on-gold);
+  background: linear-gradient(#ffc56d, var(--color-gold) 55%);
+  box-shadow:
+    inset 0 1px 0 #ffe3b4,
+    0 0 0 1px #ffb54733,
+    0 12px 44px -10px #ffb54780;
+  &:hover {
+    box-shadow:
+      inset 0 1px 0 #fff0d6,
+      0 0 0 6px #ffb54726,
+      0 14px 70px -4px #ffb547b8;
+  }
+}
+
+@utility btn-quiet {
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9688rem;
+  border: 1px solid #ffb54759;
+  background: #ffb5470f;
+  &:hover {
+    border-color: var(--color-gold);
+    background: #ffb54721;
+    box-shadow: 0 0 34px -6px #ffb54780;
+  }
+}
+
+/* Very light grain: hides banding in the dark gradients. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero: light from the globe reaches the headline and the floor. */
+.hero-light {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(#000 78%, transparent);
+  pointer-events: none;
+  background:
+    radial-gradient(34% 44% at 73% 50%, #ff983840, #ff8f2e14 52%, transparent 76%),
+    radial-gradient(62% 20% at 73% 86%, #ff8f2e2e, transparent 72%),
+    radial-gradient(70% 80% at 66% 55%, #ff8f2e12, transparent 75%);
+}
+@media (max-width: 1023px) {
+  .hero-light {
+    background:
+      radial-gradient(75% 24% at 50% 73%, #ff983838, #ff8f2e12 55%, transparent 80%),
+      radial-gradient(90% 9% at 50% 91%, #ff8f2e2b, transparent 75%);
+  }
+}
+
+/* French words are longer: keep the headline clear of the globe. */
+.text-hero:lang(fr) {
+  font-size: clamp(2.6rem, 5.8vw, 6rem);
+}
+
+/* Family card */
+.card-scene {
+  perspective: 1500px;
+  container-type: inline-size;
+}
+.card-body {
+  position: relative;
+  aspect-ratio: 1.52;
+  transform-style: preserve-3d;
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6.2cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background:
+    radial-gradient(80% 90% at 12% 0%, #e8455f 0%, transparent 62%),
+    radial-gradient(90% 110% at 100% 100%, #5a0f20 0%, transparent 70%), #a8213a;
+}
+.card-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(90% 90% at 90% 0%, #a8213a 0%, transparent 65%), #64122a;
+}
+.card-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    70% 90% at var(--lx, 22%) var(--ly, 0%),
+    #ffe9c4,
+    #ffb547 30%,
+    #ffb54759 62%,
+    #ffb5472e
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(48% 60% at var(--lx, 22%) var(--ly, 0%), #ffd9954d, transparent 72%);
+}
+
+/* Browser panel, lit by cold light from above. */
+.ice-panel {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(#17212d, #0e151e 40%);
+  box-shadow:
+    0 -40px 140px -50px #8ccbff59,
+    0 60px 120px -60px #000;
+}
+.ice-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(#d5ecff, #8ccbff66 14%, #8ccbff21 50%, #8ccbff17);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 70;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
