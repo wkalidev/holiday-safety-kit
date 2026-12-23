@@ -35,9 +35,11 @@ A voice can be copied and a phone number can be faked. A secret word your family
 Paste a link and see what looks normal and what deserves a second look. It shows clues, not a verdict, and a clean result doesn't guarantee an honest shop.
 
 - How long ago the domain was registered, when its registry shares that. Some endings, such as `.it` and `.de`, don't.
-- Whether the name copies a popular shop, with swapped letters or extra words. The list of shops is small and maintained by hand.
+- Whether the name copies a popular shop, with swapped letters or extra words. A copied name comes first, with the characters that differ. The list of shops is small and maintained by hand.
 - Whether the connection is encrypted. The padlock alone proves nothing.
-- Whether the home page links to contact, returns and company details. Some sites turn away automatic visits, and then the answer is "unknown".
+- Whether the home page links to contact, returns and company details.
+
+Whatever the site or the registry didn't show is grouped at the end, with the reason.
 
 It also lists what to check yourself, and what to do if you already paid.
 
