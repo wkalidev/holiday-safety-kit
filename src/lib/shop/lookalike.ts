@@ -20,7 +20,7 @@ const letters = (text: string) =>
   [...text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "")].map((c) => TWINS[c] ?? c).join("");
 
 /** What a name looks like at a glance: twins replaced, "rn" read as "m", "vv" as "w", i and l alike. */
-const glance = (text: string) =>
+export const glance = (text: string) =>
   letters(text).replace(/[-_]/g, "").replace(/rn/g, "m").replace(/vv/g, "w").replace(/i/g, "l");
 
 /** Number of typing slips between two words: added, missing, changed or swapped letters. */
