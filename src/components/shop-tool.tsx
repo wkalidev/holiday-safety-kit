@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import type { CheckResult, ShopReport } from "@/lib/shop/check";
+import { ToolHero } from "./tool-hero";
 import { Signal, signalRow, type Status } from "./status";
 
 type Text = Dictionary["check"];
@@ -74,16 +75,13 @@ export function ShopTool({ lang, t, labels, title }: { lang: Locale; t: Text; la
   };
 
   return (
-    <div className="relative overflow-clip pt-28 pb-24 lg:pt-36 lg:pb-32">
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[60rem] mask-[linear-gradient(#000_60%,transparent)] bg-[radial-gradient(48%_36%_at_62%_34%,#8ccbff26,transparent_72%),radial-gradient(38%_30%_at_12%_14%,#ffb5472b,transparent_70%)]"
-      />
+    <div className="relative overflow-clip pb-16 lg:pb-24" style={{ "--accent": "#8ccbff" } as React.CSSProperties}>
+      <ToolHero art="shop" accent="#8ccbff" title={title}>
+        <p>{t.text}</p>
+      </ToolHero>
       <div className="shell relative">
-        <h1 className="max-w-[16ch] text-title">{title}</h1>
-        <p className="mt-6 max-w-[42rem] text-lg text-text/85">{t.text}</p>
 
-        <div className="mt-10 max-w-[52rem] rounded-3xl border border-ice/20 bg-surface p-5 sm:p-8">
+        <div className="tool-panel mt-8 max-w-[52rem] p-5 sm:p-8">
           <label htmlFor={`${id}-link`} className="block font-semibold">
             {t.label}
           </label>
@@ -154,6 +152,7 @@ export function ShopTool({ lang, t, labels, title }: { lang: Locale; t: Text; la
                   initial={reduced ? false : { opacity: 0, x: 28 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.15 + i * 0.4, type: "spring", stiffness: 120, damping: 18 }}
+                  data-status={signal.status}
                   className={signalRow}
                 >
                   <Signal label={labels[signal.status]} {...signal} />
@@ -164,7 +163,7 @@ export function ShopTool({ lang, t, labels, title }: { lang: Locale; t: Text; la
           </section>
         )}
 
-        <div className="mt-20 grid gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-16">
           <section aria-labelledby={`${id}-manual`}>
             <h2 id={`${id}-manual`} className="text-[1.9rem] lg:text-[2.25rem]">
               {t.manualTitle}

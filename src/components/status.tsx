@@ -15,7 +15,7 @@ const halo: Record<Status, string> = {
 export function Signal({ status, label, title, text }: { status: Status; label: string; title: string; text: string }) {
   return (
     <>
-      <span className={`grid size-11 place-items-center rounded-full ring-1 ${halo[status]} ${tone[status]}`}>
+      <span className={`signal-icon grid size-13 place-items-center rounded-full ring-1 ${halo[status]} ${tone[status]}`}>
         <StatusIcon status={status} />
       </span>
       <div className="min-w-0">
@@ -27,8 +27,7 @@ export function Signal({ status, label, title, text }: { status: Status; label: 
   );
 }
 
-export const signalRow =
-  "grid grid-cols-[2.75rem_1fr] gap-x-4 rounded-2xl bg-raised/70 p-4 shadow-[inset_0_1px_0_#8ccbff1f]";
+export const signalRow = "signal-row grid grid-cols-[3.25rem_1fr] gap-x-4 rounded-2xl p-4 sm:p-5";
 
 function StatusIcon({ status }: { status: Status }) {
   const paths: Record<Status, React.ReactNode> = {
@@ -42,7 +41,7 @@ function StatusIcon({ status }: { status: Status }) {
     unknown: <path d="M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18.500v.01" />,
   };
   return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       {paths[status]}
     </svg>
   );

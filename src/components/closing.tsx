@@ -5,7 +5,7 @@ import photo from "../../public/photo/lantern-window.jpg";
 
 export function Closing({ t, cardHref }: { t: Dictionary["closing"]; cardHref: string }) {
   return (
-    <section className="relative isolate flex min-h-[46rem] items-end overflow-clip lg:min-h-[52rem] lg:items-center">
+    <section className="relative isolate flex min-h-[38rem] items-end overflow-clip lg:min-h-[42rem] lg:items-center">
       <Image
         src={photo}
         alt=""
@@ -18,7 +18,7 @@ export function Closing({ t, cardHref }: { t: Dictionary["closing"]; cardHref: s
         className="absolute inset-0 -z-10 bg-[linear-gradient(#0a1017,transparent_14%,transparent_52%,#0a1017_71%)] lg:bg-[linear-gradient(#0a1017,transparent_22%,transparent_78%,#0a1017),linear-gradient(90deg,#0a1017e6,transparent_58%)]"
       />
       <div className="shell pb-16 lg:pb-0">
-        <h2 className="max-w-[10ch] text-title lg:text-hero">{t.title}</h2>
+        <h2 className="living max-w-[10ch] text-title lg:text-hero">{t.title}</h2>
         <Link href={cardHref} className="btn btn-gold mt-9 text-lg max-sm:w-full">
           {t.cta}
         </Link>

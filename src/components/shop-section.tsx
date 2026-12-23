@@ -12,7 +12,7 @@ export function ShopSection({ t, shopHref }: { t: Dictionary["shop"]; shopHref: 
   const seen = useInView(list, { once: true, amount: 0.3 });
   const reduced = useReducedMotion();
   return (
-    <section id="shop-check" className="relative overflow-clip py-24 lg:py-36">
+    <section id="shop-check" className="relative overflow-clip py-12 lg:py-18">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(60%_42%_at_50%_44%,#8ccbff24,transparent_75%)]"
@@ -20,7 +20,7 @@ export function ShopSection({ t, shopHref }: { t: Dictionary["shop"]; shopHref: 
       <div className="shell relative">
         <div className="grid gap-x-8 gap-y-7 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <h2 className="max-w-[11ch] text-title">{t.title}</h2>
+            <h2 className="living max-w-[11ch] text-title">{t.title}</h2>
           </div>
           <div className="text-lg text-text/85 lg:col-span-5">
             <p>{t.text}</p>
@@ -31,7 +31,7 @@ export function ShopSection({ t, shopHref }: { t: Dictionary["shop"]; shopHref: 
           </div>
         </div>
 
-        <figure className="ice-panel mt-14 lg:mt-20">
+        <figure className="ice-panel mt-9 lg:mt-12">
           <div className="flex items-center gap-4 border-b border-ice/12 px-4 py-3.5 sm:px-6">
             <span aria-hidden className="hidden gap-2 sm:flex">
               <i className="size-3 rounded-full bg-ice/25" />
@@ -60,6 +60,7 @@ export function ShopSection({ t, shopHref }: { t: Dictionary["shop"]; shopHref: 
                       initial={false}
                       animate={seen || reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: 28 }}
                       transition={seen ? { delay: 0.35 + i * 0.55, type: "spring", stiffness: 120, damping: 18 } : { duration: 0 }}
+                      data-status={status}
                       className={signalRow}
                     >
                       <Signal status={status} label={t.status[status]} title={signal.title} text={signal.text} />

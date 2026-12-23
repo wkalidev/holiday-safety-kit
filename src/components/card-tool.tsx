@@ -10,6 +10,7 @@ import { shareInvitation } from "@/lib/share";
 import { CardRules, FlipCard } from "./flip-card";
 import { LogoMark } from "./logo";
 import { PrintSheet, type Paper } from "./print-sheet";
+import { ToolHero } from "./tool-hero";
 import { WordReel } from "./word-reel";
 
 const MASK = ["•••••", "•••••"];
@@ -89,22 +90,19 @@ export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <>
-      <div className="relative overflow-clip pt-28 pb-24 lg:pt-36 lg:pb-32">
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-[70rem] mask-[linear-gradient(#000_60%,transparent)] bg-[radial-gradient(46%_38%_at_28%_48%,#d9334f33,transparent_72%),radial-gradient(40%_34%_at_14%_18%,#ffb5472b,transparent_70%)]"
-        />
-        <div className="shell relative">
-          <h1 className="text-title">{tool.title}</h1>
-          <p className="mt-5 flex max-w-[46rem] items-start gap-3 text-lg text-text/85">
+      <div className="relative overflow-clip pb-16 lg:pb-24">
+        <ToolHero art="card" accent="#ff6b81" title={tool.title}>
+          <p className="flex items-start gap-3">
             <svg viewBox="0 0 24 24" className="mt-0.5 size-6 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <rect x="5" y="11" width="14" height="9.5" rx="2.5" />
               <path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2" />
             </svg>
             {tool.privacy}
           </p>
+        </ToolHero>
+        <div className="shell relative">
 
-          <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <div className="mt-9 grid gap-14 lg:mt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start" translate="no">
               <FlipCard
                 ref={face}

@@ -14,14 +14,14 @@ export function CardSection({ t }: { t: Dictionary["card"] }) {
   const word = t.words[rolls % t.words.length]!;
 
   return (
-    <section id="code-word" className="relative overflow-clip py-24 lg:py-36">
+    <section id="code-word" className="relative overflow-clip py-12 lg:py-18">
       <div
         aria-hidden
         className="absolute inset-0 mask-[linear-gradient(transparent,#000_22%,#000_80%,transparent)] bg-[radial-gradient(48%_52%_at_30%_52%,#d9334f38,transparent_72%),radial-gradient(38%_44%_at_16%_22%,#ffb54730,transparent_70%)] max-lg:bg-[radial-gradient(100%_30%_at_50%_66%,#d9334f38,transparent_75%),radial-gradient(80%_24%_at_20%_52%,#ffb5472b,transparent_70%)]"
       />
       <div className="shell relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:order-2 lg:col-span-5 lg:pl-8">
-          <h2 className="text-title">{t.title}</h2>
+          <h2 className="living text-title">{t.title}</h2>
           <p className="mt-7 text-lg text-text/85">{t.text}</p>
           <p className="mt-4 text-lg text-text/85">{t.text2}</p>
         </div>
