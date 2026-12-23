@@ -52,7 +52,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
   return (
     <header
       data-scrolled={scrolled}
-      className="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-bg/75 data-[scrolled=true]:backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-bg/96 data-[scrolled=true]:backdrop-blur-xl"
     >
       <div className="shell flex min-h-18 flex-wrap items-center justify-end gap-x-2 max-lg:py-[11px] sm:gap-3 lg:gap-6 xl:gap-8">
         <Link href={`/${lang}`} aria-label={t.home} className="mr-auto flex min-h-11 items-center gap-3">
