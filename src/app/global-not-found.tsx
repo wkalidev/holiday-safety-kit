@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { LogoMark } from "@/components/logo";
 import { dictionaries } from "@/content";
 import { fontVariables } from "@/lib/fonts";
@@ -7,7 +8,8 @@ import "./globals.css";
 
 export const metadata: Metadata = { title: "404 | Holiday Safety Kit" };
 
-export default function GlobalNotFound() {
+export default async function GlobalNotFound() {
+  await connection();
   return (
     <html lang="en" className={fontVariables}>
       <body className="grain">

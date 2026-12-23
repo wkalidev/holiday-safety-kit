@@ -11,7 +11,7 @@ test("redirects / by browser language, English by default", async ({ request }) 
 });
 
 test("unknown pages return 404", async ({ page }) => {
-  for (const path of ["/de", "/en/nothing"]) {
+  for (const path of ["/de", "/nowhere/at/all", "/en/nothing"]) {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.getByRole("link", { name: "Back to the home page" })).toBeVisible();
   }

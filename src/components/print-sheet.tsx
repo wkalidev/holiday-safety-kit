@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Dictionary } from "@/content";
 import { filledContacts, type Card } from "@/lib/card-store";
 import { phraseLines, phraseSize } from "@/lib/code-word";
@@ -9,11 +10,20 @@ const COPIES = 3;
 
 /** Paper only: thin black lines on white, both sides next to each other to fold. */
 export function PrintSheet({ card, t, paper }: { card: Card; t: Dictionary; paper: Paper }) {
+  // A constructed sheet: the security policy blocks inline <style> elements.
+  useEffect(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(`@page { size: ${paper === "a4" ? "A4" : "letter"}; margin: 12mm; }`);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    return () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter((other) => other !== sheet);
+    };
+  }, [paper]);
+
   const lines = phraseLines(card.word);
   const contacts = filledContacts(card.contacts);
   return (
     <div className="print-sheet notranslate" translate="no" aria-hidden>
-      <style>{`@page { size: ${paper === "a4" ? "A4" : "letter"}; margin: 12mm; }`}</style>
       <header>
         <strong>{t.tool.printTitle}</strong>
         <span>{t.tool.privateNote}</span>

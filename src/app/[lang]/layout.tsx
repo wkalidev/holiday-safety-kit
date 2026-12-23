@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MotionProvider } from "@/components/motion-provider";
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
+  // Rendered per request: the security policy needs a new one-time code each time.
+  await connection();
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = dictionaries[lang];
