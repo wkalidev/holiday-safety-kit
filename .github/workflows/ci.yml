@@ -31,6 +31,10 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        screen: [desktop, mobile]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -40,4 +44,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --project=${{ matrix.screen }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: traces-${{ matrix.screen }}
+          path: test-results
+          retention-days: 3
