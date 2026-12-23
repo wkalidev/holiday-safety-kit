@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import type { FridgeText } from "@/content/tools/fridge";
+import { useEarlyInput } from "@/lib/early-input";
 import { filledContacts, useCard, type Contact } from "@/lib/card-store";
 import type { Locale } from "@/lib/i18n";
 import { usePaper, type Paper } from "@/lib/paper";
@@ -42,6 +43,7 @@ function Sheet({ t, contacts, title }: { t: FridgeText; contacts: Contact[]; tit
 }
 
 export function FridgeTool({ lang, t, fields }: { lang: Locale; t: FridgeText; fields: FieldText }) {
+  useEarlyInput();
   const id = useId();
   const contacts = filledContacts(useCard().contacts);
   const [paper, setPaper] = useState<Paper>(lang === "en" ? "letter" : "a4");

@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
+import { useEarlyInput } from "@/lib/early-input";
 import { filledContacts, updateCard, useCard } from "@/lib/card-store";
 import { generatePhrase, MAX_WORD, phraseLines, phraseSize, wordWarning } from "@/lib/code-word";
 import { goldBurst } from "@/lib/confetti";
@@ -18,6 +19,7 @@ import { WordReel } from "./word-reel";
 const MASK = ["•••••", "•••••"];
 
 export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
+  useEarlyInput();
   const tool = t.tool;
   const card = useCard();
   const id = useId();

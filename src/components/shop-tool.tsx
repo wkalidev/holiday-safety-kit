@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
 import type { HelpText } from "@/content/tools/help";
+import { useEarlyInput } from "@/lib/early-input";
 import { contactsForShop, inLanguage } from "@/lib/help/contacts";
 import type { Locale } from "@/lib/i18n";
 import type { CheckResult, ShopReport } from "@/lib/shop/check";
@@ -15,6 +16,7 @@ type Text = Dictionary["check"];
 type State = { step: "idle" | "loading" } | { step: "done"; report: ShopReport } | { step: "error"; text: string };
 
 export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Locale; t: Text; labels: Record<Status, string>; title: string; countryNames: HelpText["countries"] }) {
+  useEarlyInput();
   const id = useId();
   const [link, setLink] = useState("");
   const [state, setState] = useState<State>({ step: "idle" });

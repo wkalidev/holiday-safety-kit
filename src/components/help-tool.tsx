@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import type { HelpText } from "@/content/tools/help";
+import { useEarlyInput } from "@/lib/early-input";
 import { contactsFor, countries, inLanguage, type Country } from "@/lib/help/contacts";
 import { planFor, situations, toggle, type Situation, type Step } from "@/lib/help/steps";
 import type { Locale } from "@/lib/i18n";
@@ -30,6 +31,7 @@ function Tick({ on }: { on: boolean }) {
 }
 
 export function HelpTool({ lang, t }: { lang: Locale; t: HelpText }) {
+  useEarlyInput();
   const id = useId();
   const { chosen, done, country } = memory.use();
   const plan = planFor(chosen);
