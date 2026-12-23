@@ -178,13 +178,28 @@ export const en = {
     privacy: "Our server visits the shop’s home page and asks the public domain registry about it. We don’t save or log your link, and the shop doesn’t see you.",
     errors: {
       invalid: "We can’t look at this address. Check the link and try again, for example shop-name.com.",
-      "not-found": "We couldn’t find a site at this address. Check the spelling.",
       failed: "Something got stuck on our side. Try again in a moment.",
       busy: "That’s a lot of checks in a short time. Wait a minute, then try again.",
     },
     resultTitle: "What we noticed",
     leadsTo: "This link takes you to another site. The signs below are about:",
     limits: "These are clues, not a verdict. A clean result doesn’t guarantee an honest shop.",
+    summary: {
+      nothing: "We couldn’t learn anything about this address. That’s no reason to trust it. Do the checks below before you pay anything.",
+      none: "Nothing stood out in what we could see. Do the checks below before you pay.",
+      one: "1 thing deserves your attention before you pay.",
+      many: "{n} things deserve your attention before you pay.",
+      link: "Go to the checks",
+    },
+    copy: {
+      seen: "This address",
+      usual: "The usual name",
+      look: "Look closely at",
+      advice: "Don’t enter your card or password here. Open the shop by typing its usual address yourself.",
+      message: "Strange message or call?",
+      paid: "I already paid",
+    },
+    unseen: { title: "What we couldn’t see", why: "Why we couldn’t see it" },
     age: {
       recent: {
         title: "The domain was registered {age} ago",
@@ -194,9 +209,27 @@ export const en = {
         title: "The domain was registered {age} ago",
         text: "It has been around for a while. Old addresses can be sold, so keep looking.",
       },
-      unknown: {
-        title: "We couldn’t find the domain’s age",
-        text: "Some country endings, such as .it or .de, don’t share it. This is neither good nor bad.",
+      gap: {
+        "no-registry": {
+          title: "Nobody publishes the age of .{ending} addresses",
+          text: "This ending has no public registry service that we can ask. That’s neither good nor bad.",
+        },
+        "no-answer": {
+          title: "The registry didn’t answer",
+          text: "We asked how old the domain is, but got no reply. You can try again in a moment.",
+        },
+        "no-date": {
+          title: "The registry didn’t give a date",
+          text: "It answered, but without saying when the domain was registered.",
+        },
+        hosted: {
+          title: "The age of this address says nothing",
+          text: "The shop uses a name that belongs to a hosting service, shared with many other shops.",
+        },
+        unregistered: {
+          title: "Nobody seems to have registered this name right now",
+          text: "Check the spelling. If the link came in a message, don’t trust that message without checking.",
+        },
       },
     },
     name: {
@@ -247,8 +280,8 @@ export const en = {
         text: "It may be a simple mistake. Don’t enter card details until it’s fixed.",
       },
       unknown: {
-        title: "We couldn’t check the connection",
-        text: "The site didn’t answer us in time. It may still work for you.",
+        title: "The site didn’t answer",
+        text: "So we couldn’t look at its connection, contact details, returns or company details.",
       },
     },
     page: {
@@ -268,7 +301,10 @@ export const en = {
         text: "Check that a company name and an address are written there.",
       },
       missingText: "We only read the home page. It may be somewhere else on the site.",
-      unread: "We couldn’t read the home page. Some sites turn away automatic visits.",
+      unread: {
+        title: "We couldn’t read the home page",
+        text: "Some sites turn away automatic visits. So we couldn’t look for contact details, returns or company details.",
+      },
     },
     manualTitle: "Check these yourself",
     manual: [

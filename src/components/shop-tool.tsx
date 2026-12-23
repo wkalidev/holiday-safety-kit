@@ -1,8 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import * as m from "framer-motion/m";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Dictionary } from "@/content";
 import type { HelpText } from "@/content/tools/help";
@@ -10,47 +8,17 @@ import { contactsForShop, inLanguage } from "@/lib/help/contacts";
 import type { Locale } from "@/lib/i18n";
 import type { CheckResult, ShopReport } from "@/lib/shop/check";
 import { ToolHero } from "./tool-hero";
-import { Signal, signalRow, type Status } from "./status";
+import { ShopResults } from "./shop-results";
+import type { Status } from "./status";
 
 type Text = Dictionary["check"];
 type State = { step: "idle" | "loading" } | { step: "done"; report: ShopReport } | { step: "error"; text: string };
-
-const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
-
-/** "12 days", "8 months" or "15 years", in the visitor's language. */
-function duration(lang: Locale, days: number) {
-  const [amount, unit] = days < 60 ? [days, "day"] : days < 730 ? [Math.floor(days / 30.44), "month"] : [Math.floor(days / 365.25), "year"];
-  return new Intl.NumberFormat(lang, { style: "unit", unit: unit as string, unitDisplay: "long" }).format(amount as number);
-}
-
-function signals(report: ShopReport, t: Text, lang: Locale): { status: Status; title: string; text: string }[] {
-  const { age, name, https, page } = report;
-  const values = {
-    age: age.days === null ? "" : duration(lang, age.days),
-    shop: "shop" in name ? name.shop : "",
-  };
-  const ageText = age.days === null ? t.age.unknown : age.status === "check" ? t.age.recent : t.age.old;
-  const part = (key: "contact" | "returns" | "legal") => ({
-    status: page[key],
-    title: page[key] === "good" ? t.page[key].found : t.page[key].missing,
-    text: page[key] === "good" ? t.page[key].text : page.read ? t.page.missingText : t.page.unread,
-  });
-  return [
-    { status: age.status, title: fill(ageText.title, values), text: ageText.text },
-    { status: name.status, title: fill(t.name[name.kind].title, values), text: fill(t.name[name.kind].text, values) },
-    { status: https.status, ...t.https[https.kind] },
-    part("contact"),
-    part("returns"),
-    part("legal"),
-  ];
-}
 
 export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Locale; t: Text; labels: Record<Status, string>; title: string; countryNames: HelpText["countries"] }) {
   const id = useId();
   const [link, setLink] = useState("");
   const [state, setState] = useState<State>({ step: "idle" });
   const heading = useRef<HTMLHeadingElement>(null);
-  const reduced = useReducedMotion();
 
   // Once the results are on the page, take keyboard and screen reader users to them.
   useEffect(() => {
@@ -148,27 +116,14 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
                 </span>
               </p>
             )}
-            <ul key={state.report.host} className="mt-7 grid gap-3">
-              {signals(state.report, t, lang).map((signal, i) => (
-                <m.li
-                  key={i}
-                  initial={reduced ? false : { opacity: 0, x: 28 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.4, type: "spring", stiffness: 120, damping: 18 }}
-                  data-status={signal.status}
-                  className={signalRow}
-                >
-                  <Signal label={labels[signal.status]} {...signal} />
-                </m.li>
-              ))}
-            </ul>
+            <ShopResults key={state.report.host} report={state.report} lang={lang} t={t} labels={labels} manualId={`${id}-manual`} />
             <p className="mt-6 text-lg font-medium">{t.limits}</p>
           </section>
         )}
 
         <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-16">
           <section aria-labelledby={`${id}-manual`}>
-            <h2 id={`${id}-manual`} className="text-[1.9rem] lg:text-[2.25rem]">
+            <h2 id={`${id}-manual`} className="scroll-mt-28 text-[1.9rem] lg:text-[2.25rem]">
               {t.manualTitle}
             </h2>
             <ul className="mt-6 grid gap-5">

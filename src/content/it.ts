@@ -180,13 +180,28 @@ export const it: Dictionary = {
     privacy: "Il nostro server visita la pagina iniziale del negozio e chiede informazioni al registro pubblico dei domini. Non salviamo né registriamo il tuo link, e il negozio non vede te.",
     errors: {
       invalid: "Non possiamo guardare questo indirizzo. Controlla il link e riprova, per esempio nome-negozio.it.",
-      "not-found": "Non abbiamo trovato nessun sito a questo indirizzo. Controlla come è scritto.",
       failed: "Qualcosa si è inceppato da noi. Riprova tra un attimo.",
       busy: "Sono tanti controlli in poco tempo. Aspetta un minuto e riprova.",
     },
     resultTitle: "Che cosa abbiamo notato",
     leadsTo: "Questo link porta a un altro sito. Gli indizi qui sotto riguardano:",
     limits: "Sono indizi, non un verdetto. Un risultato senza avvisi non garantisce che il negozio sia onesto.",
+    summary: {
+      nothing: "Non abbiamo scoperto nulla su questo indirizzo. Non è un motivo per fidarsi. Fai i controlli qui sotto prima di pagare qualsiasi cosa.",
+      none: "In quello che abbiamo potuto vedere, niente ha attirato la nostra attenzione. Fai i controlli qui sotto prima di pagare.",
+      one: "1 cosa merita la tua attenzione prima di pagare.",
+      many: "{n} cose meritano la tua attenzione prima di pagare.",
+      link: "Vai ai controlli",
+    },
+    copy: {
+      seen: "Questo indirizzo",
+      usual: "Il nome abituale",
+      look: "Guarda bene",
+      advice: "Non inserire qui la carta o la password. Apri il negozio scrivendo tu il suo indirizzo abituale.",
+      message: "Messaggio o chiamata strana?",
+      paid: "Ho già pagato",
+    },
+    unseen: { title: "Che cosa non abbiamo potuto vedere", why: "Perché non l’abbiamo visto" },
     age: {
       recent: {
         title: "Il dominio è stato registrato {age} fa",
@@ -196,9 +211,27 @@ export const it: Dictionary = {
         title: "Il dominio è stato registrato {age} fa",
         text: "Esiste da un po’. Un vecchio indirizzo si può rivendere, quindi guarda anche il resto.",
       },
-      unknown: {
-        title: "Non abbiamo trovato l’età del dominio",
-        text: "Alcune estensioni, come .it o .de, non la comunicano. Non è un segno buono né cattivo.",
+      gap: {
+        "no-registry": {
+          title: "Nessuno pubblica l’età degli indirizzi .{ending}",
+          text: "Questa estensione non ha un registro pubblico a cui chiedere. Non è un segno buono né cattivo.",
+        },
+        "no-answer": {
+          title: "Il registro non ha risposto",
+          text: "Abbiamo chiesto da quanto esiste il dominio, senza risposta. Puoi riprovare tra un attimo.",
+        },
+        "no-date": {
+          title: "Il registro non ha dato una data",
+          text: "Ha risposto, ma senza dire quando è stato registrato il dominio.",
+        },
+        hosted: {
+          title: "L’età di questo indirizzo non dice nulla",
+          text: "Il negozio usa un nome che appartiene a un servizio di hosting, condiviso con molti altri negozi.",
+        },
+        unregistered: {
+          title: "Sembra che nessuno abbia registrato questo nome, al momento",
+          text: "Controlla come è scritto. Se il link è arrivato in un messaggio, non fidarti di quel messaggio senza verificare.",
+        },
       },
     },
     name: {
@@ -249,8 +282,8 @@ export const it: Dictionary = {
         text: "Può essere una semplice svista. Non inserire i dati della carta finché non è risolto.",
       },
       unknown: {
-        title: "Non siamo riusciti a controllare la connessione",
-        text: "Il sito non ci ha risposto in tempo. Forse da te funziona.",
+        title: "Il sito non ha risposto",
+        text: "Quindi non abbiamo potuto guardare la connessione, i contatti, i resi e i dati dell’azienda.",
       },
     },
     page: {
@@ -270,7 +303,10 @@ export const it: Dictionary = {
         text: "Controlla che ci siano il nome dell’azienda, un indirizzo e la partita IVA.",
       },
       missingText: "Leggiamo solo la pagina iniziale. Forse si trova altrove nel sito.",
-      unread: "Non siamo riusciti a leggere la pagina iniziale. Alcuni siti rifiutano le visite automatiche.",
+      unread: {
+        title: "Non siamo riusciti a leggere la pagina iniziale",
+        text: "Alcuni siti rifiutano le visite automatiche. Quindi non abbiamo potuto cercare i contatti, i resi e i dati dell’azienda.",
+      },
     },
     manualTitle: "Controlla anche tu",
     manual: [

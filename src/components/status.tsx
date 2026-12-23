@@ -29,7 +29,7 @@ export function Signal({ status, label, title, text }: { status: Status; label: 
 
 export const signalRow = "signal-row grid grid-cols-[3.25rem_1fr] gap-x-4 rounded-2xl p-4 sm:p-5";
 
-function StatusIcon({ status }: { status: Status }) {
+export function StatusIcon({ status }: { status: Status }) {
   const paths: Record<Status, React.ReactNode> = {
     good: <path d="m5 12.500 4.500 4.500L19 7.500" />,
     check: (

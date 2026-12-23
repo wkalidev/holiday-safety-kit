@@ -3,13 +3,23 @@ import { expect, test } from "@playwright/test";
 import { dictionaries } from "../../src/content";
 import { locales } from "../../src/lib/i18n";
 import type { ShopReport } from "../../src/lib/shop/check";
+import { caseNames, play, type Case } from "../unit/shop/cases";
+import { expectComfortable } from "./watch";
+
+type Text = (typeof dictionaries)["en"]["check"];
 
 const secret = "zorblat-quimby.com/gift?code=vexelroy";
 const report: ShopReport = {
   host: "zorblat-quimby.com",
   leadsTo: "<img src=x onerror=alert(1)>.com",
-  age: { status: "check", days: 12 },
-  name: { status: "check", kind: "swapped", shop: "Amazon" },
+  age: { status: "check", days: 12, gap: null, ending: "com" },
+  name: {
+    status: "check",
+    kind: "swapped",
+    shop: "Amazon",
+    difference: { seen: [{ text: "<b>", mark: false }, { text: "0", mark: true }], usual: [{ text: "amazon", mark: false }] },
+  },
+  answered: true,
   https: { status: "good", kind: "on" },
   page: { read: true, contact: "good", returns: "unknown", legal: "unknown" },
 };
@@ -32,11 +42,12 @@ for (const lang of locales) {
     await page.getByLabel(t.label).press("Enter");
 
     await expect(page.getByRole("heading", { name: t.resultTitle })).toBeFocused();
-    const rows = page.locator("section li").filter({ hasText: new RegExp(Object.values(shop.status).join("|")) });
-    await expect(rows).toHaveCount(6);
-    await expect(rows.nth(0)).toContainText("12");
-    await expect(rows.nth(0)).toContainText(shop.status.check);
-    await expect(rows.nth(1)).toContainText("Amazon");
+    const cards = page.locator("li[data-status]");
+    await expect(cards).toHaveCount(5);
+    await expect(cards.nth(0)).toContainText("Amazon");
+    await expect(cards.nth(0)).toContainText(shop.status.check);
+    await expect(cards.nth(1)).toContainText("12");
+    await expect(page.getByTestId("seen")).toHaveText("<b>0");
     await expect(page.getByText(t.limits)).toBeVisible();
     await expect(page.getByText(t.paidTitle)).toBeVisible();
     // Text from outside is shown as text.
@@ -53,10 +64,77 @@ for (const lang of locales) {
   });
 }
 
+/** Which kinds of card appear, top to bottom, and the sentence above them. */
+const expected: Record<Case, { cards: string[]; summary: (t: Text) => string; says: (t: Text) => string[]; never: (t: Text) => string[] }> = {
+  "lookalike-dead": {
+    cards: ["check", "check", "unknown"],
+    summary: (t) => t.summary.many.replace("{n}", "2"),
+    says: (t) => [t.copy.advice, t.https.unknown.title],
+    never: (t) => [t.age.gap.unregistered.title, t.page.unread.title, t.page.contact.missing],
+  },
+  unregistered: {
+    cards: ["check", "check", "unknown"],
+    summary: (t) => t.summary.many.replace("{n}", "2"),
+    says: (t) => [t.copy.advice, t.age.gap.unregistered.title, t.age.gap.unregistered.text, t.https.unknown.title],
+    never: (t) => [t.age.gap["no-answer"].title, t.page.contact.missing],
+  },
+  unreachable: {
+    cards: ["unknown"],
+    summary: (t) => t.summary.nothing,
+    says: (t) => [t.age.gap["no-registry"].title.replace("{ending}", "it"), t.https.unknown.title, t.summary.link],
+    never: (t) => [t.copy.advice, t.name.clear.title, t.summary.none],
+  },
+  "registry-timeout": {
+    cards: ["good", "good", "good", "good", "good", "unknown"],
+    summary: (t) => t.summary.none,
+    says: (t) => [t.age.gap["no-answer"].title, t.summary.link],
+    never: (t) => [t.https.unknown.title, t.copy.advice, ".it"],
+  },
+  known: {
+    cards: ["good", "good", "good", "good", "good", "good"],
+    summary: (t) => t.summary.none,
+    says: (t) => [t.name.known.title.replace("{shop}", "LEGO")],
+    never: (t) => [t.unseen.title, t.copy.advice],
+  },
+};
+
+for (const lang of locales)
+  test(`${lang}: puts what matters first in every situation`, async ({ page }) => {
+    const { check: t } = dictionaries[lang];
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let current: ShopReport;
+    await page.route("**/api/check", (route) => route.fulfill({ json: { ok: true, report: current } }));
+    await page.goto(`/${lang}/shop`);
+    for (const name of caseNames) {
+      current = await play(name);
+      const { cards, summary, says, never } = expected[name];
+      await page.getByLabel(t.label).fill("toys-one.com");
+      await page.getByRole("button", { name: t.button }).click();
+      await expect(page.getByTestId("host"), name).toHaveText(current.host);
+      await expect(page.getByTestId("summary"), name).toHaveText(summary(t));
+      const list = page.locator("li[data-status]");
+      expect(await list.evaluateAll((items) => items.map((item) => item.getAttribute("data-status"))), name).toEqual(cards);
+      const results = page.getByRole("region", { name: t.resultTitle });
+      for (const text of says(t)) await expect(results.getByText(text, { exact: true }), `${name}: ${text}`).toHaveCount(1);
+      for (const text of never(t)) await expect(results.getByText(text), `${name}: ${text}`).toHaveCount(0);
+      if (current.name.difference) {
+        await expect(page.getByTestId("marks")).toHaveText("0");
+        await expect(page.locator("[data-testid=seen] mark")).toHaveText("0");
+        // The warning is larger than any good sign.
+        const heights = await list.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
+        expect(Math.max(...heights)).toBe(heights[0]);
+        await expect(results.getByRole("link", { name: t.copy.message })).toHaveAttribute("href", `/${lang}/message`);
+        await expect(results.getByRole("link", { name: t.copy.paid })).toHaveAttribute("href", `/${lang}/help`);
+      }
+      if (cards.includes("unknown")) await results.getByText(t.unseen.why).click();
+      await expectComfortable(page);
+    }
+  });
+
 test("explains each problem in plain words", async ({ page }) => {
   const t = dictionaries.en.check;
   const replies = [
-    { status: 422, json: { ok: false, error: "not-found" }, text: t.errors["not-found"] },
+    { status: 422, json: { ok: false, error: "invalid" }, text: t.errors.invalid },
     { status: 429, json: {}, text: t.errors.busy },
     { status: 500, body: "oops", text: t.errors.failed },
   ];

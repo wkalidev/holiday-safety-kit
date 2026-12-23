@@ -1,9 +1,11 @@
+import { difference } from "@/lib/shop/difference";
+import { play } from "./cases";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/check/route";
 import { checkShop } from "@/lib/shop/check";
 import { checkName, slips } from "@/lib/shop/lookalike";
 import { readPage } from "@/lib/shop/page";
-import { domainAge, forgetRegistries } from "@/lib/shop/rdap";
+import { domainAge, forgetRegistries, type AgeGap } from "@/lib/shop/rdap";
 import { knownShops } from "@/lib/shop/shops";
 import { fakeNetwork, PUBLIC, redirect, type FakeReply } from "./fake-network";
 
@@ -51,31 +53,31 @@ describe("names", () => {
 describe("domain age", () => {
   it("reads the registration date over HTTPS", async () => {
     const { network, log } = fakeNetwork(names, { [IANA]: registryList, [record("toys-one.com")]: born(12) });
-    expect(await domainAge("www.toys-one.com", network)).toBe(12);
+    expect(await domainAge("www.toys-one.com", network)).toEqual({ days: 12, gap: null });
     await domainAge("toys-one.com", network);
     expect(log.filter(({ url }) => url === IANA)).toHaveLength(1);
   });
 
-  it.each<[string, Record<string, FakeReply>]>([
-    ["the registry list is down", { [IANA]: { status: 503 } }],
-    ["the registry list is broken", { [IANA]: json("nope", "application/json") }],
-    ["the registry times out", { [IANA]: registryList, [record("toys-one.com")]: Object.assign(new Error(), { code: "ETIMEDOUT" }) }],
-    ["the domain has no record", { [IANA]: registryList, [record("toys-one.com")]: { status: 404 } }],
-    ["the record has no date", { [IANA]: registryList, [record("toys-one.com")]: json({ events: [] }) }],
-    ["the record is strange", { [IANA]: registryList, [record("toys-one.com")]: json({ events: [null, { eventAction: "registration", eventDate: "soon" }] }) }],
-    ["the registry sends us to a private address", { [IANA]: registryList, [record("toys-one.com")]: redirect("http://169.254.169.254/") }],
-  ])("is unknown when %s", async (_, pages) => {
+  it.each<[string, AgeGap, Record<string, FakeReply>]>([
+    ["the registry list is down", "no-answer", { [IANA]: { status: 503 } }],
+    ["the registry list is broken", "no-answer", { [IANA]: json("nope", "application/json") }],
+    ["the registry times out", "no-answer", { [IANA]: registryList, [record("toys-one.com")]: Object.assign(new Error(), { code: "ETIMEDOUT" }) }],
+    ["the domain has no record", "unregistered", { [IANA]: registryList, [record("toys-one.com")]: { status: 404 } }],
+    ["the record has no date", "no-date", { [IANA]: registryList, [record("toys-one.com")]: json({ events: [] }) }],
+    ["the record is strange", "no-date", { [IANA]: registryList, [record("toys-one.com")]: json({ events: [null, { eventAction: "registration", eventDate: "soon" }] }) }],
+    ["the registry sends us to a private address", "no-answer", { [IANA]: registryList, [record("toys-one.com")]: redirect("http://169.254.169.254/") }],
+  ])("when %s, says %s", async (_, gap, pages) => {
     const { network, log } = fakeNetwork(names, pages);
-    expect(await domainAge("toys-one.com", network)).toBeNull();
+    expect(await domainAge("toys-one.com", network)).toEqual({ days: null, gap });
     expect(log.every(({ address }) => address === PUBLIC)).toBe(true);
   });
 
   it("is unknown when the ending has no registry service, or the registry name points inside", async () => {
     const pages = { [IANA]: registryList, [record("toys-one.com")]: born(12) };
-    expect(await domainAge("toys-one.it", fakeNetwork(names, pages).network)).toBeNull();
+    expect(await domainAge("toys-one.it", fakeNetwork(names, pages).network)).toEqual({ days: null, gap: "no-registry" });
     forgetRegistries();
     const inside = fakeNetwork({ ...names, "rdap.registry-one.com": ["10.0.0.5"] }, pages);
-    expect(await domainAge("toys-one.com", inside.network)).toBeNull();
+    expect(await domainAge("toys-one.com", inside.network)).toEqual({ days: null, gap: "no-answer" });
     expect(inside.log.map(({ url }) => url)).toEqual([IANA]);
   });
 
@@ -85,8 +87,55 @@ describe("domain age", () => {
       setTimeout(() => stop.abort(), 40);
       return stop.signal;
     });
-    expect(await domainAge("toys-one.com", fakeNetwork(names, { [IANA]: registryList, [record("toys-one.com")]: "hang" }).network)).toBeNull();
+    expect(await domainAge("toys-one.com", fakeNetwork(names, { [IANA]: registryList, [record("toys-one.com")]: "hang" }).network)).toEqual({ days: null, gap: "no-answer" });
     timeout.mockRestore();
+  });
+});
+
+describe("the characters that differ", () => {
+  const show = (host: string) => {
+    const { hostname } = new URL(`https://${host}`);
+    const found = difference(hostname, checkName(hostname));
+    return found && [found.seen, found.usual].map((pieces) => pieces?.map(({ text, mark }) => (mark ? `[${text}]` : text)).join(""));
+  };
+  it.each([
+    ["amaz0n-outlet-sale.fr", "amaz[0]n-outlet-sale.fr", "amaz[o]n"],
+    ["www.arnazon.com", "www.a[rn]azon.com", "a[m]azon"],
+    ["zаlando-promo.com", "z[а]lando-promo.com", "z[a]lando"],
+    ["zalandoo.fr", undefined, "zalando"],
+    ["decatlon.shop", "decatlon.shop", "decat[h]lon"],
+    ["amazon-winter-sale.com", "amazon-[winter]-[sale].com", undefined],
+    ["legooutlet.com", "lego[outlet].com", undefined],
+    ["soldes-fnac.fr", "[soldes]-fnac.fr", undefined],
+    ["amazon.com.orders-one.net", "amazon.com.[orders-one.net]", undefined],
+    ["jоuеts-bois.fr", "j[о]u[е]ts-bois.fr", undefined],
+  ])("%s", (host, seen, usual) => {
+    const [a, b] = show(host)!;
+    if (seen) expect(a).toBe(seen);
+    else expect(a).toMatch(/\[o\]/);
+    expect(b).toBe(usual);
+  });
+  it.each(["amazon.com", "amazon.shop", "toys-one.com"])("has nothing to show for %s", (host) => expect(show(host)).toBeNull());
+});
+
+describe("real situations", () => {
+  it("keeps the copied name first in line when the site is dead or unregistered", async () => {
+    const copy = { status: "check", kind: "swapped", shop: "Amazon" };
+    expect(await play("lookalike-dead")).toMatchObject({ name: copy, age: { status: "check", days: 40, gap: null }, answered: false });
+    expect(await play("unregistered")).toMatchObject({ name: copy, age: { status: "check", days: null, gap: "unregistered", ending: "fr" }, answered: false });
+  });
+  it("calls nothing a good sign when nothing could be learned", async () => {
+    const report = await play("unreachable");
+    expect(report).toMatchObject({ age: { gap: "no-registry", ending: "it" }, answered: false });
+    expect(JSON.stringify(report)).not.toMatch(/"status":"(good|check)"/);
+  });
+  it("tells a silent registry from a missing one, and knows a known shop", async () => {
+    expect(await play("registry-timeout")).toMatchObject({ age: { status: "unknown", gap: "no-answer" }, name: { status: "good" }, page: { contact: "good" } });
+    expect(await play("known")).toMatchObject({ age: { status: "good" }, name: { status: "good", kind: "known", shop: "LEGO" } });
+  });
+  it("doesn't call a name unregistered when its site answers", async () => {
+    const { network } = fakeNetwork(names, { [IANA]: registryList, [record("toys-one.com")]: { status: 404 }, "https://toys-one.com/": { body: "<p>x" } });
+    expect(await checkShop("toys-one.com", network)).toMatchObject({ report: { age: { status: "unknown", gap: "no-date" } } });
   });
 });
 
@@ -137,7 +186,8 @@ describe("the whole check", () => {
     expect(await checkShop("toys-one.com", network)).toEqual({
       ok: true,
       report: {
-        host: "toys-one.com", leadsTo: null, age: { status: "check", days: 12 }, name: { status: "good", kind: "clear" },
+        host: "toys-one.com", leadsTo: null, age: { status: "check", days: 12, gap: null, ending: "com" }, name: { status: "good", kind: "clear", difference: null },
+        answered: true,
         https: { status: "good", kind: "on" }, page: { read: true, contact: "good", returns: "unknown", legal: "unknown" },
       },
     });
@@ -166,7 +216,8 @@ describe("the whole check", () => {
     expect(await checkShop("http://169.254.169.254/latest", fakeNetwork({}).network)).toEqual({ ok: false, error: "invalid" });
     expect(await checkShop("toys-one.com", fakeNetwork({ "toys-one.com": ["127.0.0.1"] }).network)).toEqual({ ok: false, error: "invalid" });
     expect(await checkShop("toys-one.com", fakeNetwork(names, { [site]: redirect("http://10.0.0.1/") }).network)).toEqual({ ok: false, error: "invalid" });
-    expect(await checkShop("toys-three.com", fakeNetwork(names).network)).toEqual({ ok: false, error: "not-found" });
+    // A name that leads nowhere still gets a report, so a copied name is never hidden.
+    expect(await checkShop("toys-three.com", fakeNetwork(names).network)).toMatchObject({ ok: true, report: { answered: false } });
   });
 });
 

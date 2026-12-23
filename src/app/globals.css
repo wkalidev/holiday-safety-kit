@@ -327,6 +327,11 @@ html[data-season="winter"] .hero-light {
 .signal-row[data-status="check"] {
   --tint: var(--color-gold);
 }
+/* Next to a copied name, good signs step back. */
+.signal-row[data-quiet="true"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-muted) 30%, transparent);
+}
 .signal-icon svg > * {
   stroke-dasharray: 60;
   animation: draw 0.9s ease-out both 0.25s;

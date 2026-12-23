@@ -1,7 +1,8 @@
 import { FetchFailure, guardedFetch, type Fetched, type Network } from "./guarded-fetch";
 import { checkName, type NameSignal } from "./lookalike";
 import { readPage, type PageFacts } from "./page";
-import { domainAge } from "./rdap";
+import { difference, type Difference } from "./difference";
+import { domainAge, type AgeGap } from "./rdap";
 import { checkUrl, parseTarget, RefusedTarget, type Target } from "./target";
 
 export type Status = "good" | "check" | "unknown";
@@ -11,12 +12,14 @@ export type ShopReport = {
   host: string;
   /** Set when the link leads to somebody else's domain. The signals are then about that one. */
   leadsTo: string | null;
-  age: { status: Status; days: number | null };
-  name: { status: Status } & NameSignal;
+  age: { status: Status; days: number | null; gap: AgeGap | "hosted" | null; ending: string };
+  name: { status: Status; difference: Difference | null } & NameSignal;
   https: { status: Status; kind: "on" | "off" | "untrusted" | "unknown" };
+  /** False when nothing came back at all, so nothing below could be looked at. */
+  answered: boolean;
   page: { read: boolean } & { [K in keyof PageFacts]: Status };
 };
-export type CheckError = "invalid" | "not-found" | "failed";
+export type CheckError = "invalid" | "failed";
 export type CheckResult = { ok: true; report: ShopReport } | { ok: false; error: CheckError };
 
 const HTML = ["text/html", "application/xhtml+xml"] as const;
@@ -47,7 +50,6 @@ export async function checkShop(input: string, network?: Network): Promise<Check
   } catch (error) {
     const failure = error as FetchFailure;
     if (failure.reason === "refused") return { ok: false, error: "invalid" };
-    if (failure.reason === "not-found" && failure.url?.hostname === target.url.hostname) return { ok: false, error: "not-found" };
     // These mean that an encrypted connection did open.
     if (["too-large", "wrong-type", "redirects"].includes(failure.reason)) https = failure.url?.protocol === "http:" ? "off" : "on";
     if (failure.reason === "tls") https = "untrusted";
@@ -72,9 +74,14 @@ export async function checkShop(input: string, network?: Network): Promise<Check
   const moved = landed.domain !== target.domain;
   const first = checkName(target.host);
   // A copied name stays worth a look, even if the link then leads somewhere ordinary.
-  const name = moved && ["known", "clear"].includes(first.kind) ? checkName(landed.host) : first;
+  const named = moved && ["known", "clear"].includes(first.kind) ? landed.host : target.host;
+  const name = checkName(named);
   // A hosted shop shares its host's domain, whose age says nothing about the shop.
-  const days = landed.hosted ? null : await domainAge(landed.host, network);
+  const age = landed.hosted ? ({ days: null, gap: "hosted" } as const) : await domainAge(landed.host, network);
+  const answered = https !== "unknown";
+  // A site that answers has a name, whatever the registry says. Its record is just missing.
+  const gap = age.gap === "unregistered" && answered ? "no-date" : age.gap;
+  const learned = answered || age.days !== null || gap === "unregistered";
   const read = page !== null && page.status < 400 && page.text.length > 0;
   const facts = read ? readPage(page!.text) : null;
   const found = (key: keyof PageFacts): Status => (facts?.[key] ? "good" : "unknown");
@@ -84,11 +91,19 @@ export async function checkShop(input: string, network?: Network): Promise<Check
     report: {
       host: target.display,
       leadsTo: moved ? landed.display : null,
-      age: { status: days === null ? "unknown" : days < NEW_DAYS ? "check" : "good", days },
+      age: {
+        status: gap === "unregistered" ? "check" : age.days === null ? "unknown" : age.days < NEW_DAYS ? "check" : "good",
+        days: age.days,
+        gap,
+        ending: landed.host.split(".").at(-1)!,
+      },
       name: {
-        status: name.kind === "known" || name.kind === "clear" ? "good" : name.kind === "other-ending" ? "unknown" : "check",
+        // A name that copies nobody is only a good sign next to something else we could see.
+        status: name.kind === "known" ? "good" : name.kind !== "clear" ? "check" : learned ? "good" : "unknown",
+        difference: difference(named, name),
         ...name,
       },
+      answered,
       https: { status: https === "on" ? "good" : https === "unknown" ? "unknown" : "check", kind: https },
       page: { read, contact: found("contact"), returns: found("returns"), legal: found("legal") },
     },

@@ -180,13 +180,28 @@ export const fr: Dictionary = {
     privacy: "Notre serveur visite la page d’accueil de la boutique et interroge le registre public des noms de domaine. Votre lien n’est ni enregistré ni noté dans un journal, et la boutique ne vous voit pas.",
     errors: {
       invalid: "On ne peut pas regarder cette adresse. Vérifiez le lien et réessayez, par exemple nom-boutique.fr.",
-      "not-found": "On n’a trouvé aucun site à cette adresse. Vérifiez l’orthographe.",
       failed: "Quelque chose s’est coincé de notre côté. Réessayez dans un instant.",
       busy: "Cela fait beaucoup de vérifications en peu de temps. Attendez une minute, puis réessayez.",
     },
     resultTitle: "Ce qu’on a remarqué",
     leadsTo: "Ce lien mène à un autre site. Les indices ci-dessous concernent :",
     limits: "Ce sont des indices, pas un verdict. Un résultat sans alerte ne garantit pas que la boutique est honnête.",
+    summary: {
+      nothing: "On n’a rien pu apprendre sur cette adresse. Ce n’est pas une raison de lui faire confiance. Faites les vérifications ci-dessous avant de payer quoi que ce soit.",
+      none: "Rien n’a attiré notre attention dans ce qu’on a pu voir. Faites les vérifications ci-dessous avant de payer.",
+      one: "1 point mérite votre attention avant de payer.",
+      many: "{n} points méritent votre attention avant de payer.",
+      link: "Aller aux vérifications",
+    },
+    copy: {
+      seen: "Cette adresse",
+      usual: "Le nom habituel",
+      look: "Regardez bien",
+      advice: "N’entrez ni votre carte ni votre mot de passe ici. Ouvrez la boutique en tapant vous-même son adresse habituelle.",
+      message: "Message ou appel étrange ?",
+      paid: "J’ai déjà payé",
+    },
+    unseen: { title: "Ce qu’on n’a pas pu voir", why: "Pourquoi on n’a pas pu le voir" },
     age: {
       recent: {
         title: "Le nom de domaine a été créé il y a {age}",
@@ -196,9 +211,27 @@ export const fr: Dictionary = {
         title: "Le nom de domaine a été créé il y a {age}",
         text: "Il existe depuis un moment. Une vieille adresse peut être revendue, alors regardez aussi le reste.",
       },
-      unknown: {
-        title: "On n’a pas trouvé l’âge du nom de domaine",
-        text: "Certaines extensions, comme .it ou .de, ne le donnent pas. Ce n’est ni bon ni mauvais signe.",
+      gap: {
+        "no-registry": {
+          title: "Personne ne publie l’âge des adresses en .{ending}",
+          text: "Cette extension n’a pas de registre public que l’on puisse interroger. Ce n’est ni bon ni mauvais signe.",
+        },
+        "no-answer": {
+          title: "Le registre n’a pas répondu",
+          text: "On a demandé l’âge du nom de domaine, sans réponse. Vous pouvez réessayer dans un instant.",
+        },
+        "no-date": {
+          title: "Le registre n’a pas donné de date",
+          text: "Il a répondu, mais sans dire quand le nom de domaine a été créé.",
+        },
+        hosted: {
+          title: "L’âge de cette adresse ne dit rien",
+          text: "La boutique utilise un nom qui appartient à un hébergeur, partagé avec beaucoup d’autres boutiques.",
+        },
+        unregistered: {
+          title: "Personne ne semble avoir réservé ce nom en ce moment",
+          text: "Vérifiez l’orthographe. Si le lien vient d’un message, ne vous fiez pas à ce message sans vérifier.",
+        },
       },
     },
     name: {
@@ -249,8 +282,8 @@ export const fr: Dictionary = {
         text: "C’est peut-être un simple oubli. N’entrez pas votre carte tant que ce n’est pas réglé.",
       },
       unknown: {
-        title: "On n’a pas pu vérifier la connexion",
-        text: "Le site ne nous a pas répondu à temps. Il marche peut-être chez vous.",
+        title: "Le site n’a pas répondu",
+        text: "On n’a donc pas pu regarder la connexion, les contacts, les retours ni les informations légales.",
       },
     },
     page: {
@@ -270,7 +303,10 @@ export const fr: Dictionary = {
         text: "Vérifiez qu’un nom d’entreprise et une adresse y figurent.",
       },
       missingText: "On lit seulement la page d’accueil. C’est peut-être ailleurs sur le site.",
-      unread: "On n’a pas pu lire la page d’accueil. Certains sites refusent les visites automatiques.",
+      unread: {
+        title: "On n’a pas pu lire la page d’accueil",
+        text: "Certains sites refusent les visites automatiques. On n’a donc pas pu chercher les contacts, les retours ni les informations légales.",
+      },
     },
     manualTitle: "À vérifier vous-même",
     manual: [

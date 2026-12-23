@@ -21,24 +21,32 @@ async function registries(network?: Network): Promise<Map<string, URL>> {
   return services;
 }
 
-/** Days since the domain was registered, or null when no registry can tell. Never throws. */
-export async function domainAge(host: string, network?: Network): Promise<number | null> {
+/** Why there is no date: no public registry for this ending, no answer from it, no record of the name, or a record without a date. */
+export type AgeGap = "no-registry" | "no-answer" | "unregistered" | "no-date";
+export type DomainAge = { days: number; gap: null } | { days: null; gap: AgeGap };
+
+const unknown = (gap: AgeGap): DomainAge => ({ days: null, gap });
+
+/** Days since the domain was registered, or the reason why nobody can tell. Never throws. */
+export async function domainAge(host: string, network?: Network): Promise<DomainAge> {
   try {
     const { domain, publicSuffix } = parse(host, { allowPrivateDomains: false });
-    if (!domain || !publicSuffix) return null;
+    if (!domain || !publicSuffix) return unknown("no-registry");
     const base = (await registries(network)).get(publicSuffix.split(".").at(-1)!);
-    if (!base) return null;
+    if (!base) return unknown("no-registry");
     const { status, text } = await guardedFetch(new URL(`domain/${encodeURIComponent(domain)}`, base), {
       accept: ["application/rdap+json", "application/json"],
       network,
     });
-    if (status !== 200) return null;
+    // The registry did answer: it has no such name.
+    if (status === 404) return unknown("unregistered");
+    if (status !== 200) return unknown("no-answer");
     const { events } = JSON.parse(text) as { events?: { eventAction?: unknown; eventDate?: unknown }[] };
-    if (!Array.isArray(events)) return null;
+    if (!Array.isArray(events)) return unknown("no-date");
     const date = events.find((event) => event?.eventAction === "registration")?.eventDate;
     const days = Math.floor((Date.now() - Date.parse(String(date))) / DAY);
-    return Number.isFinite(days) && days >= 0 ? days : null;
+    return Number.isFinite(days) && days >= 0 ? { days, gap: null } : unknown("no-date");
   } catch {
-    return null;
+    return unknown("no-answer");
   }
 }
