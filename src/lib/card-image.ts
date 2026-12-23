@@ -59,7 +59,9 @@ function logo(ctx: CanvasRenderingContext2D, x: number, y: number, size: number,
 
 /** Draws both sides of the card in the browser. Nothing is uploaded. */
 export async function drawCard(card: Card, t: Dictionary, fonts: Fonts): Promise<Blob> {
-  await Promise.all([
+  // A font list ends with stand-ins such as Georgia or Arial. Where one is missing (Android, Linux),
+  // the browser reports a failure even though the real font is ready, so failures are ignored here.
+  await Promise.allSettled([
     document.fonts.load(`40px ${fonts.display}`),
     document.fonts.load(`600 40px ${fonts.sans}`),
     document.fonts.load(`700 40px ${fonts.mono}`),

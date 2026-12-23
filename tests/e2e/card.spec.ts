@@ -139,3 +139,15 @@ for (const lang of locales) {
     }
   });
 }
+
+test("the image is made even when a stand-in font is missing on the device", async ({ page }) => {
+  await page.addInitScript(() => {
+    document.fonts.load = () => Promise.reject(new DOMException("A network error occurred.", "NetworkError"));
+  });
+  const t = dictionaries.en.tool;
+  await page.goto("/en/card");
+  await page.getByRole("button", { name: t.generate }).click();
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: t.download }).click()]);
+  expect(file.suggestedFilename()).toBe(`${t.file}.png`);
+  await expect(page.getByText(t.downloaded)).toBeVisible();
+});
