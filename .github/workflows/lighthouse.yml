@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [/en, /fr, /it, /en/card, /en/shop, /en/privacy]
+        page: [/en, /fr, /it, /en/card, /en/shop, /en/message, /en/help, /en/fridge, /en/quiz, /en/privacy]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
