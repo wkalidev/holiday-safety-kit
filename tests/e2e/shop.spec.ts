@@ -154,17 +154,21 @@ test("explains each problem in plain words", async ({ page }) => {
 });
 
 test("the running endpoint refuses private and strange addresses", async ({ request }) => {
-  const links = [
+  // The live site allows 10 checks a minute, so only 3 real calls go there: 9 with two retries.
+  const live = Boolean(process.env.LIVE_URL);
+  const all = [
     "http://localhost:3211/en", "http://127.0.0.1/", "http://2130706433/", "http://0x7f.1/", "http://[::1]/", "http://[::ffff:169.254.169.254]/",
     "http://169.254.169.254/latest/meta-data/", "http://metadata.google.internal/", "http://10.0.0.1/", "file:///etc/passwd", "https://a:b@example.com/",
     "https://example.com:8080/", "ftp://example.com/", "",
   ];
+  const links = live ? ["http://127.0.0.1/", "http://169.254.169.254/latest/meta-data/"] : all;
   for (const link of links) {
     const reply = await request.post("/api/check", { data: { link } });
     expect(reply.status(), link).toBe(422);
     expect(await reply.json(), link).toEqual({ ok: false, error: "invalid" });
   }
   expect((await request.get("/api/check?link=example.com")).status()).toBe(405);
+  if (live) return;
   expect((await request.post("/api/check", { data: { link: "a.com" }, headers: { "sec-fetch-site": "cross-site" } })).status()).toBe(403);
   expect((await request.post("/api/check", { data: { link: "x".repeat(9000) } })).status()).toBe(400);
 });
