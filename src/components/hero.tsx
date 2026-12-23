@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Dictionary } from "@/content";
+import { seasons } from "@/lib/season";
 import { GlobeStage } from "./globe/globe-stage";
 import { Snow } from "./snow";
 
@@ -10,7 +11,13 @@ export function Hero({ t, cardHref }: { t: Dictionary["hero"]; cardHref: string 
       <Snow className="-z-10" />
       <div className="shell grid items-center lg:min-h-[calc(min(100svh,60rem)-4.5rem)] lg:grid-cols-12">
         <div className="relative z-10 lg:col-span-9 lg:col-start-1 lg:row-start-1">
-          <h1 className="text-hero whitespace-pre-line">{t.title}</h1>
+          <h1 className="living text-hero whitespace-pre-line">
+            {seasons.map((season) => (
+              <span key={season} data-in={season} className="block">
+                {t.titles[season]}
+              </span>
+            ))}
+          </h1>
           <p className="mt-6 max-w-[34rem] text-lg text-text/85 lg:mt-8 lg:max-w-[29rem] lg:text-xl lg:leading-relaxed">
             {t.text}
           </p>

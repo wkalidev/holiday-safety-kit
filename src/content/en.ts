@@ -16,11 +16,22 @@ export const en = {
     language: "Language",
   },
   hero: {
-    title: "This Christmas,\nscams stay\noutside.",
+    titles: {
+      christmas: "This Christmas,\nscams stay\noutside.",
+      "new-year": "New year,\nscams stay\noutside.",
+      winter: "In this house,\nscams stay\noutside.",
+    },
     text: "Two free tools for your family. A secret word that proves who is really calling, and a quick look at a shop before you pay.",
     cta: "Make our family card",
     globeAlt:
       "A glass snow globe on a dark wooden base. Inside, a small snowy house with golden lit windows.",
+  },
+  hub: {
+    title: "What do you need right now?",
+    tools: {
+      card: { title: "Make our family code word", text: "Choose a secret word together, then print the card. If a call feels wrong, ask for the word." },
+      shop: { title: "Check a shop before paying", text: "Paste a link and see what looks normal and what deserves a second look." },
+    },
   },
   card: {
     title: "One word only your family knows.",

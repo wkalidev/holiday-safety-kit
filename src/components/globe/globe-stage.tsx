@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Component, useEffect, useRef, useState } from "react";
+import { Fireworks } from "../fireworks";
 import { Snow } from "../snow";
 import poster from "../../../public/globe/globe.webp";
 
@@ -75,13 +76,17 @@ export function GlobeStage({ alt }: { alt: string }) {
 
   return (
     <div ref={box} data-globe={live ? "live" : "still"} className="relative aspect-square w-full">
+      {/* The globe is see-through, so the fireworks burst behind the house. */}
+      <div aria-hidden className="absolute top-[18.500%] left-[23.200%] size-[53.600%] overflow-hidden rounded-full">
+        <Fireworks layer="sky" />
+      </div>
       <Image
         src={poster}
         alt={alt}
         priority
         sizes="(max-width: 1023px) 34rem, 52vw"
         quality={80}
-        className={`size-full transition-opacity duration-700 ${live ? "opacity-0" : ""}`}
+        className={`relative size-full transition-opacity duration-700 ${live ? "opacity-0" : ""}`}
       />
       {!live && (
         <div aria-hidden className="absolute top-[17%] left-[24%] size-[52%] overflow-hidden rounded-full lg:hidden">
@@ -110,6 +115,9 @@ export function GlobeStage({ alt }: { alt: string }) {
           </div>
         </KeepPoster>
       )}
+      <div aria-hidden className="absolute top-[18.500%] left-[23.200%] size-[53.600%] overflow-hidden rounded-full">
+        <Fireworks layer="glass" />
+      </div>
     </div>
   );
 }

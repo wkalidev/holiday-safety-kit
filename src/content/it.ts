@@ -18,11 +18,22 @@ export const it: Dictionary = {
     language: "Lingua",
   },
   hero: {
-    title: "A Natale,\nle truffe\nrestano fuori.",
+    titles: {
+      christmas: "A Natale,\nle truffe\nrestano fuori.",
+      "new-year": "Anno nuovo,\nle truffe\nrestano fuori.",
+      winter: "A casa nostra,\nle truffe\nrestano fuori.",
+    },
     text: "Due strumenti gratuiti per la tua famiglia. Una parola segreta per sapere chi chiama davvero, e uno sguardo al negozio prima di pagare.",
     cta: "Crea il nostro biglietto",
     globeAlt:
       "Una palla di neve di vetro su una base di legno scuro. Dentro, una casetta innevata con le finestre illuminate d’oro.",
+  },
+  hub: {
+    title: "Che cosa ti serve adesso?",
+    tools: {
+      card: { title: "Crea la nostra parola segreta", text: "Scegliete una parola insieme, poi stampa il biglietto. Se una chiamata ti sembra strana, chiedi la parola." },
+      shop: { title: "Controlla un negozio prima di pagare", text: "Incolla un link e guarda che cosa sembra normale e che cosa merita un secondo sguardo." },
+    },
   },
   card: {
     title: "Una parola che conosce solo la tua famiglia.",

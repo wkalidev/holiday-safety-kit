@@ -18,11 +18,22 @@ export const fr: Dictionary = {
     language: "Langue",
   },
   hero: {
-    title: "À Noël,\nles arnaques\nrestent dehors.",
+    titles: {
+      christmas: "À Noël,\nles arnaques\nrestent dehors.",
+      "new-year": "Nouvelle année,\nles arnaques\nrestent dehors.",
+      winter: "Chez nous,\nles arnaques\nrestent dehors.",
+    },
     text: "Deux outils gratuits pour toute la famille. Un mot secret pour savoir qui appelle vraiment, et un coup d’œil sur une boutique avant de payer.",
     cta: "Créer notre carte",
     globeAlt:
       "Une boule à neige en verre sur un socle en bois sombre. À l’intérieur, une petite maison enneigée aux fenêtres dorées.",
+  },
+  hub: {
+    title: "De quoi avez-vous besoin ?",
+    tools: {
+      card: { title: "Créer notre mot secret", text: "Choisissez un mot en famille, puis imprimez la carte. Si un appel vous semble étrange, demandez le mot." },
+      shop: { title: "Vérifier une boutique avant de payer", text: "Collez un lien et voyez ce qui paraît normal, et ce qui mérite un second regard." },
+    },
   },
   card: {
     title: "Un mot que seule la famille connaît.",

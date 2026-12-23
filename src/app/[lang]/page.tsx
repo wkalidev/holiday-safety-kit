@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CardSection } from "@/components/card-section";
 import { Closing } from "@/components/closing";
 import { Hero } from "@/components/hero";
+import { Hub } from "@/components/hub";
 import { ShopSection } from "@/components/shop-section";
 import { Steps } from "@/components/steps";
 import { dictionaries } from "@/content";
@@ -22,6 +23,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero t={t.hero} cardHref={`/${lang}/card`} />
+      <Hub t={t.hub} lang={lang} />
       <CardSection t={t.card} />
       <Steps t={t.steps} />
       <ShopSection t={t.shop} shopHref={`/${lang}/shop`} />
