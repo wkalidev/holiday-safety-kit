@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Dictionary } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { LogoMark } from "./logo";
@@ -10,9 +11,9 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
       <div className="shell flex flex-col gap-x-10 gap-y-3 py-10 text-[0.9375rem] text-muted lg:flex-row lg:items-center">
         <LogoMark className="size-9 text-gold" />
         <p className="lg:mr-auto">{t.footer.promise}</p>
-        <a href={`/${lang}#code-word`} className={link}>
+        <Link href={`/${lang}/card`} className={link}>
           {t.nav.card}
-        </a>
+        </Link>
         <a href={`/${lang}#shop-check`} className={link}>
           {t.nav.shop}
         </a>
