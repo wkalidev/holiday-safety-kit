@@ -22,13 +22,21 @@ A voice can be copied and a phone number can be faked. A secret word your family
 
 ## Is this shop real?
 
-Coming soon. Paste a link and see what looks normal and what deserves a second look. It will show clues, not a verdict.
+Paste a link and see what looks normal and what deserves a second look. It shows clues, not a verdict, and a clean result doesn't guarantee an honest shop.
+
+- How long ago the domain was registered, when its registry shares that. Some endings, such as `.it` and `.de`, don't.
+- Whether the name copies a popular shop, with swapped letters or extra words. The list of shops is small and maintained by hand.
+- Whether the connection is encrypted. The padlock alone proves nothing.
+- Whether the home page links to contact, returns and company details. Some sites turn away automatic visits, and then the answer is "unknown".
+
+It also lists what to check yourself, and what to do if you already paid.
 
 ## How privacy works
 
 - The code word, family name and phone numbers stay in the page's memory. They are never sent, saved or put in a link. Refresh the page and they are gone.
 - The printed card and the image are made in your browser. Both contain your word, so keep them private.
 - The share button sends a fixed invitation and a link to the tool, nothing from your card.
+- The shop check sends the link you paste to this site's server, which visits the shop's home page and asks the public domain registry. The link is not saved or logged.
 - No accounts, cookies, analytics or database. The site loads nothing from other companies.
 - The hosting provider may keep standard technical logs, such as the address of the page you visited.
 
