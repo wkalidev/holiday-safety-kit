@@ -31,6 +31,10 @@ for (const lang of locales) {
     await country.selectOption("BE");
     await expect(page.getByRole("link", { name: t.call.replace("{phone}", "078 170 170") })).toHaveAttribute("href", "tel:078170170");
     await expect(page.getByTestId("contacts")).toContainText("2026");
+    const safeonweb = page.getByTestId("contacts").getByRole("listitem").filter({ hasText: "Safeonweb" });
+    await expect(safeonweb).toContainText(t.contacts.beSuspicious);
+    await expect(safeonweb).toContainText({ en: "December 24, 2026", fr: "24 décembre 2026", it: "24 dicembre 2026" }[lang]);
+    await expect(safeonweb.getByRole("link", { name: "suspicious@safeonweb.be" })).toHaveAttribute("href", "mailto:suspicious@safeonweb.be");
     // The whole list shows: no box with its own scrollbar.
     expect(await page.getByTestId("contacts").evaluate((list) => {
       for (let box: Element | null = list; box && box !== document.body; box = box.parentElement)

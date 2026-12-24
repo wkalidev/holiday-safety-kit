@@ -77,7 +77,7 @@ export const contacts = [
     name: "Safeonweb",
     email: "suspicious@safeonweb.be",
     source: "https://safeonweb.be/en/news/suspicious-text-messages-can-now-be-also-be-forwarded-suspicioussafeonwebbe",
-    checked,
+    checked: "2026-12-24",
   },
   {
     id: "bePolice",
