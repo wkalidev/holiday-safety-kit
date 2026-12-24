@@ -146,7 +146,7 @@ describe("home page", () => {
     ["it", `<a href="/x">Contatti</a><a href="/y">Resi e diritto di recesso</a><footer>P.IVA 00000000000</footer>`],
     ["it", `<a href="mailto:x@toys-one.it">Scrivici</a><a href="/resi"><img></a><p>Partita IVA 00000000000</p>`],
   ])("finds contact, returns and legal details in %s", (_, html) => {
-    expect(readPage(html)).toEqual({ contact: true, returns: true, legal: true });
+    expect(readPage(html)).toEqual({ contact: true, returns: true, legal: true, parked: false });
   });
 
   it.each([
@@ -159,7 +159,7 @@ describe("home page", () => {
   );
 
   it("ignores scripts and comments, and survives broken or hostile pages", () => {
-    const none = { contact: false, returns: false, legal: false };
+    const none = { contact: false, returns: false, legal: false, parked: false };
     expect(readPage(`<script>var a='<a href="/contact">returns</a> siret'</script><!-- <a href="/legal">x</a> --><p>Toys</p>`)).toEqual(none);
     expect(readPage("<a href='%E0%A4%A'>x<a<<<>")).toEqual(none);
   });
@@ -186,7 +186,7 @@ describe("the whole check", () => {
     expect(await checkShop("toys-one.com", network)).toEqual({
       ok: true,
       report: {
-        host: "toys-one.com", leadsTo: null, age: { status: "check", days: 12, gap: null, ending: "com" }, name: { status: "good", kind: "clear", difference: null },
+        host: "toys-one.com", leadsTo: null, parked: false, age: { status: "check", days: 12, gap: null, ending: "com" }, name: { status: "good", kind: "clear", difference: null },
         answered: true,
         https: { status: "good", kind: "on" }, page: { read: true, contact: "good", returns: "unknown", legal: "unknown" },
       },

@@ -202,6 +202,10 @@ export const fr: Dictionary = {
       paid: "J’ai déjà payé",
     },
     unseen: { title: "Ce qu’on n’a pas pu voir", why: "Pourquoi on n’a pas pu le voir" },
+    parked: {
+      title: "Cela ressemble à une adresse expirée ou inutilisée, pas à une boutique",
+      text: "Elle est peut-être à vendre. C’est un indice, pas une preuve. Vérifiez l’orthographe, ne payez rien et ne saisissez rien sur cette page.",
+    },
     age: {
       recent: {
         title: "Le nom de domaine a été créé il y a {age}",
@@ -227,6 +231,10 @@ export const fr: Dictionary = {
         hosted: {
           title: "L’âge de cette adresse ne dit rien",
           text: "La boutique utilise un nom qui appartient à un hébergeur, partagé avec beaucoup d’autres boutiques.",
+        },
+        parked: {
+          title: "Ici, l’âge de cette adresse ne dit rien",
+          text: "Une vieille adresse peut expirer et changer de mains, alors on ne compte pas son âge comme un bon signe.",
         },
         unregistered: {
           title: "Personne ne semble avoir réservé ce nom en ce moment",

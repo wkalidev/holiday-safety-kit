@@ -202,6 +202,10 @@ export const it: Dictionary = {
       paid: "Ho già pagato",
     },
     unseen: { title: "Che cosa non abbiamo potuto vedere", why: "Perché non l’abbiamo visto" },
+    parked: {
+      title: "Sembra un indirizzo scaduto o inutilizzato, non un negozio",
+      text: "Forse è in vendita. È un indizio, non una prova. Controlla come è scritto, e su quella pagina non pagare e non scrivere nulla.",
+    },
     age: {
       recent: {
         title: "Il dominio è stato registrato {age} fa",
@@ -227,6 +231,10 @@ export const it: Dictionary = {
         hosted: {
           title: "L’età di questo indirizzo non dice nulla",
           text: "Il negozio usa un nome che appartiene a un servizio di hosting, condiviso con molti altri negozi.",
+        },
+        parked: {
+          title: "Qui l’età dell’indirizzo non dice nulla",
+          text: "Un vecchio indirizzo può scadere e cambiare proprietario, quindi non contiamo la sua età come un buon segno.",
         },
         unregistered: {
           title: "Sembra che nessuno abbia registrato questo nome, al momento",

@@ -12,6 +12,7 @@ const secret = "zorblat-quimby.com/gift?code=vexelroy";
 const report: ShopReport = {
   host: "zorblat-quimby.com",
   leadsTo: "<img src=x onerror=alert(1)>.com",
+  parked: false,
   age: { status: "check", days: 12, gap: null, ending: "com" },
   name: {
     status: "check",
@@ -90,6 +91,12 @@ const expected: Record<Case, { cards: string[]; summary: (t: Text) => string; sa
     says: (t) => [t.age.gap["no-answer"].title, t.summary.link],
     never: (t) => [t.https.unknown.title, t.copy.advice, ".it"],
   },
+  parked: {
+    cards: ["check", "good", "good", "unknown"],
+    summary: (t) => t.summary.one,
+    says: (t) => [t.parked.title, t.parked.text, t.age.gap.parked.title],
+    never: (t) => [t.age.old.text, t.page.contact.found, t.page.contact.missing, t.page.unread.title],
+  },
   known: {
     cards: ["good", "good", "good", "good", "good", "good"],
     summary: (t) => t.summary.none,
@@ -117,6 +124,7 @@ for (const lang of locales)
       const results = page.getByRole("region", { name: t.resultTitle });
       for (const text of says(t)) await expect(results.getByText(text, { exact: true }), `${name}: ${text}`).toHaveCount(1);
       for (const text of never(t)) await expect(results.getByText(text), `${name}: ${text}`).toHaveCount(0);
+      if (current.parked) await expect(list.first()).toContainText(t.parked.title);
       if (current.name.difference) {
         await expect(page.getByTestId("marks")).toHaveText("0");
         await expect(page.locator("[data-testid=seen] mark")).toHaveText("0");

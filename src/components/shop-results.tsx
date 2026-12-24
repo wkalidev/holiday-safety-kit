@@ -21,7 +21,7 @@ function duration(lang: Locale, days: number) {
 }
 
 /** Every sign as words. The name comes first, because a copied name matters most. */
-function rows({ age, name, answered, https, page }: ShopReport, t: Text, lang: Locale): Row[] {
+function rows({ age, name, answered, https, page, parked }: ShopReport, t: Text, lang: Locale): Row[] {
   const values = { age: age.days === null ? "" : duration(lang, age.days), ending: age.ending, shop: "shop" in name ? name.shop : "" };
   const ageText = age.gap ? t.age.gap[age.gap] : age.status === "check" ? t.age.recent : t.age.old;
   const list: Row[] = [
@@ -31,6 +31,8 @@ function rows({ age, name, answered, https, page }: ShopReport, t: Text, lang: L
   // Nothing came back, or nothing readable: said once, not once per detail.
   if (!answered) return [...list, { status: "unknown", ...t.https.unknown }];
   list.push({ status: https.status, ...t.https[https.kind] });
+  // A parked page has no shop sections to look for.
+  if (parked) return list;
   if (!page.read) return [...list, { status: "unknown", ...t.page.unread }];
   for (const key of ["contact", "returns", "legal"] as const)
     list.push({ status: page[key], title: page[key] === "good" ? t.page[key].found : t.page[key].missing, text: page[key] === "good" ? t.page[key].text : t.page.missingText });
@@ -100,12 +102,15 @@ function CopiedName({ row, difference, label, lang, t }: { row: Row; difference:
 
 export function ShopResults({ report, lang, t, labels, manualId }: { report: ShopReport; lang: Locale; t: Text; labels: Record<Status, string>; manualId: string }) {
   const reduced = useReducedMotion();
-  const all = rows(report, t, lang);
+  const signals = rows(report, t, lang);
+  const nameRow = signals[0];
+  // An address that isn't a shop at all comes before everything else.
+  const all: Row[] = report.parked ? [{ status: "check", ...t.parked }, ...signals] : signals;
   const copied = report.name.difference;
   const checks = all.filter((row) => row.status === "check");
   const good = all.filter((row) => row.status === "good");
   // Only names we compared, so an unlisted name is not something we "couldn't see".
-  const unseen = all.filter((row, i) => row.status === "unknown" && i > 0);
+  const unseen = all.filter((row) => row.status === "unknown" && row !== nameRow);
   const summary = checks.length > 1 ? fill(t.summary.many, { n: String(checks.length) }) : checks.length ? t.summary.one : good.length ? t.summary.none : t.summary.nothing;
   const enter = (i: number) => ({
     initial: reduced ? (false as const) : { opacity: 0, y: 16 },
@@ -125,7 +130,7 @@ export function ShopResults({ report, lang, t, labels, manualId }: { report: Sho
       )}
       <ul className="mt-6 grid gap-3">
         {[...checks, ...good].map((row, i) => {
-          if (copied && row === all[0])
+          if (copied && row === nameRow)
             return (
               <m.li key={row.title} data-status="check" {...enter(i)}>
                 <CopiedName row={row} difference={copied} label={labels.check} lang={lang} t={t.copy} />

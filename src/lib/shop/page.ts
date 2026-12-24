@@ -1,6 +1,7 @@
 import { Parser } from "htmlparser2";
+import { looksParked } from "./parked";
 
-export type PageFacts = { contact: boolean; returns: boolean; legal: boolean };
+export type PageFacts = { contact: boolean; returns: boolean; legal: boolean; parked: boolean };
 
 const plain = (text: string) =>
   text
@@ -25,12 +26,17 @@ const MAX_DEPTH = 400;
 class TooDeep extends Error {}
 
 /**
- * Looks for a contact, returns and legal section. The page is read as text and never run or shown.
- * Only three yes-or-no answers leave this function.
+ * Looks for a contact, returns and legal section, and for signs of a parked name.
+ * The page is read as text and never run or shown. Only four yes-or-no answers leave this function.
+ * `host` is the name that was asked for, to recognize "toys-one.com is for sale".
  */
-export function readPage(html: string): PageFacts {
+export function readPage(html: string, host = ""): PageFacts {
   const links: string[] = [];
   let text = "";
+  let title = "";
+  let script = "";
+  const sentTo: string[] = [];
+  let inside: "title" | "script" | null = null;
   let skip = 0;
   let link: string | null = null;
   let contactLink = false;
@@ -45,6 +51,11 @@ export function readPage(html: string): PageFacts {
       if (++depth > MAX_DEPTH) throw new TooDeep();
       if (SKIP.has(name)) skip++;
       gap();
+      if ((name === "title" && !skip) || name === "script") inside = name;
+      // A page can also send people elsewhere without a redirect: with a refresh, or one full-size frame.
+      const refresh = name === "meta" && /^refresh$/i.test(attributes["http-equiv"] ?? "") ? /url\s{0,5}=\s{0,5}["']?([^"']{1,300})/i.exec((attributes.content ?? "").slice(0, 400))?.[1] : undefined;
+      const frame = name === "frame" || name === "iframe" ? attributes.src?.slice(0, 300) : undefined;
+      if ((refresh ?? frame) && sentTo.length < 5) sentTo.push((refresh ?? frame)!);
       if (name !== "a") return;
       const href = (attributes.href ?? "").slice(0, 300);
       if (/^(mailto|tel):/i.test(href)) contactLink = true;
@@ -59,13 +70,16 @@ export function readPage(html: string): PageFacts {
       link = "";
     },
     ontext(chunk) {
+      if (inside === "script" && script.length < 2000) script += chunk.slice(0, 2000);
       if (skip) return;
+      if (inside === "title" && title.length < 300) title += chunk;
       if (link !== null && link.length < 600) link += chunk;
       if (text.length < MAX_TEXT) text += chunk;
     },
     onclosetag(name) {
       depth--;
       if (SKIP.has(name)) skip--;
+      if (name === inside) inside = null;
       gap();
       if (name === "a" && link !== null) {
         links.push(link.slice(0, 600));
@@ -87,5 +101,6 @@ export function readPage(html: string): PageFacts {
     returns: linked.some((l) => RETURNS.test(l)) || /\b(return policy|politique de retour|diritto di recesso|droit de retractation)\b/.test(words),
     // Company numbers are usually plain text in the footer.
     legal: linked.some((l) => LEGAL.test(l)) || /\b(partita iva|p ?iva|siret|siren|vat (number|no|id)|company (number|registration)|codice fiscale)\b/.test(words),
+    parked: looksParked({ own: plain(host.replace(/^www\./, "")).trim(), title: plain(title.slice(0, 300)).trim(), text: words.trim(), raw: text.slice(0, 20_000), script, sentTo }),
   };
 }

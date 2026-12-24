@@ -15,6 +15,7 @@ const cases = {
   unregistered: { link: "amaz0n-outlet-sale.fr", pages: { [record("amaz0n-outlet-sale.fr")]: json({ errorCode: 404 }, 404) }, up: false },
   unreachable: { link: "toys-one.it", pages: {}, up: true },
   "registry-timeout": { link: "toys-one.com", pages: { [record("toys-one.com")]: gone, "https://toys-one.com/": shopPage }, up: true },
+  parked: { link: "toys-one.com", pages: { [record("toys-one.com")]: born(9_000), "https://toys-one.com/": { body: '<title>toys-one.com</title><p>This domain has expired.</p><a href="/contact">Contact</a>' } }, up: true },
   known: { link: "lego.com", pages: { [record("lego.com")]: born(11_000), "https://lego.com/": shopPage }, up: true },
 } satisfies Record<string, { link: string; pages: Record<string, FakeReply>; up: boolean }>;
 export type Case = keyof typeof cases;

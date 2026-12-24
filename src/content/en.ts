@@ -200,6 +200,10 @@ export const en = {
       paid: "I already paid",
     },
     unseen: { title: "What we couldn’t see", why: "Why we couldn’t see it" },
+    parked: {
+      title: "This looks like an expired or parked address, not a shop",
+      text: "It may be for sale. That’s a clue, not proof. Check the spelling, and don’t pay or type anything there.",
+    },
     age: {
       recent: {
         title: "The domain was registered {age} ago",
@@ -225,6 +229,10 @@ export const en = {
         hosted: {
           title: "The age of this address says nothing",
           text: "The shop uses a name that belongs to a hosting service, shared with many other shops.",
+        },
+        parked: {
+          title: "The age of this address says nothing here",
+          text: "An old address can expire and change hands, so we don’t count its age as a good sign.",
         },
         unregistered: {
           title: "Nobody seems to have registered this name right now",

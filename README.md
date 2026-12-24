@@ -38,6 +38,7 @@ Paste a link and see what looks normal and what deserves a second look. It shows
 - Whether the name copies a popular shop, with swapped letters or extra words. A copied name comes first, with the characters that differ. The list of shops is small and maintained by hand.
 - Whether the connection is encrypted. The padlock alone proves nothing.
 - Whether the home page links to contact, returns and company details.
+- Whether the address looks expired, parked or for sale. This comes first, and the age of the domain is then no longer shown as a good sign.
 
 Whatever the site or the registry didn't show is grouped at the end, with the reason.
 
@@ -101,6 +102,7 @@ Each language has a [privacy page](https://holiday.wkalidev.com/en/privacy) that
 
 - It can't tell you whether a shop is honest. New shops can be fine and old addresses can be sold.
 - It reads only the home page, and some sites refuse automatic visits.
+- It recognizes expired, parked or for-sale addresses from [common phrases](src/lib/shop/parked.ts) in English, French and Italian, and from known parking services. It misses other wordings, sites that answer too slowly and most pages drawn by a script, and it can be wrong. It's a clue, not a verdict.
 - It knows a limited number of shops, so a copy of a smaller brand can go unnoticed.
 - The message check looks only at your answers. Few clues doesn't mean the message is genuine.
 - The help page can't get money back. It helps you act quickly and reach the right people.
