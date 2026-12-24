@@ -21,6 +21,7 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
   const [link, setLink] = useState("");
   const [state, setState] = useState<State>({ step: "idle" });
   const heading = useRef<HTMLHeadingElement>(null);
+  const field = useRef<HTMLInputElement>(null);
 
   // Once the results are on the page, take keyboard and screen reader users to them.
   useEffect(() => {
@@ -29,6 +30,8 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
 
   const check = async () => {
     if (state.step === "loading") return;
+    // The field knows best: a very early click can come before React has heard of the text.
+    const link = field.current?.value ?? "";
     if (!link.trim()) return setState({ step: "error", text: t.errors.invalid });
     setState({ step: "loading" });
     try {
@@ -62,6 +65,7 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">
             <input
               id={`${id}-link`}
+              ref={field}
               type="text"
               inputMode="url"
               enterKeyHint="go"
