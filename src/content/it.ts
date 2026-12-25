@@ -128,6 +128,8 @@ export const it: Dictionary = {
     counts: ["Due parole", "Tre parole"],
     own: "Oppure scrivi la tua",
     ownHint: "Evita nomi di animali, compleanni, la tua via e tutto ciò che si vede sui social.",
+    usedWord: "L’hai detta in una chiamata che non ti convince? Scegliete insieme una parola nuova.",
+    askFirst: "Non dire mai tu la parola e non dare indizi: chiedila a chi chiama.",
     warnings: {
       digits: "Contiene dei numeri. Se è una data o un indirizzo, meglio cambiarla: si scopre facilmente.",
       street: "Sembra una via. Un indirizzo si trova facilmente, meglio un’altra parola.",

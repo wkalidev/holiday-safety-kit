@@ -128,6 +128,8 @@ export const fr: Dictionary = {
     counts: ["Deux mots", "Trois mots"],
     own: "Ou écrivez le vôtre",
     ownHint: "Évitez le nom d’un animal, un anniversaire, votre rue et tout ce qui se voit sur les réseaux sociaux.",
+    usedWord: "Vous l’avez dit pendant un appel douteux ? Choisissez ensemble un nouveau mot.",
+    askFirst: "Ne dites jamais le mot en premier et ne donnez aucun indice : demandez-le à la personne qui appelle.",
     warnings: {
       digits: "Il y a des chiffres. Si c’est une date ou une adresse, changez : ça se retrouve facilement.",
       street: "Ça ressemble à un nom de rue. Une adresse se retrouve facilement, mieux vaut un autre mot.",

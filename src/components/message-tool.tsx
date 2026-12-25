@@ -42,6 +42,7 @@ function List({ items, mark }: { items: string[]; mark: "do" | "dont" | "clue" }
 
 function Result({ answers, lang, t, heading }: { answers: Answers; lang: Locale; t: MessageText; heading: React.RefObject<HTMLHeadingElement | null> }) {
   const { level, clues, trick, dont, links } = assess(answers);
+  const family = answers.sender === "family";
   const title = "text-[1.65rem] leading-tight";
   const link = "btn btn-quiet max-sm:w-full";
   return (
@@ -61,7 +62,7 @@ function Result({ answers, lang, t, heading }: { answers: Answers; lang: Locale;
           <h3 className={title}>{t.doTitle}</h3>
           <List
             mark="do"
-            items={[...(level === "stop" ? [answers.channel === "call" ? t.stopFirst.call : t.stopFirst.other] : []), t.verify[answers.sender], t.tell]}
+            items={[...(level === "stop" ? [answers.channel === "call" ? t.stopFirst.call : t.stopFirst.other] : []), t.verify[answers.sender], ...(family ? [t.word] : []), t.tell]}
           />
         </section>
         {trick && (
@@ -73,7 +74,7 @@ function Result({ answers, lang, t, heading }: { answers: Answers; lang: Locale;
         )}
         <section>
           <h3 className={title}>{t.dontTitle}</h3>
-          <List mark="dont" items={[...dont.map((request) => t.dont[request]), t.dontContact]} />
+          <List mark="dont" items={[...dont.map((request) => t.dont[request]), t.dontContact, ...(family ? [t.dontWord] : [])]} />
         </section>
         <section>
           <h3 className={title}>{t.tipTitle}</h3>

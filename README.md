@@ -26,6 +26,7 @@ A voice can be copied and a phone number can be faked. A secret word your family
 
 - Get a phrase of two or three simple words, or type your own. You get a gentle hint if it looks easy to guess.
 - The card shows the word on the front, hidden until you reveal it. The back says what to do when a call feels wrong, with room for up to three numbers you trust.
+- The word is single use. If someone said it on a doubtful call, the page suggests picking a new one together. Never say it first or give a hint: ask the caller for it.
 - Print it at wallet size on A4 or US Letter, or save it as an image.
 
 ![The page where you make the family code word card.](docs/card.png)
@@ -52,6 +53,7 @@ Pick how it reached you, then answer five quick questions with big buttons. You 
 
 - There is no typing and no AI. A [short list of rules](src/lib/message/check.ts) runs in the browser, and a test goes through every possible set of answers.
 - Any request for a code, a password, an app or gift cards always leads to "Stop here and check first".
+- For a family emergency, calling back on the saved number comes first. The family word is an extra check, for when nobody answers or the caller claims to have a new number.
 - With few clues, it still explains how to check with the real person or company.
 
 ![The result for a caller who says they are from the bank and asks for a code.](docs/message.png)

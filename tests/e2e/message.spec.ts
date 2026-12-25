@@ -31,12 +31,23 @@ for (const lang of locales) {
 
     await expect(page.getByRole("heading", { name: t.levels.stop.title })).toBeFocused();
     for (const text of [t.clues.code, t.clues.rush, t.stopFirst.call, t.verify.bank, t.dont.code, t.tricks.bank.title, t.limits]) await expect(page.getByText(text)).toBeVisible();
-    await expect(page.getByText(t.clues.secret)).toHaveCount(0);
+    for (const text of [t.clues.secret, t.word, t.dontWord]) await expect(page.getByText(text)).toHaveCount(0);
     await expectComfortable(page);
     await seen.expectPrivate("bank", "rush", "sender");
     await expect(page.getByRole("link", { name: t.links.help })).toHaveAttribute("href", `/${lang}/help`);
     await press(t.again);
     await expect(page.getByRole("heading", { name: t.start })).toBeFocused();
+  });
+
+  test(`${lang}: a family emergency means calling back first, with the word as an extra check`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/${lang}/message`);
+    for (const name of [t.channels.call, t.senders.family, t.asks.money, t.next, t.replies.yes, t.replies.yes, t.replies.no]) await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.locator("[data-trick=family]")).toBeVisible();
+    const list = (title: string) => page.locator("section").filter({ has: page.getByRole("heading", { name: title, exact: true }) }).getByRole("listitem");
+    await expect(list(t.doTitle)).toHaveText([t.stopFirst.call, t.verify.family, t.word, t.tell]);
+    await expect(list(t.dontTitle)).toHaveText([t.dont.money, t.dontContact, t.dontWord]);
+    await expectComfortable(page);
   });
 }
 

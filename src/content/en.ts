@@ -126,6 +126,8 @@ export const en = {
     counts: ["Two words", "Three words"],
     own: "Or type your own",
     ownHint: "Avoid pet names, birthdays, your street and anything people can see on social media.",
+    usedWord: "Said it on a call you’re not sure about? Pick a new word together.",
+    askFirst: "Never say the word first and never give a hint: ask the caller for it.",
     warnings: {
       digits: "This has numbers in it. If it’s a date or an address, pick something else: those are easy to find.",
       street: "This looks like a street name. Addresses are easy to find, so another word is better.",

@@ -230,6 +230,10 @@ export function CardTool({ lang, t }: { lang: Locale; t: Dictionary }) {
                 <p id={`${id}-warning`} role="status" className="mt-2 text-[0.9688rem] font-medium text-gold">
                   {warning && tool.warnings[warning]}
                 </p>
+                <div className="mt-6 border-l-2 border-gold/60 pl-5" data-testid="word-care">
+                  <p className="font-semibold">{tool.usedWord}</p>
+                  <p className="mt-2">{tool.askFirst}</p>
+                </div>
               </section>
 
               <section>

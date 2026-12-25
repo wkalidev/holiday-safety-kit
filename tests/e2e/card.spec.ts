@@ -82,6 +82,7 @@ for (const lang of locales) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`/${lang}/card`);
     await expect(page.getByRole("button", { name: t.print })).toBeDisabled();
+    for (const text of [t.usedWord, t.askFirst]) await expect(page.getByText(text)).toBeVisible();
     await page.getByRole("button", { name: t.generate }).click();
     const word = page.getByTestId("word");
     await expect(word).toHaveText(t.hidden);
@@ -123,6 +124,7 @@ for (const lang of locales) {
     await expect(page.locator(".print-card")).toHaveCount(3);
     await expect(page.locator("header.fixed")).toBeHidden();
     await expect(page.getByText(t.privateNote).first()).toBeVisible();
+    await expect(page.getByTestId("word-care")).toBeHidden();
     for (const extra of await overflow(".print-card section")) expect(extra).toBeLessThanOrEqual(1);
     if (info.project.name === "desktop") {
       for (const [paper, width, height] of [["a4", 595, 842], ["letter", 612, 792]] as const) {

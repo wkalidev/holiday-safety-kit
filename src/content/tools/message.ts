@@ -82,7 +82,7 @@ const en = {
   doTitle: "Do this",
   stopFirst: { call: "Hang up. You don’t owe them an explanation.", other: "Don’t reply and don’t open anything." },
   verify: {
-    family: "Call them on the number you already have, and ask for your family word. If they don’t answer, call another relative.",
+    family: "First, call your relative back on the number you saved. If they don’t answer, call someone else in the family.",
     bank: "Call your bank on the number written on your card.",
     parcel: "Open the shop or delivery site yourself and look up the parcel with your own tracking number.",
     tech: "Close it. If you’re worried about your device, ask someone you know or a shop you choose yourself.",
@@ -93,9 +93,11 @@ const en = {
     sign: "Type the site’s address yourself or use the official app. Look for a sticker on top of another code.",
     other: "Look up the company or person yourself, and contact them through their official site or a number you know.",
   },
+  word: "Your family word is an extra check. It helps when nobody answers, or when the person contacting you says they have a new number.",
   tell: "Tell someone close to you before you do anything. Saying it out loud helps.",
   dontTitle: "Don’t do this",
   dontContact: "Don’t use the phone number or link they gave you.",
+  dontWord: "Never say the family word first and never give a hint. Ask the caller for it.",
   dont: {
     money: "Don’t send money, not even a small amount.",
     code: "Don’t read out or forward any code.",
@@ -199,7 +201,7 @@ const fr: MessageText = {
   doTitle: "À faire",
   stopFirst: { call: "Raccrochez. Vous n’avez pas à vous justifier.", other: "Ne répondez pas et n’ouvrez rien." },
   verify: {
-    family: "Appelez cette personne au numéro que vous avez déjà, et demandez votre mot secret. Sans réponse, appelez un autre proche.",
+    family: "D’abord, rappelez votre proche au numéro que vous avez enregistré. Sans réponse, appelez quelqu’un d’autre dans la famille.",
     bank: "Appelez votre banque au numéro inscrit sur votre carte.",
     parcel: "Ouvrez vous-même le site de la boutique ou du transporteur, et cherchez le colis avec votre propre numéro de suivi.",
     tech: "Fermez tout. Si votre appareil vous inquiète, demandez à une personne que vous connaissez ou à un magasin que vous choisissez.",
@@ -210,9 +212,11 @@ const fr: MessageText = {
     sign: "Tapez vous-même l’adresse du site ou utilisez l’application officielle. Regardez si un autocollant cache un autre code.",
     other: "Cherchez vous-même la société ou la personne, et passez par son site officiel ou un numéro que vous connaissez.",
   },
+  word: "Votre mot secret est une vérification de plus. Il est utile si personne ne répond, ou si la personne qui vous contacte dit avoir un nouveau numéro.",
   tell: "Parlez-en à un proche avant de faire quoi que ce soit. Le dire à voix haute aide.",
   dontTitle: "À ne pas faire",
   dontContact: "N’utilisez pas le numéro ni le lien que l’on vous a donné.",
+  dontWord: "Ne dites jamais le mot secret en premier et ne donnez aucun indice. Demandez-le à la personne qui appelle.",
   dont: {
     money: "N’envoyez pas d’argent, même une petite somme.",
     code: "Ne lisez et ne transférez aucun code.",
@@ -315,7 +319,7 @@ const it: MessageText = {
   doTitle: "Fai così",
   stopFirst: { call: "Riattacca. Non devi dare spiegazioni.", other: "Non rispondere e non aprire niente." },
   verify: {
-    family: "Chiama quella persona al numero che hai già e chiedi la parola di famiglia. Se non risponde, chiama un altro parente.",
+    family: "Per prima cosa, richiama il tuo parente al numero che hai salvato. Se non risponde, chiama qualcun altro in famiglia.",
     bank: "Chiama la banca al numero scritto sulla tua carta.",
     parcel: "Apri tu il sito del negozio o del corriere e cerca il pacco con il tuo numero di tracciamento.",
     tech: "Chiudi tutto. Se il dispositivo ti preoccupa, chiedi a qualcuno che conosci o a un negozio scelto da te.",
@@ -326,9 +330,11 @@ const it: MessageText = {
     sign: "Scrivi tu l’indirizzo del sito o usa l’app ufficiale. Guarda se un adesivo copre un altro codice.",
     other: "Cerca tu l’azienda o la persona, e contattala dal sito ufficiale o a un numero che conosci.",
   },
+  word: "La parola di famiglia è un controllo in più. È utile se nessuno risponde, o se chi ti contatta dice di avere un numero nuovo.",
   tell: "Parlane con una persona vicina prima di fare qualsiasi cosa. Dirlo ad alta voce aiuta.",
   dontTitle: "Non fare così",
   dontContact: "Non usare il numero o il link che ti hanno dato.",
+  dontWord: "Non dire mai tu la parola di famiglia e non dare indizi. Chiedila a chi chiama.",
   dont: {
     money: "Non mandare soldi, nemmeno una piccola somma.",
     code: "Non leggere e non inoltrare nessun codice.",
