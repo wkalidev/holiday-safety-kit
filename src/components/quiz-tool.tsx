@@ -5,7 +5,7 @@ import type { QuizText } from "@/content/tools/quiz";
 import { colorBurst } from "@/lib/confetti";
 import type { Locale } from "@/lib/i18n";
 import { inMemory } from "@/lib/memory";
-import { draw, traps } from "@/lib/quiz/game";
+import { CRYING_CALL, draw, traps } from "@/lib/quiz/game";
 import { shareInvitation } from "@/lib/share";
 import { ToolHero } from "./tool-hero";
 
@@ -97,6 +97,7 @@ export function QuizTool({ lang, t }: { lang: Locale; t: QuizText }) {
                     {traps[current] ? t.wasTrap : t.wasReal}
                   </p>
                   <p className="mt-3 max-w-[42rem] text-lg text-text/90">{t.situations[current]!.why}</p>
+                  {current === CRYING_CALL && <p className="mt-4 max-w-[42rem] border-l-2 border-[var(--accent)] pl-5 text-lg font-semibold">{t.practice}</p>}
                   <button type="button" onClick={() => memory.update({ turn: turn + 1 })} className="btn btn-gold mt-6 max-sm:w-full">
                     {turn + 1 === total ? t.finish : t.next}
                   </button>

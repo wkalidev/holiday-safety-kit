@@ -17,6 +17,7 @@ const en = {
   wrong: "Not this time.",
   wasTrap: "This one is a trap.",
   wasReal: "This one is genuine.",
+  practice: "Try it out loud: one person plays the caller, the other hangs up.",
   next: "Next situation",
   finish: "See our score",
   scoreTitle: "{score} out of {total}",
@@ -46,6 +47,8 @@ const en = {
     { from: "Email from your local library", text: "“The book you borrowed is due back on Friday. You can return it at the desk or in the box outside.”", why: "It’s about a book you really have, with no link, no payment and no threat. If you’re unsure, ask at the desk." },
     { from: "Message from “your boss”", text: "“I’m in a meeting and can’t talk. Buy five gift cards and send me the numbers. Keep it a surprise.”", why: "Gift cards, a secret and nobody to talk to: that’s the whole recipe. Ask your boss in person or on their usual number." },
     { from: "Delivery driver at your door", text: "“Your neighbor isn’t home. Could you keep this parcel for them? There’s nothing to pay.”", why: "No money, no card, no code. You can say yes, or simply say no. If a stranger asks you to pay for a parcel, that’s different." },
+    { from: "Call from a crying voice that sounds just like your cousin", text: "“It’s me! I’ve had an accident with the car. I’m fine, but I need money right now. Don’t tell anyone, and don’t hang up!”", why: "It’s normal to feel shaken. Hang up anyway, call the number you saved, and ask for the family word. A real relative will understand." },
+    { from: "Call from your aunt, on her usual number", text: "“I’ve missed the last train and I’m stuck at the station. Could you pick me up? Call me back first if you like, I’ll wait.”", why: "She really is stuck, but she doesn’t ask for money or a secret, and she’s fine with being called back. Call her on the number you saved, then go and get her." },
   ],
 };
 export type QuizText = Widen<typeof en>;
@@ -66,6 +69,7 @@ const fr: QuizText = {
   wrong: "Pas cette fois.",
   wasTrap: "Celle-ci est un piège.",
   wasReal: "Celle-ci est authentique.",
+  practice: "Essayez à voix haute : une personne joue l’appelant, l’autre raccroche.",
   next: "Situation suivante",
   finish: "Voir notre score",
   scoreTitle: "{score} sur {total}",
@@ -95,6 +99,8 @@ const fr: QuizText = {
     { from: "E-mail de votre bibliothèque", text: "« Le livre que vous avez emprunté est à rendre vendredi. Vous pouvez le déposer à l’accueil ou dans la boîte extérieure. »", why: "Il s’agit d’un livre que vous avez vraiment, sans lien, sans paiement et sans menace. En cas de doute, demandez à l’accueil." },
     { from: "Message de « votre chef »", text: "« Je suis en réunion, je ne peux pas parler. Achetez cinq cartes cadeaux et envoyez-moi les numéros. Gardez la surprise. »", why: "Des cartes cadeaux, un secret et personne à qui parler : la recette est complète. Posez la question de vive voix ou au numéro habituel." },
     { from: "Livreur à votre porte", text: "« Votre voisin est absent. Pouvez-vous garder ce colis pour lui ? Il n’y a rien à payer. »", why: "Ni argent, ni carte, ni code. Vous pouvez accepter, ou simplement refuser. Si un inconnu vous demande de payer un colis, c’est différent." },
+    { from: "Appel d’une voix en pleurs, qui ressemble à celle de votre cousin", text: "« C’est moi ! J’ai eu un accident de voiture. Je vais bien, mais il me faut de l’argent tout de suite. Ne le dis à personne, et ne raccroche pas ! »", why: "C’est normal d’être sous le choc. Raccrochez quand même, appelez le numéro enregistré et demandez le mot secret. Un vrai proche comprendra." },
+    { from: "Appel de votre tante, depuis son numéro habituel", text: "« J’ai raté le dernier train, je suis coincée à la gare. Tu peux venir me chercher ? Rappelle-moi d’abord si tu veux, j’attends. »", why: "Elle est vraiment coincée, mais elle ne demande ni argent ni secret, et elle veut bien qu’on la rappelle. Appelez le numéro enregistré, puis allez la chercher." },
   ],
 };
 
@@ -114,6 +120,7 @@ const it: QuizText = {
   wrong: "Stavolta no.",
   wasTrap: "Questa è una trappola.",
   wasReal: "Questa è autentica.",
+  practice: "Provate ad alta voce: una persona fa la parte di chi chiama, l’altra riattacca.",
   next: "Prossima situazione",
   finish: "Scoprite il punteggio",
   scoreTitle: "{score} su {total}",
@@ -143,6 +150,8 @@ const it: QuizText = {
     { from: "E-mail della tua biblioteca", text: "“Il libro che hai preso in prestito va restituito entro venerdì. Puoi lasciarlo al banco o nella cassetta esterna.”", why: "Parla di un libro che hai davvero, senza link, pagamenti o minacce. Se hai un dubbio, chiedi al banco." },
     { from: "Messaggio del “tuo capo”", text: "“Sono in riunione, non posso parlare. Compra cinque carte regalo e mandami i numeri. È una sorpresa, non dirlo.”", why: "Carte regalo, un segreto e nessuno con cui parlare: la ricetta è completa. Chiedi di persona o al solito numero." },
     { from: "Corriere alla porta", text: "“Il suo vicino non è in casa. Può tenere questo pacco per lui? Non c’è niente da pagare.”", why: "Niente soldi, niente carta, niente codici. Puoi dire di sì, o semplicemente di no. Se uno sconosciuto ti chiede di pagare un pacco, è diverso." },
+    { from: "Chiamata di una voce in lacrime, uguale a quella di tuo cugino", text: "“Sono io! Ho avuto un incidente con la macchina. Sto bene, ma mi servono soldi subito. Non dirlo a nessuno e non riattaccare!”", why: "È normale sentirsi scossi. Riattacca lo stesso, chiama il numero che hai salvato e chiedi la parola di famiglia. Un vero parente capirà." },
+    { from: "Chiamata della zia, dal suo solito numero", text: "“Ho perso l’ultimo treno e sono bloccata in stazione. Vieni a prendermi? Se vuoi, prima richiamami: io aspetto.”", why: "È bloccata davvero, ma non chiede né soldi né segreti, e per lei va bene se la richiami. Chiama il numero che hai salvato, poi vai a prenderla." },
   ],
 };
 

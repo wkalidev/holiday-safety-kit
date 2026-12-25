@@ -74,7 +74,9 @@ Four rules in large print on one page, A4 or US Letter, for grandparents and chi
 
 ## Real or trap?
 
-A quiz to play around the table: eight situations drawn from twelve, some of them traps and some perfectly normal. Everything in it is invented. Sharing sends only the score and the link.
+A quiz to play around the table: eight situations drawn from fourteen, some of them traps and some perfectly normal. Everything in it is invented. Sharing sends only the score and the link.
+
+One situation is in every game: a crying voice that sounds like a relative and wants money now. It explains what to do when you feel shaken, then suggests trying it out loud, with one person as the caller and the other hanging up. There are no violent or frightening details, since children may play.
 
 ![A quiz question about a call from a bank, with its explanation.](docs/quiz.png)
 

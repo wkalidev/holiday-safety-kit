@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { quiz } from "../../src/content/tools/quiz";
 import { locales } from "../../src/lib/i18n";
-import { traps } from "../../src/lib/quiz/game";
+import { CRYING_CALL, traps } from "../../src/lib/quiz/game";
 import { expectComfortable, watch } from "./watch";
 
 for (const lang of locales) {
@@ -25,17 +25,23 @@ for (const lang of locales) {
       await expect(heading).toBeFocused();
       const from = (await heading.textContent())!;
       met.add(from);
-      const trap = traps[t.situations.findIndex((s) => s.from === from)]!;
+      const situation = t.situations.findIndex((s) => s.from === from);
+      const trap = traps[situation]!;
+      await expect(page.getByText(t.practice)).toHaveCount(0);
       // Two wrong answers on purpose.
       const say = round < 2 ? !trap : trap;
       if (round === 0) await expectComfortable(page);
       await page.getByRole("button", { name: say ? t.trap : t.real, exact: true }).click();
       await expect(page.getByText(round < 2 ? t.wrong : t.right)).toBeVisible();
       await expect(page.getByText(trap ? t.wasTrap : t.wasReal)).toBeVisible();
-      if (round === 0) await expectComfortable(page);
+      await expect(page.getByText(t.situations[situation]!.why)).toBeVisible();
+      // Only the crying call suggests a rehearsal.
+      await expect(page.getByText(t.practice)).toHaveCount(situation === CRYING_CALL ? 1 : 0);
+      if (round === 0 || situation === CRYING_CALL) await expectComfortable(page);
       await page.getByRole("button", { name: round === 7 ? t.finish : t.next }).click();
     }
     expect(met.size).toBe(8);
+    expect(met).toContain(t.situations[CRYING_CALL]!.from);
     const heading = page.getByRole("heading", { name: t.scoreTitle.replace("{score}", "6").replace("{total}", "8") });
     await expect(heading).toBeFocused();
     await expect(page.getByText(t.habit)).toBeVisible();
