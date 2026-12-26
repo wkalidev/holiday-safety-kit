@@ -47,6 +47,7 @@ export const pinnedRequest: Network["request"] = (url, to, headers, signal) =>
   new Promise((done, fail) => {
     const pinned: LookupFunction = (_host, options, callback) =>
       options.all ? callback(null, [to]) : callback(null, to.address, to.family);
+    // `agent: false` keeps the request away from Node's proxy-aware global agent, so a proxy can't resolve the name for us.
     const request = (url.protocol === "https:" ? https : http).request(
       url,
       { method: "GET", headers, signal, lookup: pinned, agent: false, maxHeaderSize: 16_384 },
