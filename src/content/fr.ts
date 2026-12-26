@@ -179,14 +179,15 @@ export const fr: Dictionary = {
     button: "Regarder la boutique",
     loading: "On regarde…",
     loadingLong: "On regarde la boutique. Cela peut prendre quelques secondes.",
-    privacy: "Notre serveur visite la page d’accueil de la boutique et interroge le registre public des noms de domaine. Votre lien n’est ni enregistré ni noté dans un journal, et la boutique ne vous voit pas.",
+    willCheck: "Site à vérifier :",
+    privacy: "Seul le nom du site est envoyé, par exemple boutique.com. Le reste de votre lien reste sur cette page. Notre serveur visite la page d’accueil de la boutique et interroge le registre public des noms de domaine. Ce nom n’est ni enregistré ni noté dans un journal, et la boutique ne vous voit pas.",
     errors: {
       invalid: "On ne peut pas regarder cette adresse. Vérifiez le lien et réessayez, par exemple nom-boutique.fr.",
       failed: "Quelque chose s’est coincé de notre côté. Réessayez dans un instant.",
       busy: "Cela fait beaucoup de vérifications en peu de temps. Attendez une minute, puis réessayez.",
     },
     resultTitle: "Ce qu’on a remarqué",
-    leadsTo: "Ce lien mène à un autre site. Les indices ci-dessous concernent :",
+    leadsTo: "Cette adresse mène à un autre site. Les indices ci-dessous concernent :",
     limits: "Ce sont des indices, pas un verdict. Un résultat sans alerte ne garantit pas que la boutique est honnête.",
     summary: {
       nothing: "On n’a rien pu apprendre sur cette adresse. Ce n’est pas une raison de lui faire confiance. Faites les vérifications ci-dessous avant de payer quoi que ce soit.",
@@ -372,9 +373,9 @@ export const fr: Dictionary = {
       {
         title: "La vérification d’une boutique",
         text: [
-          "Le lien que vous collez est envoyé à notre serveur. Celui-ci cherche l’adresse du site, visite sa page d’accueil et demande au registre public quand le nom a été créé.",
-          "La boutique voit une visite de notre serveur, pas la vôtre. Si votre lien contient un code personnel, la boutique reçoit ce code. Quand c’est possible, collez seulement le nom du site.",
-          "Votre lien n’est ni enregistré ni noté dans un journal. La réponse s’affiche sur votre écran et n’est pas conservée.",
+          "Seul le nom du site est envoyé, par exemple boutique.com. Le reste de votre lien reste sur cette page. Notre serveur cherche l’adresse du site, visite sa page d’accueil et demande au registre public quand le nom a été créé.",
+          "La boutique voit une visite de notre serveur, pas la vôtre. Elle ne reçoit jamais le reste de votre lien, comme un numéro de commande ou un code personnel.",
+          "Le nom du site n’est ni enregistré ni noté dans un journal. La réponse s’affiche sur votre écran et n’est pas conservée.",
         ],
       },
       {

@@ -177,14 +177,15 @@ export const en = {
     button: "Look at this shop",
     loading: "Looking…",
     loadingLong: "Looking at the shop. This can take a few seconds.",
-    privacy: "Our server visits the shop’s home page and asks the public domain registry about it. We don’t save or log your link, and the shop doesn’t see you.",
+    willCheck: "Site we’ll check:",
+    privacy: "Only the site name is sent, for example shop.com. The rest of your link stays on this page. Our server visits the shop’s home page and asks the public domain registry about it. We don’t save or log the name, and the shop doesn’t see you.",
     errors: {
       invalid: "We can’t look at this address. Check the link and try again, for example shop-name.com.",
       failed: "Something got stuck on our side. Try again in a moment.",
       busy: "That’s a lot of checks in a short time. Wait a minute, then try again.",
     },
     resultTitle: "What we noticed",
-    leadsTo: "This link takes you to another site. The signs below are about:",
+    leadsTo: "This address leads to another site. The signs below are about:",
     limits: "These are clues, not a verdict. A clean result doesn’t guarantee an honest shop.",
     summary: {
       nothing: "We couldn’t learn anything about this address. That’s no reason to trust it. Do the checks below before you pay anything.",
@@ -370,9 +371,9 @@ export const en = {
       {
         title: "The shop check",
         text: [
-          "The link you paste goes to our server. The server looks up the site’s address, visits its home page and asks the public domain registry when the name was registered.",
-          "The shop sees a visit from our server, not from you. If your link contains a personal code, the shop receives that code, so paste only the shop’s name when you can.",
-          "We don’t save your link or write it to a log. The answer is shown on your screen and isn’t kept.",
+          "Only the site name is sent, for example shop.com. The rest of your link stays on this page. Our server looks up the site’s address, visits its home page and asks the public domain registry when the name was registered.",
+          "The shop sees a visit from our server, not from you. It never receives the rest of your link, such as an order number or a personal code.",
+          "We don’t save the site name or write it to a log. The answer is shown on your screen and isn’t kept.",
         ],
       },
       {

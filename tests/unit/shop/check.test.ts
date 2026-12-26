@@ -3,6 +3,7 @@ import { play } from "./cases";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/check/route";
 import { checkShop } from "@/lib/shop/check";
+import { hostnameOf } from "@/lib/shop/hostname";
 import { checkName, slips } from "@/lib/shop/lookalike";
 import { readPage } from "@/lib/shop/page";
 import { domainAge, forgetRegistries, type AgeGap } from "@/lib/shop/rdap";
@@ -193,9 +194,28 @@ describe("the whole check", () => {
     });
   });
 
-  it("describes the site a link really leads to", async () => {
+  it("never sends the rest of a link to the shop or the registry", async () => {
+    const link = "https://anna:hunter2@toys-one.com:8443/order/123?token=SECRET&email=a@b.com#part";
+    const { network, log } = fakeNetwork(names, { ...base, [site]: { body: "<p>x" } });
+    expect(await checkShop(hostnameOf(link)!, network)).toMatchObject({ ok: true });
+    expect(log.map(({ url }) => url).sort()).toEqual([IANA, record("toys-one.com"), site].sort());
+    expect(JSON.stringify(log)).not.toMatch(/anna|hunter2|8443|order|123|SECRET|token|a@b|part/);
+
+    // Second line of defense: the full link itself opens nothing at all.
+    const direct = fakeNetwork(names, { ...base, [site]: { body: "<p>x" } });
+    expect(await checkShop(link, direct.network)).toEqual({ ok: false, error: "invalid" });
+    expect(direct.log).toEqual([]);
+  });
+
+  it("opens only the home page, on both schemes, and still follows its redirects", async () => {
+    const { network, log } = fakeNetwork(names, { ...base, "http://toys-one.com/": redirect("/fr/home?x=1"), "http://toys-one.com/fr/home?x=1": { body: "<p>x" } });
+    expect(await checkShop("toys-one.com", network)).toMatchObject({ report: { page: { read: true } } });
+    expect(log.map(({ url }) => url).filter((url) => url.includes("//toys-one.com"))).toEqual([site, "http://toys-one.com/", "http://toys-one.com/fr/home?x=1"]);
+  });
+
+  it("describes the site an address really leads to", async () => {
     const { network } = fakeNetwork(names, { ...base, [site]: redirect("https://toys-two.com/"), "https://toys-two.com/": { body: "<p>x" } });
-    expect(await checkShop(site, network)).toMatchObject({ report: { leadsTo: "toys-two.com", age: { days: 4000, status: "good" } } });
+    expect(await checkShop("toys-one.com", network)).toMatchObject({ report: { leadsTo: "toys-two.com", age: { days: 4000, status: "good" } } });
   });
 
   it("falls back to an unencrypted page, and says so", async () => {
@@ -213,7 +233,7 @@ describe("the whole check", () => {
   });
 
   it("refuses private targets, straight away or after a redirect", async () => {
-    expect(await checkShop("http://169.254.169.254/latest", fakeNetwork({}).network)).toEqual({ ok: false, error: "invalid" });
+    expect(await checkShop("169.254.169.254", fakeNetwork({}).network)).toEqual({ ok: false, error: "invalid" });
     expect(await checkShop("toys-one.com", fakeNetwork({ "toys-one.com": ["127.0.0.1"] }).network)).toEqual({ ok: false, error: "invalid" });
     expect(await checkShop("toys-one.com", fakeNetwork(names, { [site]: redirect("http://10.0.0.1/") }).network)).toEqual({ ok: false, error: "invalid" });
     // A name that leads nowhere still gets a report, so a copied name is never hidden.
@@ -225,17 +245,19 @@ describe("the endpoint", () => {
   const post = (body: BodyInit, headers: Record<string, string> = {}) =>
     POST(new Request("https://site.test/api/check", { method: "POST", body, headers: { "content-type": "application/json", ...headers } }));
 
-  it("refuses bad requests without repeating or logging the link", async () => {
+  it("refuses bad requests and full links, without repeating or logging them", async () => {
     const output = (["log", "info", "warn", "error", "debug"] as const).map((method) => vi.spyOn(console, method));
+    const inside = "zorblat-quimby.internal";
     const secret = "http://zorblat-quimby.internal/private?token=vexelroy";
     const replies = [
-      await post(JSON.stringify({ link: secret })),
-      await post("{"), await post("null"), await post(JSON.stringify({ link: 5 })),
-      await post(JSON.stringify({ link: "x".repeat(5000) })),
-      await post(JSON.stringify({ link: secret }), { "sec-fetch-site": "cross-site" }),
-      await post(JSON.stringify({ link: secret }), { "content-type": "text/plain" }),
+      await post(JSON.stringify({ host: secret })), await post(JSON.stringify({ host: inside })),
+      await post(JSON.stringify({ host: "https://zorblat-quimby.com/order?token=vexelroy" })), await post(JSON.stringify({ link: "zorblat-quimby.com" })),
+      await post("{"), await post("null"), await post(JSON.stringify({ host: 5 })),
+      await post(JSON.stringify({ host: "x".repeat(5000) })),
+      await post(JSON.stringify({ host: secret }), { "sec-fetch-site": "cross-site" }),
+      await post(JSON.stringify({ host: secret }), { "content-type": "text/plain" }),
     ];
-    expect(replies.map(({ status }) => status)).toEqual([422, 400, 400, 400, 400, 403, 415]);
+    expect(replies.map(({ status }) => status)).toEqual([422, 422, 422, 400, 400, 400, 400, 400, 403, 415]);
     for (const reply of replies) {
       expect(reply.headers.get("cache-control")).toBe("no-store");
       expect(await reply.text()).not.toMatch(/zorblat|vexelroy|internal/);

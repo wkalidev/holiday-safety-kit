@@ -19,16 +19,19 @@ export class RefusedTarget extends Error {}
 const INTERNAL =
   /(^|\.)(localhost|local|localdomain|internal|intranet|private|corp|home|lan|test|example|invalid|onion|alt|arpa)$/;
 
-/** Turns what somebody pasted into an address we accept to contact, or throws. */
-export function parseTarget(input: string): Target {
-  const text = input.trim();
-  if (!text || text.length > 2048 || /[\s\\\p{Cc}]/u.test(text)) throw new RefusedTarget();
+/**
+ * Accepts a bare host name only, in the exact form a browser gives it. A full link is refused, not trimmed,
+ * so the page that opens is always "/", even if somebody calls the server without our page.
+ */
+export function parseHost(host: string): Target {
+  if (host.length > 253 || !/^[a-z0-9.-]+$/.test(host)) throw new RefusedTarget();
   let url: URL;
   try {
-    url = new URL(/^[a-z][a-z0-9+.-]*:(?!\d+(?:[/?#]|$))/i.test(text) ? text : `https://${text}`);
+    url = new URL(`https://${host}/`);
   } catch {
     throw new RefusedTarget();
   }
+  if (url.hostname !== host) throw new RefusedTarget();
   return checkUrl(url);
 }
 

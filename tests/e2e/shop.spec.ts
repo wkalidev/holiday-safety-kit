@@ -8,7 +8,8 @@ import { expectComfortable } from "./watch";
 
 type Text = (typeof dictionaries)["en"]["check"];
 
-const secret = "zorblat-quimby.com/gift?code=vexelroy";
+const secret = "https://anna:hunter2@zorblat-quimby.com:8443/order/98765?token=vexelroy&email=me@inbox-one.com#fragrant";
+const beyondTheName = /anna|hunter2|8443|order|98765|token|vexelroy|inbox-one|fragrant/;
 const report: ShopReport = {
   host: "zorblat-quimby.com",
   leadsTo: "<img src=x onerror=alert(1)>.com",
@@ -28,7 +29,7 @@ const report: ShopReport = {
 for (const lang of locales) {
   const { check: t, shop } = dictionaries[lang];
 
-  test(`${lang}: shows signs, keeps the link out of every address, and is accessible`, async ({ page }) => {
+  test(`${lang}: sends only the site name of a private link, shows signs, and is accessible`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const urls: string[] = [];
     const bodies: string[] = [];
@@ -37,10 +38,22 @@ for (const lang of locales) {
       if (r.postData()) bodies.push(`${r.method()} ${new URL(r.url()).pathname} ${r.postData()}`);
     });
     page.on("console", (m) => urls.push(m.text()));
-    await page.route("**/api/check", (route) => route.fulfill({ json: { ok: true, report } }));
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    await page.route("**/api/check", async (route) => {
+      await held;
+      await route.fulfill({ json: { ok: true, report } });
+    });
     await page.goto(`/${lang}/shop`);
     await page.getByLabel(t.label).fill(secret);
+    // The name is shown before the check, and stays during it.
+    const shown = page.getByTestId("will-check");
+    await expect(shown).toHaveText(`${t.willCheck} zorblat-quimby.com`);
+    await expect(page.getByText(t.privacy)).toBeVisible();
     await page.getByLabel(t.label).press("Enter");
+    await expect(page.getByRole("button", { name: t.loading })).toBeVisible();
+    await expect(shown).toHaveText(`${t.willCheck} zorblat-quimby.com`);
+    release();
 
     await expect(page.getByRole("heading", { name: t.resultTitle })).toBeFocused();
     const cards = page.locator("li[data-status]");
@@ -55,8 +68,10 @@ for (const lang of locales) {
     await expect(page.getByText(report.leadsTo!)).toBeVisible();
     await expect(page.locator("main img")).toHaveCount(0);
 
-    expect(bodies).toEqual([`POST /api/check ${JSON.stringify({ link: secret })}`]);
-    expect([...urls, page.url(), await page.title()].join("\n")).not.toMatch(/zorblat|vexelroy/);
+    expect(bodies).toEqual([`POST /api/check ${JSON.stringify({ host: "zorblat-quimby.com" })}`]);
+    const addresses = [...urls, page.url(), await page.title()].join("\n");
+    expect(addresses).not.toContain("zorblat");
+    expect(`${addresses.replace(/_next\/static\/\S+/g, "")}\n${bodies.join("\n")}`).not.toMatch(beyondTheName);
     expect(await page.evaluate(() => [document.cookie, localStorage.length, sessionStorage.length])).toEqual(["", 0, 0]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     await page.waitForTimeout(400);
@@ -167,16 +182,16 @@ test("the running endpoint refuses private and strange addresses", async ({ requ
   const all = [
     "http://localhost:3211/en", "http://127.0.0.1/", "http://2130706433/", "http://0x7f.1/", "http://[::1]/", "http://[::ffff:169.254.169.254]/",
     "http://169.254.169.254/latest/meta-data/", "http://metadata.google.internal/", "http://10.0.0.1/", "file:///etc/passwd", "https://a:b@example.com/",
-    "https://example.com:8080/", "ftp://example.com/", "",
+    "https://example.com:8080/", "ftp://example.com/", "", "127.0.0.1", "[::1]", "localhost", "metadata.google.internal", "https://example.com/order?token=a", "example.com/order",
   ];
-  const links = live ? ["http://127.0.0.1/", "http://169.254.169.254/latest/meta-data/"] : all;
-  for (const link of links) {
-    const reply = await request.post("/api/check", { data: { link } });
-    expect(reply.status(), link).toBe(422);
-    expect(await reply.json(), link).toEqual({ ok: false, error: "invalid" });
+  const hosts = live ? ["127.0.0.1", "https://example.com/order?token=a"] : all;
+  for (const host of hosts) {
+    const reply = await request.post("/api/check", { data: { host } });
+    expect(reply.status(), host).toBe(422);
+    expect(await reply.json(), host).toEqual({ ok: false, error: "invalid" });
   }
   expect((await request.get("/api/check?link=example.com")).status()).toBe(405);
   if (live) return;
-  expect((await request.post("/api/check", { data: { link: "a.com" }, headers: { "sec-fetch-site": "cross-site" } })).status()).toBe(403);
-  expect((await request.post("/api/check", { data: { link: "x".repeat(9000) } })).status()).toBe(400);
+  expect((await request.post("/api/check", { data: { host: "a.com" }, headers: { "sec-fetch-site": "cross-site" } })).status()).toBe(403);
+  expect((await request.post("/api/check", { data: { host: "x".repeat(9000) } })).status()).toBe(400);
 });

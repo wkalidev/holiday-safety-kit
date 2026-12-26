@@ -179,14 +179,15 @@ export const it: Dictionary = {
     button: "Guarda il negozio",
     loading: "Un attimo…",
     loadingLong: "Stiamo guardando il negozio. Può servire qualche secondo.",
-    privacy: "Il nostro server visita la pagina iniziale del negozio e chiede informazioni al registro pubblico dei domini. Non salviamo né registriamo il tuo link, e il negozio non vede te.",
+    willCheck: "Sito da controllare:",
+    privacy: "Viene inviato solo il nome del sito, per esempio negozio.com. Il resto del link rimane su questa pagina. Il nostro server visita la pagina iniziale del negozio e chiede informazioni al registro pubblico dei domini. Non salviamo né registriamo il nome, e il negozio non vede te.",
     errors: {
       invalid: "Non possiamo guardare questo indirizzo. Controlla il link e riprova, per esempio nome-negozio.it.",
       failed: "Qualcosa si è inceppato da noi. Riprova tra un attimo.",
       busy: "Sono tanti controlli in poco tempo. Aspetta un minuto e riprova.",
     },
     resultTitle: "Che cosa abbiamo notato",
-    leadsTo: "Questo link porta a un altro sito. Gli indizi qui sotto riguardano:",
+    leadsTo: "Questo indirizzo porta a un altro sito. Gli indizi qui sotto riguardano:",
     limits: "Sono indizi, non un verdetto. Un risultato senza avvisi non garantisce che il negozio sia onesto.",
     summary: {
       nothing: "Non abbiamo scoperto nulla su questo indirizzo. Non è un motivo per fidarsi. Fai i controlli qui sotto prima di pagare qualsiasi cosa.",
@@ -372,9 +373,9 @@ export const it: Dictionary = {
       {
         title: "Il controllo di un negozio",
         text: [
-          "Il link che incolli arriva al nostro server. Il server cerca l’indirizzo del sito, visita la pagina iniziale e chiede al registro pubblico quando è stato registrato il nome.",
-          "Il negozio vede una visita del nostro server, non la tua. Se il link contiene un codice personale, il negozio riceve quel codice. Quando puoi, incolla solo il nome del sito.",
-          "Non salviamo il tuo link e non lo scriviamo in nessun registro. La risposta appare sul tuo schermo e non viene conservata.",
+          "Viene inviato solo il nome del sito, per esempio negozio.com. Il resto del link rimane su questa pagina. Il nostro server cerca l’indirizzo del sito, visita la pagina iniziale e chiede al registro pubblico quando è stato registrato il nome.",
+          "Il negozio vede una visita del nostro server, non la tua. Non riceve mai il resto del link, come un numero d’ordine o un codice personale.",
+          "Non salviamo il nome del sito e non lo scriviamo in nessun registro. La risposta appare sul tuo schermo e non viene conservata.",
         ],
       },
       {

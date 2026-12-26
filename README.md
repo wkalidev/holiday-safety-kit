@@ -33,7 +33,7 @@ A voice can be copied and a phone number can be faked. A secret word your family
 
 ## Is this shop real?
 
-Paste a link and see what looks normal and what deserves a second look. It shows clues, not a verdict, and a clean result doesn't guarantee an honest shop.
+Paste a link and see what looks normal and what deserves a second look. Only the site name is sent, for example `shop.com`, and you see it before the check. It shows clues, not a verdict, and a clean result doesn't guarantee an honest shop.
 
 - How long ago the domain was registered, when its registry shares that. Some endings, such as `.it` and `.de`, don't.
 - Whether the name copies a popular shop, with swapped letters or extra words. A copied name comes first, with the characters that differ. The list of shops is small and maintained by hand.
@@ -86,7 +86,7 @@ One situation is in every game: a crying voice that sounds like a relative and w
 - The printed card and the image are made in your browser. Both contain your word, so keep them private.
 - What you tick, pick or answer in the other tools stays in the page too.
 - The share buttons send a fixed text and a link to the tool. The quiz adds the score. Nothing from your card is ever shared.
-- The shop check sends the link you paste to this site's server, which visits the shop's home page and asks the public domain registry. The link is not saved or logged.
+- The shop check sends only the site name to this site's server, for example `shop.com`. The rest of your link (path, query, fragment, username, password and port) stays on the page. The server visits the shop's home page and asks the public domain registry. The name is not saved or logged.
 - No accounts, cookies, analytics or database. The site loads nothing from other companies.
 - The hosting provider may keep standard technical logs, such as the address of the page you visited.
 
@@ -98,7 +98,7 @@ Each language has a [privacy page](https://holiday.wkalidev.com/en/privacy) that
 
 - Every page is rendered on the server with a strict content security policy and a new code for each visit.
 - Code words come from the browser's secure random generator and hand-picked word lists, one per language.
-- The shop check treats every link as hostile. It accepts only web addresses on the usual ports, refuses private and internal addresses, connects to the exact address it checked, checks every redirect again (three at most), and stops after 5 seconds or 1 MB. The page it receives is read as text, never run or shown.
+- The shop check treats every address as hostile. The server accepts only a host name, refuses a full link, and always opens `/`. It uses only the usual web ports, refuses private and internal addresses, connects to the exact address it checked, checks every redirect again (three at most), and stops after 5 seconds or 1 MB. The page it receives is read as text, never run or shown.
 - Domain names are compared with the Public Suffix List and a [short list of known shops](src/lib/shop/shops.ts). Corrections are welcome.
 - The 3D globe loads on large screens with a real graphics chip. Phones, and people who prefer less motion, get a still image.
 
@@ -106,6 +106,7 @@ Each language has a [privacy page](https://holiday.wkalidev.com/en/privacy) that
 
 - It can't tell you whether a shop is honest. New shops can be fine and old addresses can be sold.
 - It reads only the home page, and some sites refuse automatic visits.
+- A short link is checked as the shortening service itself, because the part that says where it leads stays on your page.
 - It recognizes expired, parked or for-sale addresses from [common phrases](src/lib/shop/parked.ts) in English, French and Italian, and from known parking services. It misses other wordings, sites that answer too slowly and most pages drawn by a script, and it can be wrong. It's a clue, not a verdict.
 - It knows a limited number of shops, so a copy of a smaller brand can go unnoticed.
 - The message check looks only at your answers. Few clues doesn't mean the message is genuine.

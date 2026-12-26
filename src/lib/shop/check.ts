@@ -4,7 +4,7 @@ import { readPage, type PageFacts } from "./page";
 import { isParkingService } from "./parked";
 import { difference, type Difference } from "./difference";
 import { domainAge, type AgeGap } from "./rdap";
-import { checkUrl, parseTarget, RefusedTarget, type Target } from "./target";
+import { checkUrl, parseHost, RefusedTarget, type Target } from "./target";
 
 type Section = Exclude<keyof PageFacts, "parked">;
 export type Status = "good" | "check" | "unknown";
@@ -12,7 +12,7 @@ export type Status = "good" | "check" | "unknown";
 /** Everything the browser receives: our own labels, a number, and two host names shown as text. */
 export type ShopReport = {
   host: string;
-  /** Set when the link leads to somebody else's domain. The signals are then about that one. */
+  /** Set when the home page leads to somebody else's domain. The signals are then about that one. */
   leadsTo: string | null;
   /** A sign that the address is expired, parked or for sale. A clue like the others. */
   parked: boolean;
@@ -33,6 +33,9 @@ export const NEW_DAYS = 365;
 const withScheme = (url: URL, scheme: "http:" | "https:") => {
   const copy = new URL(url);
   copy.port = "";
+  copy.pathname = "/";
+  copy.search = "";
+  copy.hash = "";
   copy.protocol = scheme;
   return copy;
 };
@@ -45,10 +48,11 @@ const checkedDomain = (url: URL) => {
   }
 };
 
-export async function checkShop(input: string, network?: Network): Promise<CheckResult> {
+/** Takes a host name, never a link, and opens only the home page. */
+export async function checkShop(host: string, network?: Network): Promise<CheckResult> {
   let target: Target;
   try {
-    target = parseTarget(input);
+    target = parseHost(host);
   } catch {
     return { ok: false, error: "invalid" };
   }
@@ -97,7 +101,7 @@ export async function checkShop(input: string, network?: Network): Promise<Check
 
   const moved = landed.domain !== target.domain;
   const first = checkName(target.host);
-  // A copied name stays worth a look, even if the link then leads somewhere ordinary.
+  // A copied name stays worth a look, even if its home page then leads somewhere ordinary.
   const named = moved && ["known", "clear"].includes(first.kind) ? landed.host : target.host;
   const name = checkName(named);
   const facts = page?.text ? readPage(page.text, landed.host) : null;

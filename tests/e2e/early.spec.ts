@@ -31,7 +31,7 @@ test("keeps what was typed or ticked before the page was ready", async ({ page }
     await page.getByRole("button", { name: t.check.button }).click({ timeout: 500 });
     await expect(page.getByText(t.check.errors.invalid)).toBeVisible({ timeout: 1000 });
   }).toPass();
-  expect((await sent).postDataJSON()).toEqual({ link: "toys-one.com" });
+  expect((await sent).postDataJSON()).toEqual({ host: "toys-one.com" });
   expect(page.url()).toMatch(/\/en\/shop$/);
   await page.unrouteAll({ behavior: "wait" });
 

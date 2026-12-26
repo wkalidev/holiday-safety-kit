@@ -8,6 +8,7 @@ import { useEarlyInput } from "@/lib/early-input";
 import { contactsForShop, inLanguage } from "@/lib/help/contacts";
 import type { Locale } from "@/lib/i18n";
 import type { CheckResult, ShopReport } from "@/lib/shop/check";
+import { hostnameOf } from "@/lib/shop/hostname";
 import { ToolHero } from "./tool-hero";
 import { ShopResults } from "./shop-results";
 import type { Status } from "./status";
@@ -20,6 +21,7 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
   const id = useId();
   const [link, setLink] = useState("");
   const [state, setState] = useState<State>({ step: "idle" });
+  const willCheck = hostnameOf(link);
   const heading = useRef<HTMLHeadingElement>(null);
   const field = useRef<HTMLInputElement>(null);
 
@@ -31,14 +33,15 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
   const check = async () => {
     if (state.step === "loading") return;
     // The field knows best: a very early click can come before React has heard of the text.
-    const link = field.current?.value ?? "";
-    if (!link.trim()) return setState({ step: "error", text: t.errors.invalid });
+    // Only the site name goes further than this line. The rest of the link stays on this page.
+    const host = hostnameOf(field.current?.value ?? "");
+    if (!host) return setState({ step: "error", text: t.errors.invalid });
     setState({ step: "loading" });
     try {
       const reply = await fetch("/api/check", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ link }),
+        body: JSON.stringify({ host }),
         signal: AbortSignal.timeout(30_000),
       });
       if (reply.status === 429) return setState({ step: "error", text: t.errors.busy });
@@ -78,7 +81,7 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
               placeholder={t.placeholder}
               value={link}
               aria-invalid={state.step === "error"}
-              aria-describedby={`${id}-privacy ${id}-error`}
+              aria-describedby={`${id}-host ${id}-privacy ${id}-error`}
               onChange={(event) => setLink(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && !event.nativeEvent.isComposing && check()}
               className="block min-h-13 w-full min-w-0 flex-1 rounded-xl border border-muted/45 bg-bg px-4 font-mono text-text placeholder:text-muted/80 hover:border-ice/60"
@@ -87,6 +90,16 @@ export function ShopTool({ lang, t, labels, title, countryNames }: { lang: Local
               {state.step === "loading" ? t.loading : t.button}
             </button>
           </div>
+          <p id={`${id}-host`} className="mt-3 empty:mt-0" data-testid="will-check">
+            {willCheck && (
+              <>
+                {t.willCheck}{" "}
+                <span className="font-mono break-all text-ice" translate="no">
+                  {willCheck}
+                </span>
+              </>
+            )}
+          </p>
           <p id={`${id}-error`} role="alert" className="mt-3 font-medium text-gold empty:mt-0">
             {state.step === "error" ? state.text : ""}
           </p>

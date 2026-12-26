@@ -5,11 +5,14 @@ import { brotliCompressSync, gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { isPublicAddress } from "@/lib/shop/address";
 import { guardedFetch, MAX_BYTES, pinnedRequest, type FetchFailure } from "@/lib/shop/guarded-fetch";
-import { parseTarget } from "@/lib/shop/target";
+import { hostnameOf } from "@/lib/shop/hostname";
+import { parseHost } from "@/lib/shop/target";
 import { fakeNetwork, PUBLIC, redirect } from "./fake-network";
 
 const accept = ["text/html"];
 const SITE = "https://toys-one.com/";
+/** What happens to a pasted link: the page keeps the name, then the server checks it. */
+const parse = (link: string) => parseHost(hostnameOf(link) ?? "");
 const why = (work: Promise<unknown>) => work.then(() => "ok", (error: FetchFailure) => error.reason);
 
 describe("addresses", () => {
@@ -31,8 +34,8 @@ describe("addresses", () => {
 describe("links", () => {
   it.each([
     "", "   ", "hello", "shop", "ftp://toys-one.com", "file:///etc/passwd", "javascript:alert(1)", "data:text/html,hi",
-    "gopher://toys-one.com", "mailto:a@toys-one.com", "https://user:pass@toys-one.com", "https://user@toys-one.com",
-    "https://toys-one.com@127.0.0.1", "https://toys-one.com:8080", "toys-one.com:22", "http://toys-one.com:3000/",
+    "gopher://toys-one.com", "mailto:a@toys-one.com",
+    "https://toys-one.com@127.0.0.1",
     "http://127.0.0.1", "127.0.0.1", "http://127.1", "http://2130706433", "http://0x7f000001", "http://0177.0.0.1",
     "http://0x7f.0.0.1", "http://1.1.1.1", "http://[::1]/", "http://[::ffff:127.0.0.1]/", "http://[2606:4700::1]/",
     "http://①②⑦.⓪.⓪.①/", "http://localhost", "http://localhost.", "http://LOCALHOST:80", "http://app.localhost", "http://router.local",
@@ -40,24 +43,29 @@ describe("links", () => {
     "http://intranet", "http://site.test", "http://site.example", "http://site.invalid", "http://hidden.onion",
     "http://toys-one.notarealending", "https://co.uk", "https://toys one.com", "https://toys-one.com\\@127.0.0.1",
     "https://toys-one.com\nHost: x", `https://${"a".repeat(3000)}.com`,
-  ])("refuses %j", (link) => expect(() => parseTarget(link)).toThrow());
+  ])("refuses %j", (link) => {
+    expect(() => parse(link)).toThrow();
+    // Nor when somebody calls the server directly.
+    expect(() => parseHost(link)).toThrow();
+  });
 
   it.each([
     ["toys-one.com", "toys-one.com", "toys-one.com"],
     ["  HTTPS://WWW.Toys-One.com/a?b=c#d ", "www.toys-one.com", "toys-one.com"],
     ["toys-one.com:443/x", "toys-one.com", "toys-one.com"],
+    ["https://user:pass@toys-one.com:8080/x", "toys-one.com", "toys-one.com"],
     ["http://toys-one.com:80", "toys-one.com", "toys-one.com"],
     ["https://shop.toys-one.co.uk", "shop.toys-one.co.uk", "toys-one.co.uk"],
     ["https://noël-jouets.fr", "xn--nol-jouets-u9a.fr", "xn--nol-jouets-u9a.fr"],
   ])("accepts %j", (link, host, domain) => {
-    const target = parseTarget(link);
+    const target = parse(link);
     expect(target.domain).toBe(domain === host ? target.host : domain);
     if (!host.startsWith("xn--")) expect(target.host).toBe(host);
     else expect(target.display).toBe("noël-jouets.fr");
   });
 
   it("knows a shop on a shared host", () => {
-    expect(parseTarget("https://toys.myshopify.com")).toMatchObject({ domain: "toys.myshopify.com", hosted: true });
+    expect(parse("https://toys.myshopify.com")).toMatchObject({ domain: "toys.myshopify.com", hosted: true });
   });
 });
 
